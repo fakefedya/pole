@@ -15,6 +15,8 @@ import {
 } from "@/components/ui/dialog";
 
 import type { PassportPreview } from "./passport-description";
+import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 type Props = {
   preview: PassportPreview;
@@ -44,7 +46,9 @@ export function PassportImageDialog({ preview, imageUrl, children }: Props) {
         className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-5xl"
       >
         <DialogHeader>
-          <DialogTitle>{preview.title}</DialogTitle>
+          <DialogTitle className="text-brand-charcoal font-display text-xl font-medium">
+            {preview.title}
+          </DialogTitle>
           <DialogDescription>{preview.description}</DialogDescription>
         </DialogHeader>
         <Image
@@ -54,7 +58,15 @@ export function PassportImageDialog({ preview, imageUrl, children }: Props) {
           height={preview.image.height}
           className="h-auto max-w-full"
         />
-        <DialogClose type="button">Закрыть</DialogClose>
+        <DialogClose
+          className={cn(
+            "bg-brand-charcoal/10 absolute top-10 right-10 cursor-pointer rounded-full p-4",
+            "hover:bg-brand-charcoal/20 transition-colors duration-300",
+          )}
+          type="button"
+        >
+          <X size={20} className="shrink-0" />
+        </DialogClose>
       </DialogContent>
     </Dialog>
   );

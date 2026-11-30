@@ -115,8 +115,6 @@ export const passportInformation = {
       image: {
         objectKey: "site/passport/furniture-softness-storage.png",
         alt: "Пример страницы паспорта интерьерного стиля",
-        width: 1827,
-        height: 1294,
       },
     },
   },
@@ -306,13 +304,13 @@ export const passportInformation = {
       title: "Мебель: мягкость и хранение",
       description: "Страница из персонального паспорта интерьерного стиля.",
       image: {
-        objectKey: "site/passport/furniture-softness-storage.png",
+        objectKey: "site/passport/album/furniture-softness-storage.png",
         alt: "Страница паспорта: мягкая кровать, встроенный шкаф и рекомендации по выбору мебели",
         width: 1827,
         height: 1294,
       },
     },
-    caption: "Мебельный коллаж из паспорта · нажмите, чтобы рассмотреть",
+    caption: "Нажмите, чтобы рассмотреть коллаж",
   },
   comparison: {
     title: "Стилистическое направление, а не технический проект",
