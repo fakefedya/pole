@@ -45,11 +45,11 @@ export function PassportProcess() {
                   )}
                 >
                   <div className="flex items-center gap-x-2">
-                    <span className="text-brand-terracota font-medium">
+                    <span className="text-brand-terracota text-xl font-semibold">
                       {step.number}
                       {"."}
                     </span>
-                    <h3 className="text-brand-milk font-medium">
+                    <h3 className="text-brand-milk text-xl font-semibold">
                       {step.title}
                     </h3>
                   </div>

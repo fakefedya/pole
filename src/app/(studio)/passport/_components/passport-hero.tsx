@@ -31,31 +31,6 @@ export function PassportHero() {
             <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
               {hero.description}
             </p>
-            <div className="flex items-center gap-x-2">
-              <Link
-                href={hero.orderAction.href}
-                className={cn(
-                  buttonVariants({ variant: "default", size: "lg" }),
-                  "flex h-12 w-fit items-center gap-2 px-5 text-sm",
-                  "bg-brand-terracota-accent text-brand-milk",
-                  "hover:bg-brand-terracota transition-colors duration-300",
-                )}
-              >
-                {hero.orderAction.label}
-                <ArrowDown size={16} />
-              </Link>
-
-              <Link
-                href={hero.orderAction.href}
-                className={cn(
-                  "text-brand-milk border-brand-terracota-accent flex h-12 w-fit cursor-pointer items-center gap-2 rounded-full border px-5 text-sm",
-                  "hover:border-brand-terracota hover:text-brand-milk/80 transition-colors duration-300",
-                )}
-              >
-                {hero.preview.label}
-                <ArrowUpRight size={16} />
-              </Link>
-            </div>
           </div>
           <div
             className={cn(

@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { cn } from "@/lib/utils";
 
 type Props = {
   items: readonly { question: string; answer: string }[];
@@ -13,12 +14,23 @@ type Props = {
 
 export function PassportFaq({ items }: Props) {
   return (
-    <Accordion>
+    <Accordion className={"border-none"}>
       {items.map((item, index) => (
-        <AccordionItem key={item.question} value={`faq-${index}`}>
-          <AccordionTrigger>{item.question}</AccordionTrigger>
+        <AccordionItem
+          key={item.question}
+          value={`faq-${index}`}
+          className="border-brand-milk/15"
+        >
+          <AccordionTrigger
+            className={cn(
+              "text-brand-milk px-0 py-4 text-lg font-medium",
+              "hover:text-brand-neutral duration-300 hover:no-underline",
+            )}
+          >
+            {item.question}
+          </AccordionTrigger>
           <AccordionContent>
-            <p>{item.answer}</p>
+            <p className="text-brand-muted pb-4 text-base">{item.answer}</p>
           </AccordionContent>
         </AccordionItem>
       ))}

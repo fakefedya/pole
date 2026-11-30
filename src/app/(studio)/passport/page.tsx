@@ -9,25 +9,48 @@ import { PassportDna } from "./_components/passport-dna";
 import { PassportCaseStudy } from "./_components/passport-case-study";
 import { PassportProcess } from "./_components/passport-process";
 import { PassportAlbum } from "./_components/passport-album";
-import { PassportComparison } from "./_components/passport-comparison";
 import { PassportOrder } from "./_components/passport-order";
 import { PassportFaq } from "./_components/passport-faq";
+import { cn } from "@/lib/utils";
 
 export function PassportPage() {
   return (
     <>
       <PassportHero />
+      <PassportOrder />
       <PassportProblems />
       <PassportDna />
       <PassportCaseStudy />
       <PassportProcess />
       <PassportAlbum />
-      <PassportComparison />
-      <PassportOrder />
       <SiteSection aria-labelledby="passport-faq-title">
-        <SiteContainer>
-          <h2 id="passport-faq-title">{passportInformation.faq.title}</h2>
-          <PassportFaq items={passportInformation.faq.items} />
+        <SiteContainer className={cn("pb-24", "lg:pb-48")}>
+          <div className="grid grid-cols-12 gap-x-4 gap-y-8">
+            <div
+              className={cn(
+                "col-span-12 flex flex-col gap-y-4",
+                "lg:col-span-6",
+              )}
+            >
+              <h2
+                id="passport-faq-title"
+                className={cn(
+                  "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                  "lg:text-4xl",
+                )}
+              >
+                {passportInformation.faq.title}
+              </h2>
+            </div>
+            <div
+              className={cn(
+                "col-span-12 flex flex-col gap-y-4",
+                "lg:col-span-6 lg:col-start-8",
+              )}
+            >
+              <PassportFaq items={passportInformation.faq.items} />
+            </div>
+          </div>
         </SiteContainer>
       </SiteSection>
     </>

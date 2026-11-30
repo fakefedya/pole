@@ -92,7 +92,7 @@ export function IndividualServices({ prices }: Props) {
                   )}
 
                   {service.album && (
-                    <aside className="border-brand-terracota-accent bg-brand-terracota/30 flex flex-col gap-y-4 rounded-lg border p-5">
+                    <div className="border-brand-terracota-accent bg-brand-terracota/30 flex flex-col gap-y-4 rounded-lg border p-5">
                       <h3
                         className={cn(
                           "text-brand-milk font-display text-xl font-semibold",
@@ -112,7 +112,9 @@ export function IndividualServices({ prices }: Props) {
                             "bg-brand-terracota-accent text-brand-milk",
                             "hover:bg-brand-terracota transition-colors duration-300",
                           )}
-                          href={getPublicDocumentUrl(service.album.action.objectKey)}
+                          href={getPublicDocumentUrl(
+                            service.album.action.objectKey,
+                          )}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -120,7 +122,7 @@ export function IndividualServices({ prices }: Props) {
                           <ArrowUpRight size={16} />
                         </a>
                       )}
-                    </aside>
+                    </div>
                   )}
                 </div>
               </div>

@@ -19,8 +19,6 @@ type PassportDescription = {
     title: string;
     description: string;
     image: PassportImage;
-    orderAction: { label: string; href: `#${string}` };
-    preview: PassportPreview;
   };
   problems: {
     title: string;
@@ -67,17 +65,6 @@ type PassportDescription = {
     preview: PassportPreview;
     caption: string;
   };
-  comparison: {
-    title: string;
-    description: string;
-    options: readonly {
-      title: string;
-      description: string;
-      items: readonly string[];
-      action?: { label: string; href: InternalHref };
-    }[];
-    note: string;
-  };
   order: {
     title: string;
     lead: string;
@@ -89,7 +76,10 @@ type PassportDescription = {
     sample: {
       title: string;
       description: string;
-      preview: PassportPreview;
+      action: {
+        label: string;
+        href: string;
+      };
     };
   };
   faq: {
@@ -106,16 +96,6 @@ export const passportInformation = {
     image: {
       objectKey: "site/passport/hero/hero-passport-spread-dark-dopamine.png",
       alt: "Раскрытый паспорт: Тихая архитектура. Живой характер",
-    },
-    orderAction: { label: "Заказать паспорт", href: "#passport-order" },
-    preview: {
-      label: "Посмотреть пример",
-      title: "Страница из паспорта POLE DNA",
-      description: "Фрагмент персонального альбома с рекомендациями по мебели.",
-      image: {
-        objectKey: "site/passport/furniture-softness-storage.png",
-        alt: "Пример страницы паспорта интерьерного стиля",
-      },
     },
   },
   problems: {
@@ -312,40 +292,9 @@ export const passportInformation = {
     },
     caption: "Нажмите, чтобы рассмотреть коллаж",
   },
-  comparison: {
-    title: "Стилистическое направление, а не технический проект",
-    description:
-      "Паспорт помогает определить характер интерьера и принципы его создания. Для строительных и монтажных работ нужна отдельная техническая разработка.",
-    options: [
-      {
-        title: "Паспорт интерьерного стиля",
-        description: "Чтобы самостоятельно выбирать и сочетать.",
-        items: [
-          "Персональная концепция одного помещения",
-          "Цветовая палитра и сочетания материалов",
-          "Предметный коллаж и визуализация как пример сочетаний",
-          "Рекомендации по мебели, свету и декору",
-          "Правила выбора и замены предметов",
-        ],
-      },
-      {
-        title: "Полный дизайн-проект",
-        description: "Чтобы подготовить конкретный объект к реализации.",
-        items: [
-          "Индивидуальная разработка под ваше пространство",
-          "Планировочные решения и размещение мебели",
-          "Визуализации с учётом фактического пространства",
-          "Проектные решения по электрике и освещению",
-          "Комплект рабочей документации",
-        ],
-        action: { label: "Подробнее о дизайн-проекте", href: "/individual" },
-      },
-    ],
-    note: "В паспорт не входят обмеры, планировка, рабочие чертежи, технические схемы, точная смета и полная спецификация с артикулами. Визуализация показывает стилистику и сочетания, а не точную модель вашего помещения.",
-  },
   order: {
     title: "Ваш персональный паспорт",
-    lead: "Стилистическая концепция одного помещения.",
+    lead: "Стилистическая концепция одного помещения",
     contents: [
       "Персональный цифровой альбом в PDF",
       "Палитра, материалы, мебель, освещение и декор",
@@ -360,22 +309,14 @@ export const passportInformation = {
       title: "Посмотрите, что вы получите",
       description:
         "Пример персонального альбома: сочетания, ориентиры и правила выбора.",
-      preview: {
+      action: {
         label: "Посмотреть пример паспорта",
-        title: "Страница из паспорта POLE DNA",
-        description:
-          "Фрагмент альбома. Полный ознакомительный пример будет добавлен.",
-        image: {
-          objectKey: "site/passport/furniture-softness-storage.png",
-          alt: "Пример страницы персонального альбома POLE DNA",
-          width: 1827,
-          height: 1294,
-        },
+        href: "site/passport/examples/123.pdf",
       },
     },
   },
   faq: {
-    title: "Вопросы перед началом",
+    title: "Частые вопросы",
     items: [
       {
         question: "Что делать, если я не знаю, какой стиль мне нравится?",
