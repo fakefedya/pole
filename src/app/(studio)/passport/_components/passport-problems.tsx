@@ -3,6 +3,7 @@ import { SiteSection } from "@/components/layout/site-section";
 
 import { passportInformation } from "./passport-description";
 import { cn } from "@/lib/utils";
+import { HouseHeart } from "lucide-react";
 
 export function PassportProblems() {
   const { problems } = passportInformation;
@@ -10,8 +11,8 @@ export function PassportProblems() {
   return (
     <SiteSection aria-labelledby="passport-problems-title">
       <SiteContainer>
-        <div className="flex flex-col gap-y-8">
-          <div className={cn("flex w-full flex-col gap-y-4", "lg:max-w-2/3")}>
+        <div className="grid grid-cols-12 gap-x-4 gap-y-8">
+          <div className="col-span-6 flex flex-col gap-y-4">
             <h2
               className={cn(
                 "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
@@ -25,13 +26,11 @@ export function PassportProblems() {
               {problems.description}
             </p>
           </div>
-
-          <div className="grid grid-cols-12 gap-4">
+          <div className="col-span-6 flex flex-col gap-y-8 lg:col-start-8">
             {problems.items.map((item) => (
               <article
                 className={cn(
-                  "col-span-6 flex flex-col gap-4 rounded-lg bg-neutral-900 p-5",
-                  "h-full lg:p-10",
+                  "border-brand-milk/15 flex flex-col gap-4 pb-8 not-last:border-b",
                 )}
                 key={item.title}
               >
@@ -43,19 +42,18 @@ export function PassportProblems() {
                 </p>
               </article>
             ))}
-          </div>
-
-          <div
-            className={cn("mt-4 flex w-full flex-col gap-y-4", "lg:max-w-2/3")}
-          >
-            <blockquote
+            <div
               className={cn(
-                "text-brand-milk font-display text-2xl font-semibold",
-                "lg:text-3xl",
+                "flex w-full items-center gap-5 rounded-md bg-neutral-900 p-1 py-3 pr-5",
               )}
             >
-              {problems.conclusion}
-            </blockquote>
+              <HouseHeart size={20} className="text-brand-milk ml-4 shrink-0" />
+              <div className="flex flex-col gap-y-2 text-sm">
+                <span className="text-brand-neutral font-medium">
+                  {problems.conclusion}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </SiteContainer>
