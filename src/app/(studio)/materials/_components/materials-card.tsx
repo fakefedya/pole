@@ -91,7 +91,7 @@ export function MaterialsCard({ material }: Props) {
               "hover:bg-brand-terracota transition-colors duration-300",
             )}
           >
-            Купить
+            {price === "Бесплатно" ? "Получить" : "Купить"}
           </Link>
         </div>
       </div>

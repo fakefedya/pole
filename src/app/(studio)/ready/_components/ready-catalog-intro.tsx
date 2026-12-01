@@ -48,7 +48,7 @@ export function ReadyCatalogIntro({
               {catalog.description}
             </p>
           </div>
-          <div className={cn("col-span-12", "lg:col-span-6")}>
+          <div className={cn("col-span-12", "lg:col-span-6 lg:col-start-8")}>
             <div
               className={cn(
                 "flex flex-col gap-y-4 rounded-2xl bg-neutral-900 p-5",
@@ -70,7 +70,7 @@ export function ReadyCatalogIntro({
                   : formatPrice(amount, unit)}
               </p>
 
-              <div className="bg-brand-terracota/30 mt-4 flex max-w-md items-center gap-5 rounded-lg p-1 py-4 pr-5">
+              <div className="bg-brand-terracota/30 mt-4 flex items-center gap-5 rounded-lg p-1 py-4 pr-5">
                 <SquareText
                   size={24}
                   strokeWidth={1.4}
@@ -80,7 +80,7 @@ export function ReadyCatalogIntro({
                   {catalog.priceDescription}
                 </p>
               </div>
-              <div className="flex max-w-md items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
+              <div className="flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
                 <SquareExclamationPoint
                   size={24}
                   strokeWidth={1.4}

@@ -56,7 +56,7 @@ export const pricesInformation = [
       "Собираем ваши предпочтения в понятную инструкцию для дальнейшей работы с интерьером.",
     link: {
       label: "Как устроен паспорт",
-      href: "/contact",
+      href: "/passport",
       icon: ArrowUpRight,
     },
     result:
@@ -98,7 +98,7 @@ export const pricesInformation = [
       "Выберите готовое сочетание мебели и декора для комнаты или законченной зоны.",
     link: {
       label: "Выбрать капсулу",
-      href: "/contact",
+      href: "/ready",
       icon: ArrowUpRight,
     },
     result:
@@ -116,7 +116,7 @@ export const pricesInformation = [
     description: "Небольшие продукты для самостоятельной работы с интерьером.",
     link: {
       label: "Посмотреть материалы",
-      href: "/contact",
+      href: "/materials",
       icon: ArrowUpRight,
     },
     rows: [],
