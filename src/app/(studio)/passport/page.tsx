@@ -12,6 +12,15 @@ import { PassportAlbum } from "./_components/passport-album";
 import { PassportOrder } from "./_components/passport-order";
 import { PassportFaq } from "./_components/passport-faq";
 import { cn } from "@/lib/utils";
+import { CTASection } from "@/components/layout/site-cta";
+
+const ctaInformation = {
+  title: "Ваш персональный паспорт",
+  subtitle:
+    "Мы проанализируем ваши предпочтения и разработаем персональную концепцию.",
+  buttonText: "Обсудить идеи",
+  ctaBg: "bg-brand-charcoal",
+};
 
 export function PassportPage() {
   return (
@@ -53,6 +62,13 @@ export function PassportPage() {
           </div>
         </SiteContainer>
       </SiteSection>
+
+      <CTASection
+        title={ctaInformation.title}
+        subtitle={ctaInformation.subtitle}
+        buttonText={ctaInformation.buttonText}
+        ctaBg={ctaInformation.ctaBg}
+      />
     </>
   );
 }

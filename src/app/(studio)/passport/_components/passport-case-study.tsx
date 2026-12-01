@@ -6,7 +6,7 @@ import { getPublicImageUrl } from "@/lib/storage/public-image";
 
 import { passportInformation } from "./passport-description";
 import { cn } from "@/lib/utils";
-import { Heart, MoveRight } from "lucide-react";
+import { Heart, MoveDown, MoveRight } from "lucide-react";
 
 export function PassportCaseStudy() {
   const { caseStudy } = passportInformation;
@@ -31,7 +31,12 @@ export function PassportCaseStudy() {
           </div>
 
           <div className="grid grid-cols-12 gap-y-8">
-            <div className="col-span-7 flex flex-col gap-y-4">
+            <div
+              className={cn(
+                "col-span-12 flex flex-col gap-y-4",
+                "xl:col-span-7",
+              )}
+            >
               <h3 className="text-brand-milk font-display text-xl font-medium">
                 {caseStudy.referencesTitle}
               </h3>
@@ -39,9 +44,13 @@ export function PassportCaseStudy() {
                 {caseStudy.references.map((reference) => (
                   <figure
                     key={reference.image.objectKey}
-                    className="col-span-4 rounded-lg bg-neutral-900"
+                    className={cn(
+                      "col-span-12 rounded-2xl bg-neutral-900",
+                      "md:col-span-6",
+                      "xl:col-span-4",
+                    )}
                   >
-                    <div className="i relative m-2 aspect-3/4 items-center overflow-hidden rounded-md">
+                    <div className="relative m-2 aspect-3/4 items-center overflow-hidden rounded-xl">
                       <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
                         <Image
                           src={getPublicImageUrl(reference.image.objectKey)}
@@ -63,31 +72,44 @@ export function PassportCaseStudy() {
                   </figure>
                 ))}
               </div>
-              <div className="text-brand-milk bg-brand-terracota/30 mt-4 flex items-center gap-5 rounded-lg p-1 py-4 pr-5">
+              <div className="text-brand-milk bg-brand-terracota/30 mt-4 flex items-center gap-5 rounded-2xl p-1 py-4 pr-5">
                 <Heart size={20} className="ml-4 shrink-0" />
-                <p className="text-base">{caseStudy.conclusion}</p>
+                <p className="text-sm">{caseStudy.conclusion}</p>
               </div>
             </div>
 
             <div
               aria-hidden="true"
-              className="text-brand-terracota col-span-1 flex flex-col items-center justify-center"
+              className={cn(
+                "text-brand-terracota col-span-12 flex flex-col items-center justify-center",
+                "xl:col-span-1",
+              )}
             >
-              <MoveRight size={32} />
+              <MoveRight size={32} className={cn("hidden", "xl:flex")} />
+              <MoveDown size={32} className={cn("flex", "xl:hidden")} />
             </div>
 
-            <div className="col-span-4 flex flex-col gap-y-4">
+            <div
+              className={cn(
+                "col-span-12 flex flex-col gap-y-4",
+                "xl:col-span-4",
+              )}
+            >
               <h3 className="text-brand-milk font-display text-xl font-medium">
                 {caseStudy.resultTitle}
               </h3>
-              <figure className="col-span-4 rounded-lg bg-neutral-900">
-                <div className="relative m-2 aspect-3/4 items-center overflow-hidden rounded-md">
+              <figure className="col-span-4 rounded-2xl bg-neutral-900">
+                <div
+                  className={cn(
+                    "relative m-2 aspect-square items-center overflow-hidden rounded-xl",
+                    "xl:aspect-3/4",
+                  )}
+                >
                   <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
                     <Image
                       src={getPublicImageUrl(caseStudy.result.image.objectKey)}
                       alt={caseStudy.result.image.alt}
                       fill
-                      className="h-auto max-w-full"
                     />
                   </div>
                 </div>

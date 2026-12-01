@@ -20,7 +20,7 @@ export function IndividualServices({ prices }: Props) {
     <SiteSection aria-label="Индивидуальные услуги">
       <SiteContainer>
         <div
-          className={cn("grid grid-cols-12 gap-4 rounded-lg bg-neutral-900")}
+          className={cn("grid grid-cols-12 gap-4 rounded-2xl bg-neutral-900")}
         >
           {individualInformation.services.map((service) => (
             <article
@@ -92,7 +92,7 @@ export function IndividualServices({ prices }: Props) {
                   )}
 
                   {service.album && (
-                    <div className="border-brand-terracota-accent bg-brand-terracota/30 flex flex-col gap-y-4 rounded-lg border p-5">
+                    <div className="border-brand-terracota-accent bg-brand-terracota/30 flex flex-col gap-y-4 rounded-2xl border p-5">
                       <h3
                         className={cn(
                           "text-brand-milk font-display text-xl font-semibold",

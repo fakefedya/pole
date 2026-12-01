@@ -15,7 +15,7 @@ type Props = {
 
 export function IndividualDrawingsAccordion({ title, items }: Props) {
   return (
-    <Accordion className={cn("border-brand-milk/15 rounded-lg border")}>
+    <Accordion className={cn("border-brand-milk/15 rounded-2xl border")}>
       <AccordionItem value="working-drawings" className="border-0">
         <AccordionTrigger
           className={cn(

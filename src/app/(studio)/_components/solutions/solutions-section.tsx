@@ -93,7 +93,7 @@ export function SolutionsSection() {
                       <div
                         key={image.alt}
                         className={cn(
-                          "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-lg",
+                          "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl",
                           "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none",
                         )}
                       >
@@ -111,7 +111,7 @@ export function SolutionsSection() {
                       <div
                         key={cover.title}
                         className={cn(
-                          "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-lg bg-[#EAE4DF] p-5",
+                          "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl bg-[#EAE4DF] p-5",
                           "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none",
                         )}
                       >

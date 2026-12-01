@@ -36,7 +36,7 @@ export function IndividualSupport({ prices }: Props) {
               {support.services.map((service) => (
                 <article
                   className={cn(
-                    "col-span-12 flex flex-col gap-y-4 rounded-lg bg-neutral-900 p-5",
+                    "col-span-12 flex flex-col gap-y-4 rounded-2xl bg-neutral-900 p-5",
                     "lg:col-span-6 lg:p-10",
                   )}
                   key={service.code}
@@ -60,7 +60,7 @@ export function IndividualSupport({ prices }: Props) {
                       {paragraph}
                     </p>
                   ))}
-                  <div className="mt-4 flex items-center gap-5 rounded-md bg-neutral-800 p-1 py-4 pr-5">
+                  <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
                     <SquareText
                       size={24}
                       strokeWidth={1.4}

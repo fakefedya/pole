@@ -60,7 +60,7 @@ export function HeroSection() {
               <div className="mt-8 flex w-full flex-col gap-4">
                 <div
                   className={cn(
-                    "flex w-full items-center gap-5 rounded-md bg-neutral-900 p-1 py-2 pr-5",
+                    "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-2 pr-5",
                     "lg:max-w-sm",
                   )}
                 >
@@ -74,7 +74,7 @@ export function HeroSection() {
                 </div>
                 <div
                   className={cn(
-                    "flex w-full items-center gap-5 rounded-md bg-neutral-900 p-1 py-2 pr-5",
+                    "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-2 pr-5",
                     "lg:max-w-sm",
                   )}
                 >
@@ -91,7 +91,7 @@ export function HeroSection() {
             <div className={cn("col-span-12", "lg:col-span-6 lg:pl-20")}>
               <div
                 className={cn(
-                  "relative flex aspect-2/3 items-center overflow-hidden rounded-lg",
+                  "relative flex aspect-2/3 items-center overflow-hidden rounded-2xl",
                   "md:aspect-square",
                   "lg:aspect-square",
                 )}

@@ -13,7 +13,7 @@ export function ReadyComingSoon() {
         )}
       />
       <div className="relative flex min-h-60 items-end justify-center pb-8">
-        <div className="bg-brand-terracota/80 text-brand-milk/50 flex cursor-not-allowed items-center gap-4 rounded-md px-5 py-2">
+        <div className="bg-brand-terracota/80 text-brand-milk/50 flex cursor-not-allowed items-center gap-4 rounded-lg px-5 py-2">
           <p className="text-lg font-medium">
             {readyInformation.upcoming.title}
           </p>

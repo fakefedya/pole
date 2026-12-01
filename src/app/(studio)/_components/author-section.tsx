@@ -25,8 +25,8 @@ export function AuthorSection() {
           </div>
 
           <div className="grid grid-cols-12 gap-x-4 gap-y-8 md:gap-y-16">
-            <div className="relative col-span-12 flex aspect-3/2 h-auto w-full items-stretch gap-x-1 overflow-hidden rounded-md lg:col-span-6">
-              <div className="relative flex size-full items-center overflow-hidden rounded-lg">
+            <div className="relative col-span-12 flex aspect-3/2 h-auto w-full items-stretch gap-x-1 overflow-hidden rounded-2xl lg:col-span-6">
+              <div className="relative flex size-full items-center overflow-hidden rounded-2xl">
                 <div className="absolute inset-0 flex size-full flex-col items-center justify-center overflow-hidden object-cover">
                   <Image
                     src={getPublicImageUrl(
@@ -57,7 +57,7 @@ export function AuthorSection() {
 
               <div className="mt-4 flex flex-col gap-8">
                 <div className="flex w-full flex-col gap-4">
-                  <div className="flex w-full max-w-sm items-center gap-5 rounded-md bg-neutral-900 p-1 py-2 pr-5">
+                  <div className="flex w-full max-w-sm items-center gap-5 rounded-lg bg-neutral-900 p-1 py-2 pr-5">
                     <GraduationCap size={20} className="text-brand-milk ml-4" />
                     <div className="flex flex-col text-sm">
                       <span className="text-brand-milk font-bold">
@@ -66,7 +66,7 @@ export function AuthorSection() {
                       <span className="text-brand-muted">СПбГАСУ</span>
                     </div>
                   </div>
-                  <div className="flex w-full max-w-sm items-center gap-5 rounded-md bg-neutral-900 p-1 py-2 pr-5">
+                  <div className="flex w-full max-w-sm items-center gap-5 rounded-lg bg-neutral-900 p-1 py-2 pr-5">
                     <Certificate size={20} className="text-brand-milk ml-4" />
                     <div className="flex flex-col text-sm">
                       <span className="text-brand-milk font-bold">

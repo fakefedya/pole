@@ -33,10 +33,10 @@ export function PassportDna() {
             {dna.items.map((item) => (
               <article
                 key={item.title}
-                className={cn("col-span-12", "lg:col-span-3")}
+                className={cn("col-span-12", "lg:col-span-6", "xl:col-span-3")}
               >
-                <div className="flex h-full flex-col gap-y-8 rounded-lg bg-[#eae4df]">
-                  <div className="relative m-2 aspect-square items-center overflow-hidden rounded-md">
+                <div className="flex h-full flex-col gap-y-8 rounded-2xl bg-[#eae4df]">
+                  <div className="relative m-2 aspect-square items-center overflow-hidden rounded-xl">
                     <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
                       <Image
                         src={getPublicImageUrl(item.image.objectKey)}

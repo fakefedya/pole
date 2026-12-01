@@ -12,7 +12,9 @@ export function PassportProblems() {
     <SiteSection aria-labelledby="passport-problems-title">
       <SiteContainer>
         <div className="grid grid-cols-12 gap-x-4 gap-y-8">
-          <div className="col-span-6 flex flex-col gap-y-4">
+          <div
+            className={cn("col-span-12 flex flex-col gap-y-4", "lg:col-span-6")}
+          >
             <h2
               className={cn(
                 "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
@@ -26,7 +28,12 @@ export function PassportProblems() {
               {problems.description}
             </p>
           </div>
-          <div className="col-span-6 flex flex-col gap-y-8 lg:col-start-8">
+          <div
+            className={cn(
+              "col-span-12 flex flex-col gap-y-8",
+              "lg:col-span-6 lg:col-start-8",
+            )}
+          >
             {problems.items.map((item) => (
               <article
                 className={cn(
@@ -44,7 +51,7 @@ export function PassportProblems() {
             ))}
             <div
               className={cn(
-                "flex w-full items-center gap-5 rounded-md bg-neutral-900 p-1 py-3 pr-5",
+                "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
               )}
             >
               <HouseHeart size={20} className="text-brand-milk ml-4 shrink-0" />

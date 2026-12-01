@@ -26,7 +26,7 @@ export function BeforeAfterCompare({
   afterSrc,
 }: BeforeAfterCompareProps) {
   return (
-    <div className="bg-brand-charcoal relative aspect-4/5 w-full overflow-hidden rounded-lg sm:aspect-5/4 lg:aspect-video">
+    <div className="bg-brand-charcoal relative aspect-4/5 w-full overflow-hidden rounded-2xl sm:aspect-5/4 lg:aspect-video">
       <ReactCompareSlider
         aria-label="Сравнение интерьера до и после"
         defaultPosition={50}

@@ -48,7 +48,7 @@ export function MaterialsDetailsDialog({ material }: Props) {
         showCloseButton={false}
         data-lenis-prevent=""
         className={cn(
-          "flex max-h-[calc(100dvh-2rem)] flex-col gap-y-8 overflow-y-auto overscroll-contain rounded-lg bg-neutral-900 p-10",
+          "flex max-h-[calc(100dvh-2rem)] flex-col gap-y-8 overflow-y-auto overscroll-contain rounded-2xl bg-neutral-900 p-10",
           "lg:max-w-xl",
         )}
       >

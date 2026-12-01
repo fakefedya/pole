@@ -56,9 +56,9 @@ export function IndividualProcess() {
                       {step.number}
                     </span>
                   </div>
-                  <div className="flex h-full flex-col gap-y-8 rounded-lg bg-neutral-900">
+                  <div className="flex h-full flex-col gap-y-8 rounded-2xl bg-neutral-900">
                     {step.image && (
-                      <div className="relative m-2 aspect-square items-center overflow-hidden rounded-md">
+                      <div className="relative m-2 aspect-square items-center overflow-hidden rounded-xl">
                         <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
                           <Image
                             src={getPublicImageUrl(step.image.src)}

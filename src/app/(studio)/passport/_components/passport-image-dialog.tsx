@@ -43,7 +43,7 @@ export function PassportImageDialog({ preview, imageUrl, children }: Props) {
       <DialogContent
         showCloseButton={false}
         data-lenis-prevent=""
-        className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-5xl"
+        className={cn("max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-5xl")}
       >
         <DialogHeader>
           <DialogTitle className="text-brand-charcoal font-display text-xl font-medium">

@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import { ProjectDetailSkeleton } from "../../_components/studio-page-skeletons";
 import type { Metadata } from "next";
@@ -172,7 +171,7 @@ async function PublishedProject({ params }: Props) {
         {project.coverUrl && (
           <div
             className={cn(
-              "bg-brand-espresso relative aspect-4/3 w-full overflow-hidden rounded-lg",
+              "bg-brand-espresso relative aspect-4/3 w-full overflow-hidden rounded-2xl",
               "sm:aspect-3/2",
               "xl:aspect-video",
             )}
@@ -263,7 +262,7 @@ async function PublishedProject({ params }: Props) {
                 <figure
                   key={image.id}
                   className={cn(
-                    "flex min-w-0 items-center justify-center rounded-lg bg-[#EAE4DF] p-3",
+                    "flex min-w-0 items-center justify-center rounded-2xl bg-[#EAE4DF] p-3",
                     "sm:p-4",
                     "lg:p-6",
                   )}

@@ -91,7 +91,7 @@ export function PassportOrder() {
 
               <div
                 className={cn(
-                  "my-4 flex w-full items-center gap-5 rounded-md bg-neutral-900 p-1 py-3 pr-5",
+                  "my-4 flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
                 )}
               >
                 <Book size={20} className="text-brand-milk ml-4 shrink-0" />
@@ -113,7 +113,7 @@ export function PassportOrder() {
                 ))}
               </ul>
 
-              <div className="border-brand-terracota-accent bg-brand-terracota/30 mt-4 flex flex-col gap-y-4 rounded-lg border p-5">
+              <div className="border-brand-terracota-accent bg-brand-terracota/30 mt-4 flex flex-col gap-y-4 rounded-2xl border p-5">
                 <h3 className="text-brand-milk font-display text-xl font-medium">
                   {order.sample.title}
                 </h3>

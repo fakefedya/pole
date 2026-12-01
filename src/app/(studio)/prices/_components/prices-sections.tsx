@@ -67,14 +67,14 @@ export async function PricesSections() {
                 {section.rows.length === 0 ? (
                   <div
                     className={cn(
-                      "flex flex-col gap-y-8 rounded-lg bg-neutral-900 p-5",
+                      "flex flex-col gap-y-8 rounded-2xl bg-neutral-900 p-5",
                       "lg:p-10",
                     )}
                   >
                     <p className="text-brand-milk text-xl font-medium">
                       Цена в карточке
                     </p>
-                    <div className="mt-4 flex items-center gap-5 rounded-md bg-neutral-800 p-1 py-4 pr-5">
+                    <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
                       <SquareText
                         size={24}
                         strokeWidth={1.4}
@@ -94,7 +94,7 @@ export async function PricesSections() {
                 ) : (
                   <div
                     className={cn(
-                      "flex flex-col gap-y-8 divide-y divide-white/15 rounded-lg bg-neutral-900 p-5",
+                      "flex flex-col gap-y-8 divide-y divide-white/15 rounded-2xl bg-neutral-900 p-5",
                       "lg:p-10",
                     )}
                   >
@@ -133,7 +133,7 @@ export async function PricesSections() {
                               : formatPrice(amount, definition.unit)}
                           </p>
                           {"note" in row && row.note && (
-                            <div className="mt-4 flex items-center gap-5 rounded-md bg-neutral-800 p-1 py-4 pr-5">
+                            <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
                               <SquareText
                                 size={24}
                                 strokeWidth={1.4}

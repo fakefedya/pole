@@ -25,7 +25,7 @@ export function StatementSection() {
           </div>
           <div
             className={cn(
-              "bg-brand-espresso relative aspect-4/3 w-full overflow-hidden rounded-lg",
+              "bg-brand-espresso relative aspect-4/3 w-full overflow-hidden rounded-2xl",
               "sm:aspect-3/2",
               "xl:aspect-4/2",
             )}

@@ -34,7 +34,7 @@ export function PassportHero() {
           </div>
           <div
             className={cn(
-              "relative flex aspect-square items-center overflow-hidden rounded-lg bg-[#eae4df] p-5",
+              "relative flex aspect-square items-center overflow-hidden rounded-2xl bg-[#eae4df] p-5",
               "lg:aspect-video lg:p-10",
             )}
           >

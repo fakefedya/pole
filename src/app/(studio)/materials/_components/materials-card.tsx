@@ -22,7 +22,7 @@ export function MaterialsCard({ material }: Props) {
   return (
     <article
       className={cn(
-        "group col-span-12 flex flex-col overflow-hidden rounded-md bg-neutral-900",
+        "group col-span-12 flex flex-col overflow-hidden rounded-2xl bg-neutral-900",
         "lg:col-span-4",
       )}
     >

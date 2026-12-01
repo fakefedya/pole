@@ -18,13 +18,16 @@ type Props = {
   titleId: string;
 };
 
-export function ReadyCatalogIntro({ format, amount, adaptationAmount, titleId }: Props) {
+export function ReadyCatalogIntro({
+  format,
+  amount,
+  adaptationAmount,
+  titleId,
+}: Props) {
   const { catalog } = format;
   const { unit } = getPriceDefinition(catalog.priceCode);
   const adaptationCode =
-    "priceCodeAdaptation" in catalog
-      ? catalog.priceCodeAdaptation
-      : undefined;
+    "priceCodeAdaptation" in catalog ? catalog.priceCodeAdaptation : undefined;
   return (
     <section aria-labelledby={titleId}>
       <div className="flex flex-col gap-y-32">
@@ -48,7 +51,7 @@ export function ReadyCatalogIntro({ format, amount, adaptationAmount, titleId }:
           <div className={cn("col-span-12", "lg:col-span-6")}>
             <div
               className={cn(
-                "flex flex-col gap-y-4 rounded-lg bg-neutral-900 p-5",
+                "flex flex-col gap-y-4 rounded-2xl bg-neutral-900 p-5",
                 "lg:p-10",
               )}
             >
@@ -67,7 +70,7 @@ export function ReadyCatalogIntro({ format, amount, adaptationAmount, titleId }:
                   : formatPrice(amount, unit)}
               </p>
 
-              <div className="bg-brand-terracota/30 mt-4 flex max-w-md items-center gap-5 rounded-md p-1 py-4 pr-5">
+              <div className="bg-brand-terracota/30 mt-4 flex max-w-md items-center gap-5 rounded-lg p-1 py-4 pr-5">
                 <SquareText
                   size={24}
                   strokeWidth={1.4}
@@ -77,18 +80,25 @@ export function ReadyCatalogIntro({ format, amount, adaptationAmount, titleId }:
                   {catalog.priceDescription}
                 </p>
               </div>
-              <div className="flex max-w-md items-center gap-5 rounded-md bg-neutral-800 p-1 py-4 pr-5">
+              <div className="flex max-w-md items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
                 <SquareExclamationPoint
                   size={24}
                   strokeWidth={1.4}
                   className="text-brand-neutral ml-4 shrink-0"
                 />
                 <div className="flex flex-col gap-2">
-                  <p className={cn("text-brand-neutral text-sm", "lg:text-base")}>
+                  <p
+                    className={cn("text-brand-neutral text-sm", "lg:text-base")}
+                  >
                     {catalog.note}
                   </p>
                   {adaptationCode && (
-                    <p className={cn("text-brand-milk text-sm font-medium", "lg:text-base")}>
+                    <p
+                      className={cn(
+                        "text-brand-milk text-sm font-medium",
+                        "lg:text-base",
+                      )}
+                    >
                       {adaptationAmount === undefined
                         ? "Стоимость адаптации уточняется"
                         : `Стоимость адаптации: ${formatPrice(adaptationAmount, getPriceDefinition(adaptationCode).unit)}`}
@@ -109,8 +119,8 @@ export function ReadyCatalogIntro({ format, amount, adaptationAmount, titleId }:
                 "lg:col-span-6 lg:last:block",
               )}
             >
-              <div className="flex h-full flex-col rounded-b-md bg-neutral-900">
-                <div className="relative aspect-3/2 items-center overflow-hidden rounded-t-md">
+              <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-neutral-900">
+                <div className="relative aspect-3/2 items-center overflow-hidden rounded-t-2xl">
                   <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
                     <Image
                       src={getPublicImageUrl(product.image.objectKey)}

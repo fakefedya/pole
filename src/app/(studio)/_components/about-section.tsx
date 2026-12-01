@@ -76,7 +76,7 @@ export function AboutSection() {
 
           <div
             className={cn(
-              "relative aspect-2/3 w-full overflow-hidden rounded-lg",
+              "relative aspect-2/3 w-full overflow-hidden rounded-2xl",
               "md:aspect-square",
               "lg:aspect-video",
             )}

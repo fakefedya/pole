@@ -30,7 +30,7 @@ export function PassportFaq({ items }: Props) {
             {item.question}
           </AccordionTrigger>
           <AccordionContent>
-            <p className="text-brand-muted pb-4 text-base">{item.answer}</p>
+            <p className="text-brand-muted pb-8 text-base">{item.answer}</p>
           </AccordionContent>
         </AccordionItem>
       ))}
