@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
@@ -7,8 +6,6 @@ import { getPublicImageUrl } from "@/lib/storage/public-image";
 
 import { passportInformation } from "./passport-description";
 import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export function PassportHero() {
   const { hero } = passportInformation;

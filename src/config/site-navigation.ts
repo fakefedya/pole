@@ -85,16 +85,12 @@ export const siteNavigation = [
     label: "Политики",
     items: [
       {
-        label: "Политика конфиденциальности",
+        label: "Политика обработки персональных данных",
         href: "/policies/privacy",
       },
       {
-        label: "Обработка персональных данных",
+        label: "Согласие на обработку персональных данных",
         href: "/policies/consent",
-      },
-      {
-        label: "Пользовательское соглашение",
-        href: "/policies/terms",
       },
       {
         label: "Реквизиты",

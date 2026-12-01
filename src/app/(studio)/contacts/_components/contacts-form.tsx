@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, type FieldPath, type UseFormRegister } from "react-hook-form";
+import { useForm, useWatch, type FieldPath, type UseFormRegister } from "react-hook-form";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -106,7 +106,7 @@ export function ContactsForm({ categories }: Props) {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     reset,
     setError,
     formState: { errors, isSubmitting },
@@ -125,6 +125,9 @@ export function ContactsForm({ categories }: Props) {
       website: "",
     },
   });
+
+  const selectedCategory = useWatch({ control, name: "categoryCode" });
+  const selectedContactMethod = useWatch({ control, name: "contactMethod" });
 
   const submit = handleSubmit(async (values) => {
     setSubmitError(null);
@@ -234,7 +237,7 @@ export function ContactsForm({ categories }: Props) {
           value: code,
           label: name,
         }))}
-        selected={watch("categoryCode")}
+        selected={selectedCategory}
         error={errors.categoryCode?.message}
         register={register}
       />
@@ -274,7 +277,7 @@ export function ContactsForm({ categories }: Props) {
         label={fieldLabels.contactMethod}
         name="contactMethod"
         options={CONTACT_METHODS}
-        selected={watch("contactMethod")}
+        selected={selectedContactMethod}
         error={errors.contactMethod?.message}
         register={register}
       />
@@ -369,13 +372,24 @@ export function ContactsForm({ categories }: Props) {
             className="accent-brand-terracota-accent mt-1 size-4 shrink-0"
           />
           <span className="text-brand-muted leading-tight font-medium">
-            Согласен(на) на обработку персональных данных для ответа на
-            обращение.{" "}
+            Даю согласие на обработку персональных данных для ответа на
+            обращение. Ознакомиться с {" "}
+            <Link
+              href="/policies/consent"
+              className="hover:text-brand-milk/80 text-brand-milk"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              текстом согласия
+            </Link>
+            {" "}и{" "}
             <Link
               href="/policies/privacy"
               className="hover:text-brand-milk/80 text-brand-milk"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Политика конфиденциальности
+              политикой обработки персональных данных
             </Link>
             .
           </span>
