@@ -7,6 +7,7 @@ import { MaterialsDetailsDialog } from "./materials-details-dialog";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { getPublicDocumentUrl } from "@/lib/storage/public-document";
+import { FileDown, Send } from "lucide-react";
 
 type Props = {
   material: MaterialProduct;
@@ -96,7 +97,12 @@ export function MaterialsCard({ material }: Props) {
               "hover:bg-brand-terracota transition-colors duration-300",
             )}
           >
-            {price === "Бесплатно" ? "Получить" : "Купить"}
+            {price === "Бесплатно" ? "Скачать" : "Оформить"}
+            {price === "Бесплатно" ? (
+              <FileDown size={16} />
+            ) : (
+              <Send size={16} />
+            )}
           </Link>
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
-import { XIcon } from "lucide-react";
+import { SquareList, XIcon } from "lucide-react";
 
 import {
   Dialog,
@@ -43,6 +43,7 @@ export function MaterialsDetailsDialog({ material }: Props) {
         )}
       >
         Посмотреть состав
+        <SquareList size={16} />
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
