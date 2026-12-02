@@ -77,8 +77,8 @@ export function PublicProjectCards({
           <div className="absolute top-4 left-4">
             <h3
               className={cn(
-                "font-display text-brand-milk text-xl leading-tight",
-                "lg:text-2xl",
+                "font-display text-brand-milk text-lg leading-tight font-medium uppercase",
+                "lg:text-xl",
               )}
             >
               {project.title}
