@@ -49,3 +49,7 @@ repomix*.xml
 
 # prisma
 /src/generated/prisma/
+
+# Local UI performance reports and browser auth state
+reports/
+*.storage-state.json

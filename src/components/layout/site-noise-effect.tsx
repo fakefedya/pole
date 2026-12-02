@@ -14,6 +14,7 @@ export function NoiseEffect({ isVisible = true, className }: Props) {
   return (
     <div
       aria-hidden="true"
+      data-site-noise
       className={cn(
         "pointer-events-none fixed inset-0 z-40 overflow-hidden",
         "opacity-[0.06]",
@@ -23,7 +24,7 @@ export function NoiseEffect({ isVisible = true, className }: Props) {
       <div
         className={cn(
           "absolute -inset-1/4 bg-repeat opacity-[0.55]",
-          "animate-site-noise motion-reduce:animate-none",
+          "motion-safe:md:animate-site-noise animate-none",
         )}
         style={{
           backgroundImage: `url("${NOISE_IMAGE}")`,

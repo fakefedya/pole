@@ -6,7 +6,27 @@ import { getPublicMediaBaseUrl } from './src/lib/storage/public-media-config'
 const mediaBaseUrl = new URL(getPublicMediaBaseUrl())
 const mediaPath = mediaBaseUrl.pathname.replace(/\/$/, '')
 
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+  // Conservative CSP that does not break Next.js hydration or inline Motion styles.
+  // A complete nonce-based script-src policy requires a separate browser-tested rollout.
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+  ...(process.env.NODE_ENV === 'production'
+    ? [{ key: 'Strict-Transport-Security', value: 'max-age=31536000' }]
+    : []),
+]
+
 const nextConfig: NextConfig = {
+	poweredByHeader: false,
+	async headers() {
+		return [
+			{ source: '/:path*', headers: securityHeaders },
+			{ source: '/dashboard/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+		]
+	},
 	cacheComponents: true,
 	partialPrefetching: true,
 	images: {

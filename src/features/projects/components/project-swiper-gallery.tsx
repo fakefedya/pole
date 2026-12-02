@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -36,7 +36,7 @@ const paginationStyles: CSSProperties & Record<`--${string}`, string> = {
 };
 const formatNumber = (value: number) => String(value);
 
-function ProjectSlide({
+const ProjectSlide = memo(function ProjectSlide({
   project,
   index,
 }: {
@@ -127,7 +127,7 @@ function ProjectSlide({
       )}
     </article>
   );
-}
+});
 
 export function ProjectSwiperGallery({ projects }: Props) {
   const swiperRef = useRef<SwiperInstance | null>(null);
@@ -248,12 +248,13 @@ export function ProjectSwiperGallery({ projects }: Props) {
       <div className="text-brand-milk pointer-events-none absolute inset-0 z-30">
         <div
           className={cn(
-            "bg-brand-black/50 absolute top-1/2 left-5 flex -translate-y-1/2 rounded-sm px-3 py-1 text-xs font-medium tabular-nums backdrop-blur-lg",
+            "bg-brand-black/50 absolute top-1/2 left-5 flex -translate-y-1/2 items-center gap-x-1 rounded-sm px-3 py-1 text-xs font-medium tabular-nums backdrop-blur-lg",
             "lg:left-7.5",
           )}
         >
           <span aria-live="polite">{formatNumber(activeIndex + 1)}</span>
-          <span aria-hidden="true"> / {formatNumber(total)}</span>
+          <span>/</span>
+          <span aria-hidden="true">{formatNumber(total)}</span>
         </div>
       </div>
     </section>
