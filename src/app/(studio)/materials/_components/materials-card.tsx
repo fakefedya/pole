@@ -16,7 +16,7 @@ type Props = {
 export function MaterialsCard({ material }: Props) {
   const price =
     material.price === null
-      ? "Стоимость уточняется"
+      ? "Скоро в продаже"
       : material.price === 0
         ? "Бесплатно"
         : formatPrice(material.price, "RUB_FIXED");
@@ -57,15 +57,26 @@ export function MaterialsCard({ material }: Props) {
         </div>
       </div>
       <div className={cn("flex h-full flex-col gap-y-4 p-5", "lg:p-10")}>
-        <span
-          className={cn(
-            "w-fit rounded-full border border-current/25 px-2 py-1 text-sm font-medium uppercase",
-            "bg-brand-terracota/10 text-brand-terracota-accent lg:px-4",
+        <div className="flex gap-x-2">
+          {material.id === "ergonomic-full" && (
+            <span
+              className={cn(
+                "w-fit rounded-full border border-current/25 px-2 py-1 text-sm font-semibold uppercase",
+                "text-brand-milk bg-brand-terracota lg:px-4",
+              )}
+            >
+              Акция
+            </span>
           )}
-        >
-          {material.type}
-        </span>
-
+          <span
+            className={cn(
+              "w-fit rounded-full border border-current/25 px-2 py-1 text-sm font-semibold uppercase",
+              "bg-brand-terracota/10 text-brand-terracota-accent lg:px-4",
+            )}
+          >
+            {material.type}
+          </span>
+        </div>
         <h3 className="text-brand-milk text-xl font-medium">
           {material.title}
         </h3>
@@ -74,36 +85,48 @@ export function MaterialsCard({ material }: Props) {
         </p>
         <p
           className={cn(
-            price === "Стоимость уточняется" && "text-brand-muted",
-            (price === "Бесплатно" || price !== "Стоимость уточняется") &&
+            price === "Скоро в продаже" && "text-brand-muted",
+            (price === "Бесплатно" || price !== "Скоро в продаже") &&
               "text-2xl text-orange-500",
-            "mt-auto flex min-h-8 items-end font-semibold",
+            "item-center mt-auto flex min-h-8 items-end gap-x-3 font-semibold",
           )}
         >
           {price}
+          {material.id === "ergonomic-full" && (
+            <span
+              className={cn(
+                "text-brand-terracota-accent/80 relative text-lg",
+                "after:border-brand-muted after:absolute after:inset-x-0 after:top-1/2 after:-rotate-8 after:border-t-2 after:content-['']",
+              )}
+            >
+              1580 ₽
+            </span>
+          )}
         </p>
         <div className="flex flex-wrap gap-2">
           <MaterialsDetailsDialog material={material} />
-          <Link
-            href={
-              material.id === "renovation-budget"
-                ? getPublicDocumentUrl(material.href)
-                : material.href
-            }
-            className={cn(
-              buttonVariants({ variant: "default", size: "lg" }),
-              "flex h-12 w-fit items-center gap-2 px-5 text-sm",
-              "bg-brand-terracota-accent text-brand-milk",
-              "hover:bg-brand-terracota transition-colors duration-300",
-            )}
-          >
-            {price === "Бесплатно" ? "Скачать" : "Оформить"}
-            {price === "Бесплатно" ? (
-              <FileDown size={16} />
-            ) : (
-              <Send size={16} />
-            )}
-          </Link>
+          {material.price !== null && (
+            <Link
+              href={
+                material.id === "renovation-budget"
+                  ? getPublicDocumentUrl(material.href)
+                  : material.href
+              }
+              className={cn(
+                buttonVariants({ variant: "default", size: "lg" }),
+                "flex h-12 w-fit items-center gap-2 px-5 text-sm",
+                "bg-brand-terracota-accent text-brand-milk",
+                "hover:bg-brand-terracota transition-colors duration-300",
+              )}
+            >
+              {price === "Бесплатно" ? "Скачать" : "Оформить"}
+              {price === "Бесплатно" ? (
+                <FileDown size={16} />
+              ) : (
+                <Send size={16} />
+              )}
+            </Link>
+          )}
         </div>
       </div>
     </article>

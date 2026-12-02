@@ -60,7 +60,7 @@ export function IndividualSupport({ prices }: Props) {
                       {paragraph}
                     </p>
                   ))}
-                  <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
+                  <div className="mt-auto flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
                     <SquareText
                       size={24}
                       strokeWidth={1.4}

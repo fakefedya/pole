@@ -23,7 +23,7 @@ export function SiteReveal({
   children,
   className,
   delayMs = 0,
-  offsetPx = 24,
+  offsetPx = 80,
   variant = "fade-up",
 }: SiteRevealProps) {
   const ref = useRef<HTMLDivElement>(null);

@@ -1,4 +1,5 @@
 import { SiteContainer } from "@/components/layout/site-container";
+import { SiteReveal } from "@/components/layout/site-reveal";
 import { SiteSection } from "@/components/layout/site-section";
 import { Button } from "@/components/ui/button";
 import { getPublicImageUrl } from "@/lib/storage/public-image";
@@ -26,7 +27,9 @@ export function AboutSection() {
     <SiteSection>
       <SiteContainer>
         <div className="flex flex-col gap-8">
-          <div className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}>
+          <SiteReveal
+            className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}
+          >
             <h2
               className={cn(
                 "font-display text-brand-milk text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
@@ -39,9 +42,10 @@ export function AboutSection() {
             <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
               {sectionDescription.subtitle}
             </p>
-            <div
-              className={cn("item-center flex flex-col gap-2", "sm:flex-row")}
-            >
+          </SiteReveal>
+
+          <div className={cn("item-center flex flex-col gap-2", "sm:flex-row")}>
+            <SiteReveal delayMs={100}>
               <Button
                 className={cn(
                   "bg-brand-terracota-accent h-12 w-fit cursor-pointer px-5 text-sm",
@@ -55,6 +59,8 @@ export function AboutSection() {
                 }
                 nativeButton={false}
               />
+            </SiteReveal>
+            <SiteReveal delayMs={150}>
               <Button
                 className={cn(
                   "bg-brand-terracota-accent h-12 w-fit cursor-pointer px-5 text-sm",
@@ -71,23 +77,25 @@ export function AboutSection() {
                 }
                 nativeButton={false}
               />
-            </div>
+            </SiteReveal>
           </div>
 
-          <div
-            className={cn(
-              "relative aspect-2/3 w-full overflow-hidden rounded-2xl",
-              "md:aspect-square",
-              "lg:aspect-video",
-            )}
-          >
-            <Image
-              src={SignboardSrc}
-              alt="Надпись POLE"
-              className="object-cover"
-              fill
-            />
-          </div>
+          <SiteReveal>
+            <div
+              className={cn(
+                "relative aspect-2/3 w-full overflow-hidden rounded-2xl",
+                "md:aspect-square",
+                "lg:aspect-video",
+              )}
+            >
+              <Image
+                src={SignboardSrc}
+                alt="Надпись POLE"
+                className="object-cover"
+                fill
+              />
+            </div>
+          </SiteReveal>
         </div>
       </SiteContainer>
     </SiteSection>

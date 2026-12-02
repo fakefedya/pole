@@ -6,6 +6,7 @@ import { solutions, solutionThemes } from "./solutions";
 import Image from "next/image";
 import { Fragment } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function SolutionsSection() {
   return (
@@ -29,53 +30,61 @@ export function SolutionsSection() {
                     "lg:max-w-2/3",
                   )}
                 >
-                  <h2
-                    className={cn(
-                      "font-display text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
-                      "lg:text-4xl",
-                      "xl:text-6xl",
-                    )}
-                  >
-                    {solution.title}
-                  </h2>
-
-                  {/* Варианты услуг */}
-                  <div className="flex flex-wrap gap-2">
-                    {solution.options.map((option) => (
-                      <span
-                        key={option}
-                        className={cn(
-                          "rounded-full border border-current/25 px-2 py-1 text-sm",
-                          "lg:px-4",
-                        )}
-                      >
-                        {option}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Описание */}
-                  <p className={cn("text-xl", "lg:text-2xl")}>
-                    {solution.description}
-                  </p>
-
-                  {/* CTA */}
-                  <div className="mt-4">
-                    <Link
-                      href={solution.action.href}
+                  <SiteReveal>
+                    <h2
                       className={cn(
-                        "inline-flex items-center justify-center gap-2",
-                        "rounded-full px-6 py-3",
-                        "text-sm font-medium",
-                        "transition-opacity hover:opacity-80",
-                        solution.action.bgColor,
-                        solution.action.textColor,
+                        "font-display text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
+                        "lg:text-4xl",
+                        "xl:text-6xl",
                       )}
                     >
-                      {solution.action.label}
-                      <ArrowUpRight size={16} />
-                    </Link>
-                  </div>
+                      {solution.title}
+                    </h2>
+                  </SiteReveal>
+
+                  {/* Варианты услуг */}
+                  <SiteReveal>
+                    <div className="flex flex-wrap gap-2">
+                      {solution.options.map((option) => (
+                        <span
+                          key={option}
+                          className={cn(
+                            "rounded-full border border-current/25 px-2 py-1 text-sm",
+                            "lg:px-4",
+                          )}
+                        >
+                          {option}
+                        </span>
+                      ))}
+                    </div>
+                  </SiteReveal>
+
+                  {/* Описание */}
+                  <SiteReveal>
+                    <p className={cn("text-xl", "lg:text-2xl")}>
+                      {solution.description}
+                    </p>
+                  </SiteReveal>
+
+                  {/* CTA */}
+                  <SiteReveal>
+                    <div className="mt-4">
+                      <Link
+                        href={solution.action.href}
+                        className={cn(
+                          "inline-flex items-center justify-center gap-2",
+                          "rounded-full px-6 py-3",
+                          "text-sm font-medium",
+                          "transition-opacity hover:opacity-80",
+                          solution.action.bgColor,
+                          solution.action.textColor,
+                        )}
+                      >
+                        {solution.action.label}
+                        <ArrowUpRight size={16} />
+                      </Link>
+                    </div>
+                  </SiteReveal>
                 </div>
                 <div
                   role="region"
@@ -89,53 +98,55 @@ export function SolutionsSection() {
                   )}
                 >
                   {solution.images &&
-                    solution.images.map((image) => (
-                      <div
-                        key={image.alt}
-                        className={cn(
-                          "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl",
-                          "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none",
-                        )}
-                      >
-                        <Image
-                          src={image.src}
-                          alt={image.alt}
-                          fill
-                          sizes="(max-width: 767px) 78vw, 25vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    ))}
-                  {solution.covers &&
-                    solution.covers.map((cover) => (
-                      <div
-                        key={cover.title}
-                        className={cn(
-                          "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl bg-[#EAE4DF] p-5",
-                          "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none",
-                        )}
-                      >
+                    solution.images.map((image, index) => (
+                      <SiteReveal delayMs={index * 100} key={image.alt}>
                         <div
                           className={cn(
-                            "bg-brand-milk flex h-full w-full flex-col p-6",
-                            "group-odd:-rotate-4",
-                            "group-even:rotate-4",
-                            "transition-transform duration-300 group-hover:rotate-0",
+                            "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl",
+                            "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none",
                           )}
                         >
-                          <span className="font-display text-brand-terracota text-xl font-medium">
-                            POLE
-                          </span>
-                          <span className="text-brand-charcoal font-display mt-4 mb-auto text-lg leading-tight">
-                            {cover.title}
-                          </span>
-                          <div className="mb-[45%] flex flex-col gap-5">
-                            <i className="border-brand-charcoal/30 h-1 border-b"></i>
-                            <i className="border-brand-charcoal/30 h-1 border-b"></i>
-                            <i className="border-brand-charcoal/30 h-1 border-b"></i>
+                          <Image
+                            src={image.src}
+                            alt={image.alt}
+                            fill
+                            sizes="(max-width: 767px) 78vw, 25vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      </SiteReveal>
+                    ))}
+                  {solution.covers &&
+                    solution.covers.map((cover, index) => (
+                      <SiteReveal delayMs={index * 150} key={cover.title}>
+                        <div
+                          className={cn(
+                            "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl bg-[#EAE4DF] p-5",
+                            "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none",
+                          )}
+                        >
+                          <div
+                            className={cn(
+                              "bg-brand-milk flex h-full w-full flex-col p-6",
+                              "group-odd:-rotate-4",
+                              "group-even:rotate-4",
+                              "transition-transform duration-300 group-hover:rotate-0",
+                            )}
+                          >
+                            <span className="font-display text-brand-terracota text-xl font-medium">
+                              POLE
+                            </span>
+                            <span className="text-brand-charcoal font-display mt-4 mb-auto text-lg leading-tight">
+                              {cover.title}
+                            </span>
+                            <div className="mb-[45%] flex flex-col gap-5">
+                              <i className="border-brand-charcoal/30 h-1 border-b"></i>
+                              <i className="border-brand-charcoal/30 h-1 border-b"></i>
+                              <i className="border-brand-charcoal/30 h-1 border-b"></i>
+                            </div>
                           </div>
                         </div>
-                      </div>
+                      </SiteReveal>
                     ))}
                 </div>
               </div>

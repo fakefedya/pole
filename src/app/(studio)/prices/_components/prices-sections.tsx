@@ -62,7 +62,7 @@ export async function PricesSections() {
                 )}
               </div>
               <div
-                className={cn("col-span-12", "lg:col-span-6 lg:col-start-7")}
+                className={cn("col-span-12", "lg:col-span-6 lg:col-start-8")}
               >
                 {section.rows.length === 0 ? (
                   <div

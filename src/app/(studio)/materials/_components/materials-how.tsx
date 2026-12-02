@@ -28,7 +28,7 @@ export function MaterialsHow() {
               {how.title}
             </h2>
           </div>
-          <div className={cn("col-span-12", "lg:col-span-6 lg:col-start-7")}>
+          <div className={cn("col-span-12", "lg:col-span-6 lg:col-start-8")}>
             <div className="flex flex-col gap-y-4">
               {how.paragraphs.map((paragraph) => (
                 <p
@@ -42,7 +42,7 @@ export function MaterialsHow() {
                 href={how.action.href}
                 className={cn(
                   buttonVariants({ variant: "default", size: "lg" }),
-                  "flex h-12 w-fit items-center gap-2 px-5 text-sm",
+                  "mt-4 flex h-12 w-fit items-center gap-2 px-5 text-sm",
                   "bg-brand-terracota-accent text-brand-milk",
                   "hover:bg-brand-terracota transition-colors duration-300",
                 )}

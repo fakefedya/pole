@@ -6,6 +6,7 @@ export type MaterialProduct = {
   type: string;
   title: string;
   description: string;
+  isAvailable: boolean;
   price: number | null;
   href: string;
   contents: readonly string[];
@@ -43,6 +44,7 @@ export const materialsInformation = {
     items: [
       {
         id: "renovation-budget",
+        isAvailable: true,
         coverColor: "bg-brand-materials-1",
         type: "Таблица Excel",
         title: "Бюджет ремонта",
@@ -58,6 +60,7 @@ export const materialsInformation = {
       },
       {
         id: "repair-planer",
+        isAvailable: true,
         coverColor: "bg-brand-materials-2",
         type: "Документ PDF",
         title: "Планер ремонта",
@@ -73,7 +76,27 @@ export const materialsInformation = {
         ],
       },
       {
+        id: "ergonomic-full",
+        isAvailable: true,
+        coverColor: "bg-brand-materials-5",
+        type: "Два Документа PDF",
+        title: "Эргономика — полный комплект",
+        description:
+          "Два альбома по эргономике интерьера в одном комплекте. Помогут самостоятельно спланировать удобное и функциональное пространство, проверить расположение мебели, необходимые расстояния и размеры с учётом повседневных сценариев жизни.",
+        price: 1290,
+        href: "/contacts",
+        contents: [
+          "Эргономика гостиных, спален и детских комнат.",
+          "Организация рабочих зон.",
+          "Планирование кухни и обеденной зоны.",
+          "Эргономика санузлов.",
+          "Организация систем хранения.",
+          "Наглядные схемы, размеры и рекомендации.",
+        ],
+      },
+      {
         id: "ergonomic-room",
+        isAvailable: true,
         coverColor: "bg-brand-materials-3",
         type: "Документ PDF",
         title: "Эргономика: жилые комнаты",
@@ -90,6 +113,7 @@ export const materialsInformation = {
       },
       {
         id: "ergonomic-kitchen",
+        isAvailable: true,
         coverColor: "bg-brand-materials-4",
         type: "Документ PDF",
         title: "Эргономика: кухня, санузел и хранение",
@@ -106,7 +130,8 @@ export const materialsInformation = {
       },
       {
         id: "shopping-plan",
-        coverColor: "bg-brand-materials-5",
+        isAvailable: true,
+        coverColor: "bg-brand-materials-1",
         type: "Таблица Excel",
         title: "План покупок",
         description:
@@ -118,6 +143,45 @@ export const materialsInformation = {
           "Таблицы для внесения выбранных товаров и материалов.",
           "Поля для стоимости, ссылок и комментариев.",
           "Единое пространство для ведения и актуализации списка покупок.",
+        ],
+      },
+      {
+        id: "arrangement-instruction",
+        isAvailable: false,
+        coverColor: "bg-brand-materials-3",
+        type: "Документ PDF",
+        title: "Инструкция по обустройству",
+        description:
+          "Практическое руководство по созданию целостного и комфортного интерьера. Поможет самостоятельно подобрать мебель, отделочные материалы, освещение и декор, избежать случайных покупок и объединить отдельные элементы в гармоничное пространство.",
+        price: null,
+        href: "/contacts",
+        contents: [
+          "Принципы формирования целостного интерьера.",
+          "Подбор и сочетание цветов, фактур и материалов.",
+          "Рекомендации по выбору мебели.",
+          "Организация освещения.",
+          "Подбор текстиля, аксессуаров и декора.",
+          "Распространённые ошибки при обустройстве интерьера.",
+        ],
+      },
+      {
+        id: "repair-and-finishing-details",
+        isAvailable: false,
+        coverColor: "bg-brand-materials-2",
+        type: "Документ PDF",
+        title: "Узлы ремонта и отделки",
+        description:
+          "Наглядное руководство по техническим деталям интерьера, которые важно продумать ещё до начала отделочных работ. Поможет разобраться в особенностях стыков, примыканий и конструктивных решений, избежать распространённых ошибок и заранее обсудить необходимые детали со строителями.",
+        price: null,
+        href: "/contacts",
+        contents: [
+          "Стыки различных напольных покрытий.",
+          "Примыкания стен, пола и потолка.",
+          "Решения по оформлению дверных проёмов.",
+          "Особенности монтажа плинтусов и скрытых профилей.",
+          "Узлы встроенного освещения.",
+          "Примыкания встроенной мебели к отделочным поверхностям.",
+          "Наглядные схемы и пояснения.",
         ],
       },
     ],

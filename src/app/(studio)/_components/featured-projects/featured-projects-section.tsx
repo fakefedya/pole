@@ -6,6 +6,7 @@ import { SiteSection } from "@/components/layout/site-section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export async function FeaturedProjectsSection() {
   const projects = await getFeaturedProjects();
@@ -14,7 +15,9 @@ export async function FeaturedProjectsSection() {
     <SiteSection id="featured-projects" className="min-h-dvh">
       <SiteContainer>
         <div className="flex flex-col gap-y-8">
-          <div className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}>
+          <SiteReveal
+            className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}
+          >
             <h2
               id="featured-projects-title"
               className={cn(
@@ -30,6 +33,8 @@ export async function FeaturedProjectsSection() {
               создаём понятные инструменты для самостоятельной работы с
               интерьером.
             </p>
+          </SiteReveal>
+          <SiteReveal delayMs={100}>
             <Link
               href="/projects"
               className={cn(
@@ -42,8 +47,11 @@ export async function FeaturedProjectsSection() {
               Смотреть все проекты
               <ArrowUpRight size={16} />
             </Link>
-          </div>
-          <PublicProjectCards projects={projects} layout="expandable" />
+          </SiteReveal>
+
+          <SiteReveal>
+            <PublicProjectCards projects={projects} layout="expandable" />
+          </SiteReveal>
         </div>
       </SiteContainer>
     </SiteSection>
