@@ -27,7 +27,7 @@ export function ReadyTabs({ interiors, capsules }: Props) {
           >
             <TabsTrigger
               className={cn(
-                "text-brand-milk/60 cursor-pointer p-4 text-base font-medium",
+                "text-brand-milk/60 cursor-pointer p-3 text-base font-medium",
                 "data-active:bg-brand-terracota-accent data-active:text-brand-milk",
                 "hover:data-active:text-brand-milk transition-colors duration-300",
                 "hover:text-brand-milk",
@@ -39,7 +39,7 @@ export function ReadyTabs({ interiors, capsules }: Props) {
             </TabsTrigger>
             <TabsTrigger
               className={cn(
-                "text-brand-milk/60 cursor-pointer p-4 text-base font-medium",
+                "text-brand-milk/60 cursor-pointer p-3 text-base font-medium",
                 "data-active:bg-brand-terracota-accent data-active:text-brand-milk",
                 "hover:data-active:text-brand-milk transition-colors duration-300",
                 "hover:text-brand-milk",

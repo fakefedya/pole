@@ -101,8 +101,7 @@ export function PassportCaseStudy() {
               <figure className="col-span-4 rounded-2xl bg-neutral-900">
                 <div
                   className={cn(
-                    "relative m-2 aspect-square items-center overflow-hidden rounded-xl",
-                    "xl:aspect-3/4",
+                    "relative m-2 aspect-3/4 items-center overflow-hidden rounded-xl",
                   )}
                 >
                   <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">

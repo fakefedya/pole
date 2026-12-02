@@ -48,22 +48,23 @@ export function MaterialsDetailsDialog({ material }: Props) {
         showCloseButton={false}
         data-lenis-prevent=""
         className={cn(
-          "flex max-h-[calc(100dvh-2rem)] flex-col gap-y-8 overflow-y-auto overscroll-contain rounded-2xl bg-neutral-900 p-10",
-          "lg:max-w-xl",
+          "flex max-h-[calc(100dvh-2rem)] flex-col gap-y-8 overflow-y-auto overscroll-contain rounded-2xl bg-neutral-900",
+          "lg:max-w-xl lg:p-10",
         )}
       >
         <DialogClose
           type="button"
           aria-label="Закрыть окно"
           className={cn(
-            "text-brand-neutral border-brand-milk/15 bg-brand-charcoal/75 absolute top-10 right-10 flex size-12 cursor-pointer items-center justify-center rounded-full border",
+            "text-brand-neutral border-brand-milk/15 bg-brand-charcoal/75 absolute top-5 right-5 flex size-10 cursor-pointer items-center justify-center rounded-full border",
             "hover:border-brand-terracota-accent hover:bg-brand-terracota/20 hover:text-brand-milk transition-colors",
             "focus-visible:outline-brand-terracota-accent focus-visible:outline-2 focus-visible:outline-offset-2",
+            "lg:top-7.5 lg:right-7.5 lg:size-12 lg:p-4",
           )}
         >
           <XIcon aria-hidden="true" className="size-4" />
         </DialogClose>
-        <DialogHeader className="gap-y-4 pr-9">
+        <DialogHeader className="gap-y-4">
           <DialogTitle className="text-brand-milk text-3xl font-medium">
             {material.title}
           </DialogTitle>

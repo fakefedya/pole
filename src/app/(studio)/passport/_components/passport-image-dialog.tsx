@@ -60,8 +60,9 @@ export function PassportImageDialog({ preview, imageUrl, children }: Props) {
         />
         <DialogClose
           className={cn(
-            "bg-brand-charcoal/10 absolute top-10 right-10 cursor-pointer rounded-full p-4",
+            "bg-brand-charcoal/10 absolute top-5 right-5 cursor-pointer rounded-full p-2",
             "hover:bg-brand-charcoal/20 transition-colors duration-300",
+            "lg:top-7.5 lg:right-7.5 lg:p-4",
           )}
           type="button"
         >

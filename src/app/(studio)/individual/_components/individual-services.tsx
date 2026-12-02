@@ -26,10 +26,8 @@ export function IndividualServices({ prices }: Props) {
             <article
               className={cn(
                 "col-span-12 p-5",
-                "lg:col-span-6",
-                "odd:border-brand-milk/15 odd:border-r odd:pr-10",
                 "even:pl-6",
-                "lg:p-10",
+                "lg:odd:border-brand-milk/15 lg:col-span-6 lg:p-10 lg:odd:border-r lg:odd:pr-10",
               )}
               id={service.id}
               key={service.code}
