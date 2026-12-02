@@ -3,6 +3,7 @@ import { SiteHeaderSkeleton } from "./_components/studio-page-skeletons";
 import "lenis/dist/lenis.css";
 
 import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteFooterVisibility } from "@/components/layout/site-footer-visibility";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteSmoothScroll } from "@/components/layout/site-smooth-scroll";
 import { SiteMain } from "@/components/layout/site-main";
@@ -17,7 +18,11 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
       <SiteMain>{children}</SiteMain>
 
-      <SiteFooter />
+      <Suspense fallback={null}>
+        <SiteFooterVisibility>
+          <SiteFooter />
+        </SiteFooterVisibility>
+      </Suspense>
       <NoiseEffect />
     </SiteSmoothScroll>
   );

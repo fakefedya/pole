@@ -29,8 +29,9 @@ export function ProjectHoverLink({ slug, title }: Props) {
     event: PointerEvent<HTMLAnchorElement>,
     immediate: boolean,
   ) => {
-    const nextX = event.clientX + CURSOR_OFFSET_X;
-    const nextY = event.clientY + CURSOR_OFFSET_Y;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const nextX = event.clientX - bounds.left + CURSOR_OFFSET_X;
+    const nextY = event.clientY - bounds.top + CURSOR_OFFSET_Y;
 
     if (immediate || reduceMotion) {
       x.jump(nextX);
@@ -73,7 +74,7 @@ export function ProjectHoverLink({ slug, title }: Props) {
           ease: "easeOut",
         }}
         style={{ x, y }}
-        className="bg-brand-charcoal/70 text-brand-milk pointer-events-none fixed top-0 left-0 z-20 w-max rounded-sm px-2.5 py-1 text-xs font-medium whitespace-nowrap uppercase backdrop-blur-md"
+        className="bg-brand-charcoal/70 text-brand-milk pointer-events-none absolute top-0 left-0 z-20 w-max rounded-sm px-2.5 py-1 text-xs font-medium whitespace-nowrap uppercase backdrop-blur-md"
       >
         Посмотреть проект
       </motion.div>

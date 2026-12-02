@@ -229,11 +229,11 @@ export function ProjectsIndexSkeleton() {
         <div className="absolute inset-x-0 top-0 px-5 pt-12 sm:px-9 lg:px-12">
           <Block className="h-12 w-3/5 max-w-xl lg:h-20" />
         </div>
-        <Block className="absolute top-1/2 left-5 h-7 w-10 -translate-y-1/2 bg-brand-milk/15 sm:left-10" />
-        <Block className="absolute top-1/2 right-5 h-7 w-10 -translate-y-1/2 bg-brand-milk/15 sm:right-10" />
-        <div className="absolute right-5 bottom-16 flex gap-2 sm:right-8">
-          <Block className="size-10 rounded-full" />
-          <Block className="size-10 rounded-full" />
+        <Block className="absolute top-1/2 left-5 h-7 w-24 -translate-y-1/2 bg-brand-milk/15 sm:left-10" />
+        <div className="absolute top-1/2 right-5 flex -translate-y-1/2 flex-col items-center gap-3 sm:right-8">
+          {Array.from({ length: 6 }, (_, index) => (
+            <Block key={index} className={cn("size-2 rounded-full", index === 0 ? "bg-brand-milk/40" : "bg-brand-milk/15")} />
+          ))}
         </div>
       </div>
     </section>
