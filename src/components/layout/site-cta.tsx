@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { SiteContainer } from "./site-container";
 import { SiteSection } from "./site-section";
+import { SiteReveal } from "./site-reveal";
 import Link from "next/link";
 import { buttonVariants } from "../ui/button";
 import { Send } from "lucide-react";
@@ -23,7 +24,7 @@ export function CTASection({
   return (
     <SiteSection className={sectionBg}>
       <SiteContainer className={cn("z-2 p-0", "lg:px-10 lg:py-48")}>
-        <div
+        <SiteReveal
           className={cn(
             "flex w-full flex-col items-center gap-y-4 px-5 py-32",
             "lg:flex-row lg:justify-between lg:rounded-full lg:px-20 lg:py-15",
@@ -58,7 +59,7 @@ export function CTASection({
               <Send className={cn("h-4 w-4", "lg:h-5 lg:w-5")} />
             </Link>
           </div>
-        </div>
+        </SiteReveal>
       </SiteContainer>
     </SiteSection>
   );
