@@ -2,8 +2,6 @@ export type LegalDetails = {
   registeredName: string | null;
   inn: string | null;
   ogrnip: string | null;
-  registrationAuthority: string | null;
-  registrationAddress: string | null;
   bankName: string | null;
   settlementAccount: string | null;
   correspondentAccount: string | null;
@@ -13,18 +11,17 @@ export type LegalDetails = {
 };
 
 export const legalDetails: LegalDetails = {
-  registeredName: "Полевая Полина Антоновна",
+  registeredName: "Индивидуальный предприниматель Полевая Полина Антоновна",
   inn: "183111587143",
   ogrnip: "324784700122383",
-  registrationAuthority: null,
-  registrationAddress: null,
-  bankName: null,
-  settlementAccount: null,
-  correspondentAccount: null,
-  bik: null,
+  bankName: 'ФИЛИАЛ "САНКТ-ПЕТЕРБУРГСКИЙ" АО "АЛЬФА-БАНК"',
+  settlementAccount: "40802810032280006012",
+  correspondentAccount: "30101810600000000786",
+  bik: "044030786",
   contactEmail: "contacts@studiopole.ru",
   contactPhone: "+7 995 607-54-11",
 };
 
 export const getOperatorName = () =>
-  legalDetails.registeredName ?? "Полевая Полина Антоновна";
+  legalDetails.registeredName ??
+  "Индивидуальный предприниматель Полевая Полина Антоновна";

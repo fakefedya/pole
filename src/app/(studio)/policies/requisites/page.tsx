@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
 import { legalDetails } from "@/config/legal-details";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Реквизиты — STUDIO POLE",
@@ -12,30 +13,53 @@ export const metadata: Metadata = {
 type Detail = { label: string; value: string | null };
 
 function DetailsGroup({
+  index,
   title,
   items,
 }: {
+  index: number;
   title: string;
   items: readonly Detail[];
 }) {
   return (
-    <section className="border-brand-milk/15 grid grid-cols-12 gap-x-8 gap-y-5 border-b py-10 lg:py-16">
-      <h2 className="font-display text-brand-milk col-span-12 text-lg leading-snug font-semibold uppercase lg:col-span-4 lg:text-xl">
-        {title}
-      </h2>
-      <dl className="col-span-12 flex min-w-0 flex-col gap-5 lg:col-span-7 lg:col-start-6">
-        {items.map(({ label, value }) => (
-          <div
-            key={label}
-            className="flex flex-col gap-2 sm:grid sm:grid-cols-5 sm:gap-5"
+    <section>
+      <div
+        className={cn(
+          "border-brand-milk/15 grid grid-cols-12 gap-x-4 gap-y-8 py-8",
+          "lg:py-16",
+        )}
+      >
+        <div className={cn("col-span-12 gap-x-4 gap-y-8", "lg:col-span-6")}>
+          <h2
+            className={cn(
+              "text-brand-milk font-display text-xl font-medium uppercase",
+            )}
           >
-            <dt className="text-brand-muted text-sm sm:col-span-2">{label}</dt>
-            <dd className="text-brand-milk text-base font-medium break-words sm:col-span-3 lg:text-lg">
-              {value ?? "Уточняется"}
-            </dd>
-          </div>
-        ))}
-      </dl>
+            <span className="text-brand-terracota-accent">{index}.</span>{" "}
+            {title}
+          </h2>
+        </div>
+        <dl
+          className={cn(
+            "col-span-12 flex min-w-0 flex-col gap-x-4 gap-y-4",
+            "lg:col-span-6 lg:col-start-8",
+          )}
+        >
+          {items.map(({ label, value }) => (
+            <div
+              key={label}
+              className={cn("flex flex-col gap-x-4", "sm:grid sm:grid-cols-5")}
+            >
+              <dt className="text-brand-muted text-base font-medium sm:col-span-2">
+                {label}
+              </dt>
+              <dd className="text-brand-milk text-base font-medium wrap-break-word sm:col-span-3 lg:text-lg">
+                {value ?? "Уточняется"}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
@@ -45,14 +69,6 @@ export function RequisitesPage() {
     { label: "Наименование ИП", value: legalDetails.registeredName },
     { label: "ИНН", value: legalDetails.inn },
     { label: "ОГРНИП", value: legalDetails.ogrnip },
-    {
-      label: "Регистрирующий орган",
-      value: legalDetails.registrationAuthority,
-    },
-    {
-      label: "Адрес для официальных обращений",
-      value: legalDetails.registrationAddress,
-    },
   ] satisfies readonly Detail[];
 
   const contact = [
@@ -62,7 +78,10 @@ export function RequisitesPage() {
 
   const banking = [
     { label: "Банк", value: legalDetails.bankName },
-    { label: "Расчётный счёт", value: legalDetails.settlementAccount },
+    {
+      label: "Расчётный счёт",
+      value: legalDetails.settlementAccount,
+    },
     {
       label: "Корреспондентский счёт",
       value: legalDetails.correspondentAccount,
@@ -74,23 +93,33 @@ export function RequisitesPage() {
   return (
     <SiteSection aria-labelledby="requisites-page-title">
       <SiteContainer className="pb-24 lg:pb-48">
-        <div className="border-brand-milk/15 flex flex-col gap-5 border-b pb-12 lg:pb-20">
-          <h1
-            id="requisites-page-title"
-            className="font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase lg:text-4xl xl:text-6xl"
-          >
-            Реквизиты
-          </h1>
-          <p className="text-brand-neutral max-w-3xl text-lg leading-relaxed lg:text-xl">
-            Информация об индивидуальном предпринимателе, от имени которого
-            работает STUDIO POLE.
-          </p>
+        <div className="flex flex-col gap-y-8">
+          <div className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}>
+            <h1
+              id="requisites-page-title"
+              className={cn(
+                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
+                "lg:text-4xl",
+                "xl:text-6xl",
+              )}
+            >
+              Реквизиты
+            </h1>
+            <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
+              Информация об индивидуальном предпринимателе, от имени которого
+              работает STUDIO POLE.
+            </p>
+          </div>
+          <DetailsGroup index={1} title="Исполнитель" items={identity} />
+          <DetailsGroup index={2} title="Контакты" items={contact} />
+          {hasBankingDetails && (
+            <DetailsGroup
+              index={3}
+              title="Банковские реквизиты"
+              items={banking}
+            />
+          )}
         </div>
-        <DetailsGroup title="01 / Исполнитель" items={identity} />
-        <DetailsGroup title="02 / Контакты" items={contact} />
-        {hasBankingDetails && (
-          <DetailsGroup title="03 / Банковские реквизиты" items={banking} />
-        )}
       </SiteContainer>
     </SiteSection>
   );
