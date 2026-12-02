@@ -146,24 +146,33 @@ export function HeroLighting({
                   "cursor-pointer place-items-center rounded-full",
                   "focus-visible:outline-2",
                   "focus-visible:outline-offset-2",
-                  "focus-visible:outline-rand-milk",
+                  "focus-visible:outline-brand-milk",
                 )}
               >
                 <span
                   className={cn(
-                    "grid size-8 place-items-center rounded-full",
+                    "relative isolate grid size-8 place-items-center rounded-full",
                     "border-brand-milk/80 border bg-black/25",
                     "backdrop-blur-sm transition-colors duration-300",
                     isSelected &&
                       "border-brand-terracota-accent bg-brand-terracota-accent/80",
                   )}
                 >
-                  {!isSelected && (
-                    <span className="bg-brand-milk/60 absolute inline-flex h-6 w-6 animate-[ping_2s_ease-in-out_infinite] rounded-full" />
-                  )}
+                  {/* The pulse stays mounted even while this hotspot is selected.
+                      Its animation clock must not restart when selection changes. */}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "pointer-events-none absolute inset-1",
+                      "transition-opacity duration-200 motion-reduce:opacity-0",
+                      isSelected ? "opacity-0" : "opacity-100",
+                    )}
+                  >
+                    <span className="bg-brand-milk/60 block size-full animate-[ping_2s_ease-in-out_infinite] rounded-full motion-reduce:animate-none" />
+                  </span>
                   <span
                     className={cn(
-                      "size-1.5 rounded-full",
+                      "relative z-10 size-1.5 rounded-full",
                       isSelected ? "bg-brand-milk" : "bg-white",
                     )}
                   />
