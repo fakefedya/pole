@@ -199,7 +199,7 @@ export const passportInformation = {
         description:
           "Классические детали стен в сочетании с современной мебелью.",
         image: {
-          objectKey: "site/passport/case-study/reference-03.jpg",
+          objectKey: "site/passport/case-study/reference-03.png",
           alt: "Референс: классические детали стен и современная мебель",
           width: 1199,
           height: 1573,

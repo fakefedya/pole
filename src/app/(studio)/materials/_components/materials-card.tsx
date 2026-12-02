@@ -6,6 +6,7 @@ import type { MaterialProduct } from "./materials-description";
 import { MaterialsDetailsDialog } from "./materials-details-dialog";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import { getPublicDocumentUrl } from "@/lib/storage/public-document";
 
 type Props = {
   material: MaterialProduct;
@@ -83,7 +84,11 @@ export function MaterialsCard({ material }: Props) {
         <div className="flex flex-wrap gap-2">
           <MaterialsDetailsDialog material={material} />
           <Link
-            href="/contacts"
+            href={
+              material.id === "renovation-budget"
+                ? getPublicDocumentUrl(material.href)
+                : material.href
+            }
             className={cn(
               buttonVariants({ variant: "default", size: "lg" }),
               "flex h-12 w-fit items-center gap-2 px-5 text-sm",

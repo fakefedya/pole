@@ -18,7 +18,7 @@ export function HeroSection() {
                 "xl:text-6xl",
               )}
             >
-              Ваш интерьер.
+              Ваш интерьер,
               <br />
               Ваш формат
             </h1>
