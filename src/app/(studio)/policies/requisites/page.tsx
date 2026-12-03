@@ -6,6 +6,7 @@ import { legalDetails } from "@/config/legal-details";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/policies/requisites" },
   title: "Реквизиты — STUDIO POLE",
   description: "Юридические и контактные сведения исполнителя STUDIO POLE.",
 };

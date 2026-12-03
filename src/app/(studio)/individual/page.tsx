@@ -9,6 +9,7 @@ import { CTASection } from "@/components/layout/site-cta";
 export const metadata = createPublicPageMetadata(
   "Индивидуальный дизайн-проект интерьера",
   "Индивидуальное проектирование интерьеров STUDIO POLE: планировочные решения, концепция, визуализации и рабочие чертежи. Санкт-Петербург и онлайн по России.",
+  "/individual",
 );
 
 const ctaInformation = {

@@ -9,6 +9,7 @@ import { HidePageScrollbar } from "@/components/layout/hide-page-scrollbar";
 export const metadata = createPublicPageMetadata(
   "Проекты интерьеров — портфолио",
   "Портфолио STUDIO POLE: реализованные и разработанные дизайн-проекты интерьеров с фотографиями, описаниями, площадью и стилистикой.",
+  "/projects",
 );
 
 async function ProjectIndex() {

@@ -12,6 +12,7 @@ import { CTASection } from "@/components/layout/site-cta";
 export const metadata = createPublicPageMetadata(
   "Дизайн интерьеров в Санкт-Петербурге и онлайн",
   "STUDIO POLE — студия дизайна интерьеров. Индивидуальные дизайн-проекты, планировки, готовые решения и полезные материалы. Санкт-Петербург и онлайн по России.",
+  "/",
 );
 
 const ctaInformation = {

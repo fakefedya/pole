@@ -19,6 +19,7 @@ import { SiteReveal } from "@/components/layout/site-reveal";
 export const metadata = createPublicPageMetadata(
   "Паспорт интерьерного стиля",
   "Персональная концепция интерьера от STUDIO POLE: анализ предпочтений и подбор направлений для отделки, мебели, освещения и декора.",
+  "/passport",
 );
 
 const ctaInformation = {

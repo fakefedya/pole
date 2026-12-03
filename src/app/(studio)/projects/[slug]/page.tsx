@@ -11,6 +11,8 @@ import { getPublishedProjectBySlug } from "@/features/projects/server/public-que
 import { cn } from "@/lib/utils";
 import { CTASection } from "@/components/layout/site-cta";
 import { SiteReveal } from "@/components/layout/site-reveal";
+import { SITE_URL } from "@/lib/seo/site-url";
+import { JsonLd } from "@/components/seo/json-ld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -34,14 +36,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const url = `${SITE_URL}/projects/${encodeURIComponent(project.slug)}`;
   return {
     title: `${project.title} | STUDIO POLE`,
+    alternates: { canonical: url },
     description:
       project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
     openGraph: {
+      type: "article",
+      locale: "ru_RU",
+      siteName: "STUDIO POLE",
+      url,
       title: project.title,
-      description: project.summary ?? undefined,
-      images: project.coverUrl ? [{ url: project.coverUrl }] : [],
+      description: project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
+      images: project.coverUrl ? [{ url: project.coverUrl, alt: project.coverImage?.alt ?? project.title }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
+      images: project.coverUrl ? [project.coverUrl] : [],
     },
   };
 }
@@ -57,8 +71,32 @@ async function PublishedProject({ params }: Props) {
   const hasDescription = project.blocks.length > 0;
   const hasGallery = galleryImages.length > 0;
 
+  const pageUrl = `${SITE_URL}/projects/${encodeURIComponent(project.slug)}`;
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Главная", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Проекты", item: `${SITE_URL}/projects` },
+      { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
+    ],
+  };
+  const projectStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${pageUrl}#project`,
+    url: pageUrl,
+    name: project.title,
+    description: project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
+    image: project.coverUrl ?? undefined,
+    creator: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "ru-RU",
+  };
+
   return (
     <article className={cn("bg-brand-milk text-brand-charcoal")}>
+      <JsonLd data={breadcrumbs} />
+      <JsonLd data={projectStructuredData} />
       <SiteContainer className={cn("mx-auto gap-12", "lg:gap-20", "xl:gap-24")}>
         <header className={cn("flex flex-col gap-8")}>
           <SiteReveal className={cn("flex min-w-0 flex-col gap-3", "sm:gap-4")}>

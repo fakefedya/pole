@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { SITE_URL } from "@/lib/seo/site-url";
 
 const boundedSans = localFont({
   src: "./fonts/bounded-variable.ttf",
@@ -16,6 +17,7 @@ const velaSans = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "STUDIO POLE",
   description:
     "STUDIO POLE — студия дизайна интерьеров в Санкт-Петербурге и онлайн по России.",

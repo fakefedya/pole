@@ -6,6 +6,7 @@ import { MaterialsHow } from "./_components/materials-how";
 export const metadata = createPublicPageMetadata(
   "Полезные материалы для ремонта и планировки",
   "Таблицы Excel, планер ремонта и альбомы по эргономике от STUDIO POLE. Помогают спланировать бюджет, покупки и удобное пространство.",
+  "/materials",
 );
 
 export function MaterialsPage() {

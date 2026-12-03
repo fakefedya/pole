@@ -8,6 +8,7 @@ import { ReadySections } from "./_components/ready-sections";
 export const metadata = createPublicPageMetadata(
   "Готовые решения для интерьера",
   "Готовые интерьерные решения STUDIO POLE: проекты квартир и подборки мебели и декора. Состав комплектов и варианты адаптации.",
+  "/ready",
 );
 
 export function ReadySolutionsPage() {

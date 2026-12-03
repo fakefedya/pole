@@ -7,6 +7,7 @@ import { StatementSection } from "./_components/statement-section";
 export const metadata = createPublicPageMetadata(
   "О студии дизайна интерьеров",
   "Знакомство со STUDIO POLE: основательница, подход к проектированию и принципы создания интерьеров. Работаем в Санкт-Петербурге и онлайн по России.",
+  "/about",
 );
 
 const ctaInformation = {

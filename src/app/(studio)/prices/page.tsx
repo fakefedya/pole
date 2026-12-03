@@ -8,6 +8,7 @@ import { HeroSection } from "./_components/hero-section";
 export const metadata = createPublicPageMetadata(
   "Цены на дизайн интерьера и услуги",
   "Стоимость услуг STUDIO POLE: полный дизайн-проект, планировочное решение, сопровождение, готовые решения и паспорт интерьерного стиля.",
+  "/prices",
 );
 
 const ctaInformation = {

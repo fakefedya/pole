@@ -8,23 +8,32 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteSmoothScroll } from "@/components/layout/site-smooth-scroll";
 import { SiteMain } from "@/components/layout/site-main";
 import { NoiseEffect } from "@/components/layout/site-noise-effect";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  organizationStructuredData,
+  websiteStructuredData,
+} from "@/lib/seo/structured-data";
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <SiteSmoothScroll>
-      <Suspense fallback={<SiteHeaderSkeleton />}>
-        <SiteHeader />
-      </Suspense>
+    <>
+      <JsonLd data={organizationStructuredData} />
+      <JsonLd data={websiteStructuredData} />
+      <SiteSmoothScroll>
+        <Suspense fallback={<SiteHeaderSkeleton />}>
+          <SiteHeader />
+        </Suspense>
 
-      <SiteMain>{children}</SiteMain>
+        <SiteMain>{children}</SiteMain>
 
-      <Suspense fallback={null}>
-        <SiteFooterVisibility>
-          <SiteFooter />
-        </SiteFooterVisibility>
-      </Suspense>
-      <NoiseEffect />
-    </SiteSmoothScroll>
+        <Suspense fallback={null}>
+          <SiteFooterVisibility>
+            <SiteFooter />
+          </SiteFooterVisibility>
+        </Suspense>
+        <NoiseEffect />
+      </SiteSmoothScroll>
+    </>
   );
 }
 

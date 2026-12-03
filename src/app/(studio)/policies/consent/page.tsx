@@ -7,6 +7,7 @@ import {
 } from "../_components/legal-document";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/policies/consent" },
   title: "Согласие на обработку персональных данных — STUDIO POLE",
   description: "Текст согласия для отправки обращения через форму STUDIO POLE.",
 };

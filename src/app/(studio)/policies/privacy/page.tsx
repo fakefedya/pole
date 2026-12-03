@@ -7,6 +7,7 @@ import {
 } from "../_components/legal-document";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/policies/privacy" },
   title: "Политика обработки персональных данных — STUDIO POLE",
   description:
     "Информация об обработке персональных данных на сайте STUDIO POLE.",
