@@ -102,7 +102,7 @@ export const individualInformation: IndividualDescription = {
         "Спецификация мебели",
         "Спецификация освещения",
       ],
-      action: { label: "Обсудить задачу", href: "/contacts" },
+      action: { label: "Обсудить проект", href: "/contacts" },
       drawings: {
         title: "Перечень рабочих чертежей",
         items: [

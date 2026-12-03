@@ -38,7 +38,7 @@ export function IndividualProcess() {
                 key={step.number}
                 className={cn("col-span-12", "lg:col-span-6", "xl:col-span-3")}
               >
-                <li>
+                <li className="h-full">
                   <div
                     className={cn(
                       "flex h-full gap-x-4",

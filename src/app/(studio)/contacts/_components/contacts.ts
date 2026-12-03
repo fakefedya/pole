@@ -46,20 +46,38 @@ export const contacts = [
   },
   {
     type: "social",
-    header: "Pinterest",
+    header: "Instagram",
     link: {
-      label: "Следить за студией",
+      label: "Процесс работы",
       href: "https://ru.pinterest.com/POLEinteriordesign/",
     },
-    icon: "brand-pinterest.svg",
+    icon: "brand-ig.svg",
   },
   {
     type: "social",
     header: "VK",
     link: {
-      label: "Группа студии",
+      label: "Новости студии",
       href: "https://vk.ru/studiopole",
     },
     icon: "brand-vk.svg",
+  },
+  {
+    type: "social",
+    header: "Telegram",
+    link: {
+      label: "Полезная информация",
+      href: "https://vk.ru/studiopole",
+    },
+    icon: "brand-tg.svg",
+  },
+  {
+    type: "social",
+    header: "Pinterest",
+    link: {
+      label: "Проекты студии",
+      href: "https://ru.pinterest.com/POLEinteriordesign/",
+    },
+    icon: "brand-pinterest.svg",
   },
 ] as readonly ContactsInfo[];

@@ -1,6 +1,11 @@
 import { InternalHref } from "@/config/site-navigation";
 import type { PriceCode } from "@/features/prices/config/price-catalog";
-import { ArrowUpRight, LucideIcon, Send } from "lucide-react";
+import {
+  ArrowUpRight,
+  LucideIcon,
+  MessageCircleText,
+  Send,
+} from "lucide-react";
 
 type PriceRow = {
   code: PriceCode;
@@ -33,7 +38,7 @@ export const pricesInformation = [
     link: {
       label: "Обсудить задачу",
       href: "/contacts",
-      icon: Send,
+      icon: MessageCircleText,
     },
     isList: true,
     rows: [

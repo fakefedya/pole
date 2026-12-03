@@ -3,7 +3,7 @@ import { ProjectDetailSkeleton } from "../../_components/studio-page-skeletons";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Images, SquareText } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
 import { SiteContainer } from "@/components/layout/site-container";
 import { Button } from "@/components/ui/button";
@@ -48,13 +48,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "STUDIO POLE",
       url,
       title: project.title,
-      description: project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
-      images: project.coverUrl ? [{ url: project.coverUrl, alt: project.coverImage?.alt ?? project.title }] : [],
+      description:
+        project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
+      images: project.coverUrl
+        ? [
+            {
+              url: project.coverUrl,
+              alt: project.coverImage?.alt ?? project.title,
+            },
+          ]
+        : [],
     },
     twitter: {
       card: "summary_large_image",
       title: project.title,
-      description: project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
+      description:
+        project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
       images: project.coverUrl ? [project.coverUrl] : [],
     },
   };
@@ -77,7 +86,12 @@ async function PublishedProject({ params }: Props) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Главная", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Проекты", item: `${SITE_URL}/projects` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Проекты",
+        item: `${SITE_URL}/projects`,
+      },
       { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
     ],
   };
@@ -87,7 +101,8 @@ async function PublishedProject({ params }: Props) {
     "@id": `${pageUrl}#project`,
     url: pageUrl,
     name: project.title,
-    description: project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
+    description:
+      project.summary ?? `Дизайн интерьера ${project.title} от STUDIO POLE`,
     image: project.coverUrl ?? undefined,
     creator: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "ru-RU",
@@ -186,7 +201,7 @@ async function PublishedProject({ params }: Props) {
                         className="flex items-center gap-2"
                       >
                         Описание проекта
-                        <SquareText size={16} aria-hidden="true" />
+                        <ArrowDown size={16} aria-hidden="true" />
                       </a>
                     }
                     className={cn(
@@ -207,7 +222,7 @@ async function PublishedProject({ params }: Props) {
                         className="flex items-center gap-2"
                       >
                         Галерея проекта
-                        <Images size={16} aria-hidden="true" />
+                        <ArrowDown size={16} aria-hidden="true" />
                       </a>
                     }
                     className={cn(
@@ -322,10 +337,11 @@ async function PublishedProject({ params }: Props) {
                 <SiteReveal
                   key={image.id}
                   delayMs={index % 2 === 0 ? 100 : 300}
+                  className="h-full"
                 >
                   <figure
                     className={cn(
-                      "flex min-w-0 items-center justify-center rounded-2xl bg-[#EAE4DF] p-3",
+                      "flex h-full min-w-0 items-center justify-center rounded-2xl bg-[#EAE4DF] p-3",
                       "sm:p-4",
                       "lg:p-6",
                     )}

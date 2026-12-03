@@ -12,7 +12,7 @@ import { getPublishedPrices } from "@/features/prices/server/queries";
 
 import { passportInformation } from "./passport-description";
 import { cn } from "@/lib/utils";
-import { ArrowRight, ArrowUpRight, Book } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Book, ShoppingCart } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { getPublicDocumentUrl } from "@/lib/storage/public-document";
 import { SiteReveal } from "@/components/layout/site-reveal";
@@ -69,7 +69,7 @@ export function PassportOrder() {
               )}
             >
               {order.action.label}
-              <ArrowUpRight size={16} />
+              <ShoppingCart size={16} />
             </Link>
           </SiteReveal>
           <SiteReveal

@@ -7,7 +7,7 @@ import { SiteSection } from "@/components/layout/site-section";
 import { SiteContainer } from "@/components/layout/site-container";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { ArrowUpRight, Send } from "lucide-react";
+import { ArrowUpRight, MessageCircleText } from "lucide-react";
 import { IndividualDrawingsAccordion } from "./individual-drawings-accordion";
 import { getPublicDocumentUrl } from "@/lib/storage/public-document";
 import { SiteReveal } from "@/components/layout/site-reveal";
@@ -60,7 +60,7 @@ export function IndividualServices({ prices }: Props) {
                     href={service.action.href}
                   >
                     {service.action.label}
-                    <Send size={16} />
+                    <MessageCircleText size={16} />
                   </Link>
                 </header>
 

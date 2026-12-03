@@ -39,13 +39,15 @@ export function IndividualSupport({ prices }: Props) {
               {support.services.map((service, index) => (
                 <SiteReveal
                   delayMs={150 * (index + 1)}
-                  className={cn(
-                    "col-span-12 flex flex-col gap-y-4 rounded-2xl bg-neutral-900 p-5",
-                    "lg:col-span-6 lg:p-10",
-                  )}
+                  className={cn("col-span-12 h-full", "lg:col-span-6")}
                   key={service.code}
                 >
-                  <article>
+                  <article
+                    className={cn(
+                      "flex h-full flex-col gap-y-4 rounded-2xl bg-neutral-900 p-5",
+                      "lg:p-10",
+                    )}
+                  >
                     <h3
                       className={cn(
                         "text-brand-milk font-display text-2xl font-semibold",
