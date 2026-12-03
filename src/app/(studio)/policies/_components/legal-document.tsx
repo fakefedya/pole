@@ -4,6 +4,7 @@ import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
 import type { InternalHref } from "@/config/site-navigation";
 import { cn } from "@/lib/utils";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export type LegalSection = {
   title: string;
@@ -23,7 +24,9 @@ export function LegalDocument({ title, lead, sections, related }: Props) {
     <SiteSection aria-labelledby="legal-page-title">
       <SiteContainer className={cn("pb-24 lg:pb-48")}>
         <div className="flex flex-col gap-y-8">
-          <div className={cn("flex max-w-full flex-col gap-4", "lg:max-w-3/4")}>
+          <SiteReveal
+            className={cn("flex max-w-full flex-col gap-4", "lg:max-w-3/4")}
+          >
             <h1
               id="legal-page-title"
               className={cn(
@@ -37,7 +40,7 @@ export function LegalDocument({ title, lead, sections, related }: Props) {
             <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
               {lead}
             </p>
-          </div>
+          </SiteReveal>
           <div>
             {sections.map((section, index) => (
               <section
@@ -48,7 +51,8 @@ export function LegalDocument({ title, lead, sections, related }: Props) {
                   "lg:py-16",
                 )}
               >
-                <div
+                <SiteReveal
+                  delayMs={150}
                   className={cn("col-span-12 gap-x-4 gap-y-8", "lg:col-span-6")}
                 >
                   <h2
@@ -62,9 +66,12 @@ export function LegalDocument({ title, lead, sections, related }: Props) {
                     </span>{" "}
                     {section.title}
                   </h2>
-                </div>
+                </SiteReveal>
 
-                <div className="text-brand-neutral col-span-12 flex min-w-0 flex-col gap-x-4 gap-y-8 text-base leading-relaxed lg:col-span-6 lg:col-start-8 lg:text-lg">
+                <SiteReveal
+                  delayMs={250}
+                  className="text-brand-neutral col-span-12 flex min-w-0 flex-col gap-x-4 gap-y-8 text-base leading-relaxed lg:col-span-6 lg:col-start-8 lg:text-lg"
+                >
                   {section.paragraphs?.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -75,7 +82,7 @@ export function LegalDocument({ title, lead, sections, related }: Props) {
                       ))}
                     </ul>
                   )}
-                </div>
+                </SiteReveal>
               </section>
             ))}
           </div>

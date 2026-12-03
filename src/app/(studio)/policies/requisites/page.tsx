@@ -4,6 +4,7 @@ import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
 import { legalDetails } from "@/config/legal-details";
 import { cn } from "@/lib/utils";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/policies/requisites" },
@@ -95,7 +96,9 @@ export function RequisitesPage() {
     <SiteSection aria-labelledby="requisites-page-title">
       <SiteContainer className="pb-24 lg:pb-48">
         <div className="flex flex-col gap-y-8">
-          <div className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}>
+          <SiteReveal
+            className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}
+          >
             <h1
               id="requisites-page-title"
               className={cn(
@@ -110,15 +113,21 @@ export function RequisitesPage() {
               Информация об индивидуальном предпринимателе, от имени которого
               работает STUDIO POLE.
             </p>
-          </div>
-          <DetailsGroup index={1} title="Исполнитель" items={identity} />
-          <DetailsGroup index={2} title="Контакты" items={contact} />
+          </SiteReveal>
+          <SiteReveal delayMs={150}>
+            <DetailsGroup index={1} title="Исполнитель" items={identity} />
+          </SiteReveal>
+          <SiteReveal delayMs={200}>
+            <DetailsGroup index={2} title="Контакты" items={contact} />
+          </SiteReveal>
           {hasBankingDetails && (
-            <DetailsGroup
-              index={3}
-              title="Банковские реквизиты"
-              items={banking}
-            />
+            <SiteReveal delayMs={250}>
+              <DetailsGroup
+                index={3}
+                title="Банковские реквизиты"
+                items={banking}
+              />
+            </SiteReveal>
           )}
         </div>
       </SiteContainer>
