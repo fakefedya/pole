@@ -1,8 +1,14 @@
+import { createPublicPageMetadata } from "@/lib/seo/metadata";
 import { Suspense } from "react";
 import { PricesSectionsSkeleton } from "../_components/studio-page-skeletons";
 import { PricesSections } from "./_components/prices-sections";
 import { CTASection } from "@/components/layout/site-cta";
 import { HeroSection } from "./_components/hero-section";
+
+export const metadata = createPublicPageMetadata(
+  "Цены на дизайн интерьера и услуги",
+  "Стоимость услуг STUDIO POLE: полный дизайн-проект, планировочное решение, сопровождение, готовые решения и паспорт интерьерного стиля.",
+);
 
 const ctaInformation = {
   title: "Не уверены, что выбрать?",

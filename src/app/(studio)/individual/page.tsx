@@ -1,10 +1,15 @@
-
+import { createPublicPageMetadata } from "@/lib/seo/metadata";
 import { Suspense } from "react";
 import { IndividualSectionsSkeleton } from "../_components/studio-page-skeletons";
 
 import { IndividualHeroSection } from "./_components/individual-hero";
 import { IndividualSections } from "./_components/individual-sections";
 import { CTASection } from "@/components/layout/site-cta";
+
+export const metadata = createPublicPageMetadata(
+  "Индивидуальный дизайн-проект интерьера",
+  "Индивидуальное проектирование интерьеров STUDIO POLE: планировочные решения, концепция, визуализации и рабочие чертежи. Санкт-Петербург и онлайн по России.",
+);
 
 const ctaInformation = {
   title: "Начнём с вашей задачи",

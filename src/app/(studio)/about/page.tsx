@@ -1,7 +1,13 @@
+import { createPublicPageMetadata } from "@/lib/seo/metadata";
 import { CTASection } from "@/components/layout/site-cta";
 import { ApproachSection } from "./_components/approach-section";
 import { HeroSection } from "./_components/hero-section";
 import { StatementSection } from "./_components/statement-section";
+
+export const metadata = createPublicPageMetadata(
+  "О студии дизайна интерьеров",
+  "Знакомство со STUDIO POLE: основательница, подход к проектированию и принципы создания интерьеров. Работаем в Санкт-Петербурге и онлайн по России.",
+);
 
 const ctaInformation = {
   title: "Давайте познакомимся",

@@ -42,7 +42,7 @@ export function HeroSection() {
               )}
             >
               <SiteReveal>
-                <h2
+                <h1
                   className={cn(
                     "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
                     "lg:text-4xl",
@@ -50,7 +50,7 @@ export function HeroSection() {
                   )}
                 >
                   {sectionDescription.title}
-                </h2>
+                </h1>
               </SiteReveal>
               {sectionDescription.subtitle.map((el, index) => (
                 <SiteReveal delayMs={index * 100} key={el}>

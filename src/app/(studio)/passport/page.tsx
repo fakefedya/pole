@@ -1,3 +1,4 @@
+import { createPublicPageMetadata } from "@/lib/seo/metadata";
 import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
 
@@ -14,6 +15,11 @@ import { PassportFaq } from "./_components/passport-faq";
 import { cn } from "@/lib/utils";
 import { CTASection } from "@/components/layout/site-cta";
 import { SiteReveal } from "@/components/layout/site-reveal";
+
+export const metadata = createPublicPageMetadata(
+  "Паспорт интерьерного стиля",
+  "Персональная концепция интерьера от STUDIO POLE: анализ предпочтений и подбор направлений для отделки, мебели, освещения и декора.",
+);
 
 const ctaInformation = {
   title: "Интерьер, в котором узнаете себя",

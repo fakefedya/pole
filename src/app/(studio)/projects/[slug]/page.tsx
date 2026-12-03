@@ -97,8 +97,8 @@ async function PublishedProject({ params }: Props) {
                   delayMs={150}
                   className={cn("col-span-12 grid grid-cols-12")}
                 >
-                  <span className="col-span-6 font-medium">Локация:</span>
-                  <span className="col-span-6">{project.location}</span>
+                  <dt className="col-span-6 font-medium">Локация:</dt>
+                  <dd className="col-span-6">{project.location}</dd>
                 </SiteReveal>
               )}
               {project.areaSqM && (
@@ -106,8 +106,8 @@ async function PublishedProject({ params }: Props) {
                   delayMs={250}
                   className={cn("col-span-12 grid grid-cols-12")}
                 >
-                  <span className="col-span-6 font-medium">Площадь:</span>
-                  <span className="col-span-6">{project.areaSqM} м²</span>
+                  <dt className="col-span-6 font-medium">Площадь:</dt>
+                  <dd className="col-span-6">{project.areaSqM} м²</dd>
                 </SiteReveal>
               )}
               {project.style && (
@@ -115,8 +115,8 @@ async function PublishedProject({ params }: Props) {
                   delayMs={350}
                   className={cn("col-span-12 grid grid-cols-12")}
                 >
-                  <span className="col-span-6 font-medium">Стиль:</span>
-                  <span className="col-span-6">{project.style}</span>
+                  <dt className="col-span-6 font-medium">Стиль:</dt>
+                  <dd className="col-span-6">{project.style}</dd>
                 </SiteReveal>
               )}
               {project.year && (
@@ -124,8 +124,8 @@ async function PublishedProject({ params }: Props) {
                   delayMs={450}
                   className={cn("col-span-12 grid grid-cols-12")}
                 >
-                  <span className="col-span-6 font-medium">Год:</span>
-                  <span className="col-span-6">{project.year}</span>
+                  <dt className="col-span-6 font-medium">Год:</dt>
+                  <dd className="col-span-6">{project.year}</dd>
                 </SiteReveal>
               )}
             </dl>

@@ -8,6 +8,7 @@ import { SiteReveal } from "@/components/layout/site-reveal";
 export function HeroSection() {
   return (
     <HeroLighting scenes={scenes} hotspots={hotspots}>
+      <h1 className="sr-only">STUDIO POLE — студия дизайна интерьеров</h1>
       <div
         className={cn(
           "absolute top-5 left-5 z-5 block",

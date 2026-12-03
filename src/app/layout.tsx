@@ -17,7 +17,9 @@ const velaSans = localFont({
 
 export const metadata: Metadata = {
   title: "STUDIO POLE",
-  description: "Студия дизайна интерьеров",
+  description:
+    "STUDIO POLE — студия дизайна интерьеров в Санкт-Петербурге и онлайн по России.",
+  applicationName: "STUDIO POLE",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -20,7 +20,7 @@ export function MaterialsHero() {
               "lg:text-4xl",
               "xl:text-6xl",
             )}
-            id="ready-page-title"
+            id="materials-page-title"
           >
             {hero.titleLines.map((line) => (
               <span key={line}>{line} </span>
