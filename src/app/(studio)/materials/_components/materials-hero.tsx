@@ -3,6 +3,7 @@ import { SiteSection } from "@/components/layout/site-section";
 
 import { materialsInformation } from "./materials-description";
 import { cn } from "@/lib/utils";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function MaterialsHero() {
   const { hero } = materialsInformation;
@@ -10,7 +11,9 @@ export function MaterialsHero() {
   return (
     <SiteSection aria-labelledby="materials-page-title">
       <SiteContainer>
-        <div className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}>
+        <SiteReveal
+          className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}
+        >
           <h1
             className={cn(
               "font-display text-brand-milk text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
@@ -26,7 +29,7 @@ export function MaterialsHero() {
           <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
             {hero.description}
           </p>
-        </div>
+        </SiteReveal>
       </SiteContainer>
     </SiteSection>
   );

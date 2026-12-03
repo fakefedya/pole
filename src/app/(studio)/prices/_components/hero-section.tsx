@@ -4,13 +4,16 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { pricesInformation } from "./prices-description";
 import { ArrowDown } from "lucide-react";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function HeroSection() {
   return (
     <SiteSection>
       <SiteContainer>
         <div className="flex flex-col gap-y-4">
-          <div className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}>
+          <SiteReveal
+            className={cn("flex max-w-full flex-col gap-4", "lg:max-w-2/3")}
+          >
             <h1
               className={cn(
                 "font-display text-brand-milk text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
@@ -26,25 +29,26 @@ export function HeroSection() {
               Индивидуальный проект, готовое решение или помощь с выбором.{" "}
               Сравните состав и стоимость — и выберите то, что нужно вам.
             </p>
-          </div>
+          </SiteReveal>
           <div className={cn("flex flex-wrap items-center gap-2")}>
-            {pricesInformation.map((el) => {
+            {pricesInformation.map((el, index) => {
               const anchorLink = `#${el.id}`;
 
               return (
-                <Button
-                  key={el.label}
-                  className={cn(
-                    "border-brand-milk/15 h-12 w-fit cursor-pointer border px-5 text-sm",
-                    "hover:border-brand-terracota-accent transition-colors duration-300",
-                  )}
-                  render={
-                    <a className="flex items-center gap-2" href={anchorLink}>
-                      {el.label} <ArrowDown size={16} />
-                    </a>
-                  }
-                  nativeButton={false}
-                />
+                <SiteReveal delayMs={150 * (index + 1)} key={el.label}>
+                  <Button
+                    className={cn(
+                      "border-brand-milk/15 h-12 w-fit cursor-pointer border px-5 text-sm",
+                      "hover:border-brand-terracota-accent transition-colors duration-300",
+                    )}
+                    render={
+                      <a className="flex items-center gap-2" href={anchorLink}>
+                        {el.label} <ArrowDown size={16} />
+                      </a>
+                    }
+                    nativeButton={false}
+                  />
+                </SiteReveal>
               );
             })}
           </div>

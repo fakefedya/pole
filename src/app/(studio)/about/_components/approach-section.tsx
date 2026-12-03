@@ -1,4 +1,5 @@
 import { SiteContainer } from "@/components/layout/site-container";
+import { SiteReveal } from "@/components/layout/site-reveal";
 import { SiteSection } from "@/components/layout/site-section";
 import { cn } from "@/lib/utils";
 
@@ -26,14 +27,16 @@ export function ApproachSection() {
       <SiteContainer className={cn("pb-24", "lg:pb-10")}>
         <div className="grid grid-cols-12 gap-x-8 gap-y-8">
           <div className={cn("col-span-12", "lg:col-span-6")}>
-            <h3
-              className={cn(
-                "text-brand-milk font-display text-2xl font-semibold",
-                "lg:text-3xl",
-              )}
-            >
-              Что для нас важно в интерьере
-            </h3>
+            <SiteReveal>
+              <h3
+                className={cn(
+                  "text-brand-milk font-display text-2xl font-semibold",
+                  "lg:text-3xl",
+                )}
+              >
+                Что для нас важно в интерьере
+              </h3>
+            </SiteReveal>
           </div>
           <div
             className={cn(
@@ -41,18 +44,20 @@ export function ApproachSection() {
               "lg:col-span-6 lg:pl-20",
             )}
           >
-            {approachDescription.map((el) => (
-              <div key={el.title} className="flex flex-col gap-y-4">
-                <h4
-                  className={cn(
-                    "text-brand-milk text-xl font-medium",
-                    "lg:text-2xl",
-                  )}
-                >
-                  {el.title}
-                </h4>
-                <p className="text-brand-neutral text-lg">{el.description}</p>
-              </div>
+            {approachDescription.map((el, index) => (
+              <SiteReveal key={el.title} delayMs={100 * index}>
+                <div className="flex flex-col gap-y-4">
+                  <h4
+                    className={cn(
+                      "text-brand-milk text-xl font-medium",
+                      "lg:text-2xl",
+                    )}
+                  >
+                    {el.title}
+                  </h4>
+                  <p className="text-brand-neutral text-lg">{el.description}</p>
+                </div>
+              </SiteReveal>
             ))}
           </div>
         </div>

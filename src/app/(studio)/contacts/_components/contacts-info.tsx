@@ -6,6 +6,7 @@ import { listPublicContactCategories } from "@/features/contacts/server/queries"
 import { cn } from "@/lib/utils";
 import { ContactsForm } from "./contacts-form";
 import { contacts } from "./contacts";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export async function ContactsInfoSection() {
   const categories = await listPublicContactCategories();
@@ -14,7 +15,8 @@ export async function ContactsInfoSection() {
     <SiteSection>
       <SiteContainer className={cn("py-24", "lg:py-32")}>
         <div className={cn("grid w-full grid-cols-12")}>
-          <div
+          <SiteReveal
+            delayMs={150}
             className={cn(
               "border-brand-milk/15 col-span-12 min-w-0 border-b pb-10",
               "lg:col-span-5 lg:border-r lg:border-b-0 lg:pr-20 lg:pb-0",
@@ -89,8 +91,9 @@ export async function ContactsInfoSection() {
                 </div>
               </div>
             </div>
-          </div>
-          <div
+          </SiteReveal>
+          <SiteReveal
+            delayMs={250}
             className={cn(
               "col-span-12 min-w-0 pt-10",
               "lg:col-span-7 lg:px-20 lg:pt-0",
@@ -107,7 +110,7 @@ export async function ContactsInfoSection() {
               </h2>
               <ContactsForm categories={categories} />
             </div>
-          </div>
+          </SiteReveal>
         </div>
       </SiteContainer>
     </SiteSection>

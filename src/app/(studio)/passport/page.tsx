@@ -13,6 +13,7 @@ import { PassportOrder } from "./_components/passport-order";
 import { PassportFaq } from "./_components/passport-faq";
 import { cn } from "@/lib/utils";
 import { CTASection } from "@/components/layout/site-cta";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 const ctaInformation = {
   title: "Интерьер, в котором узнаете себя",
@@ -35,7 +36,7 @@ export function PassportPage() {
       <SiteSection aria-labelledby="passport-faq-title">
         <SiteContainer className={cn("pb-24", "lg:pb-48")}>
           <div className="grid grid-cols-12 gap-x-4 gap-y-8">
-            <div
+            <SiteReveal
               className={cn(
                 "col-span-12 flex flex-col gap-y-4",
                 "lg:col-span-6",
@@ -50,7 +51,7 @@ export function PassportPage() {
               >
                 {passportInformation.faq.title}
               </h2>
-            </div>
+            </SiteReveal>
             <div
               className={cn(
                 "col-span-12 flex flex-col gap-y-4",

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { getPublishedProjectBySlug } from "@/features/projects/server/public-queries";
 import { cn } from "@/lib/utils";
 import { CTASection } from "@/components/layout/site-cta";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -60,7 +61,7 @@ async function PublishedProject({ params }: Props) {
     <article className={cn("bg-brand-milk text-brand-charcoal")}>
       <SiteContainer className={cn("mx-auto gap-12", "lg:gap-20", "xl:gap-24")}>
         <header className={cn("flex flex-col gap-8")}>
-          <div className={cn("flex min-w-0 flex-col gap-3", "sm:gap-4")}>
+          <SiteReveal className={cn("flex min-w-0 flex-col gap-3", "sm:gap-4")}>
             <h1
               className={cn(
                 "font-display text-3xl leading-[1.15] font-bold wrap-break-word whitespace-pre-line uppercase",
@@ -82,9 +83,9 @@ async function PublishedProject({ params }: Props) {
                 {project.summary}
               </p>
             )}
-          </div>
+          </SiteReveal>
 
-          <div className="grid grid-cols-12 gap-y-4">
+          <div className="grid grid-cols-12">
             <dl
               className={cn(
                 "col-span-12 grid grid-cols-12 gap-y-2 text-sm uppercase",
@@ -92,32 +93,43 @@ async function PublishedProject({ params }: Props) {
               )}
             >
               {project.location && (
-                <>
+                <SiteReveal
+                  delayMs={150}
+                  className={cn("col-span-12 grid grid-cols-12")}
+                >
                   <span className="col-span-6 font-medium">Локация:</span>
                   <span className="col-span-6">{project.location}</span>
-                </>
+                </SiteReveal>
               )}
               {project.areaSqM && (
-                <>
+                <SiteReveal
+                  delayMs={250}
+                  className={cn("col-span-12 grid grid-cols-12")}
+                >
                   <span className="col-span-6 font-medium">Площадь:</span>
                   <span className="col-span-6">{project.areaSqM} м²</span>
-                </>
+                </SiteReveal>
               )}
               {project.style && (
-                <>
+                <SiteReveal
+                  delayMs={350}
+                  className={cn("col-span-12 grid grid-cols-12")}
+                >
                   <span className="col-span-6 font-medium">Стиль:</span>
                   <span className="col-span-6">{project.style}</span>
-                </>
+                </SiteReveal>
               )}
               {project.year && (
-                <>
+                <SiteReveal
+                  delayMs={450}
+                  className={cn("col-span-12 grid grid-cols-12")}
+                >
                   <span className="col-span-6 font-medium">Год:</span>
                   <span className="col-span-6">{project.year}</span>
-                </>
+                </SiteReveal>
               )}
             </dl>
           </div>
-
           {(hasDescription || hasGallery) && (
             <nav
               aria-label="Разделы проекта"
@@ -127,64 +139,70 @@ async function PublishedProject({ params }: Props) {
               )}
             >
               {hasDescription && (
-                <Button
-                  nativeButton={false}
-                  render={
-                    <a
-                      href="#project-description"
-                      className="flex items-center gap-2"
-                    >
-                      Описание проекта
-                      <SquareText size={16} aria-hidden="true" />
-                    </a>
-                  }
-                  className={cn(
-                    "bg-brand-charcoal text-brand-milk flex h-12 w-full cursor-pointer items-center justify-center gap-2 px-5 text-sm transition-colors duration-300",
-                    "sm:w-auto",
-                    "hover:bg-brand-terracota focus-visible:ring-brand-terracota-accent focus-visible:ring-2",
-                  )}
-                />
+                <SiteReveal delayMs={450}>
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <a
+                        href="#project-description"
+                        className="flex items-center gap-2"
+                      >
+                        Описание проекта
+                        <SquareText size={16} aria-hidden="true" />
+                      </a>
+                    }
+                    className={cn(
+                      "bg-brand-charcoal text-brand-milk flex h-12 w-full cursor-pointer items-center justify-center gap-2 px-5 text-sm transition-colors duration-300",
+                      "sm:w-auto",
+                      "hover:bg-brand-terracota focus-visible:ring-brand-terracota-accent focus-visible:ring-2",
+                    )}
+                  />
+                </SiteReveal>
               )}
               {hasGallery && (
-                <Button
-                  nativeButton={false}
-                  render={
-                    <a
-                      href="#project-gallery"
-                      className="flex items-center gap-2"
-                    >
-                      Галерея проекта
-                      <Images size={16} aria-hidden="true" />
-                    </a>
-                  }
-                  className={cn(
-                    "bg-brand-charcoal text-brand-milk flex h-12 w-full cursor-pointer items-center justify-center gap-2 px-5 text-sm transition-colors duration-300",
-                    "sm:w-auto",
-                    "hover:bg-brand-terracota focus-visible:ring-brand-terracota-accent focus-visible:ring-2",
-                  )}
-                />
+                <SiteReveal delayMs={550}>
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <a
+                        href="#project-gallery"
+                        className="flex items-center gap-2"
+                      >
+                        Галерея проекта
+                        <Images size={16} aria-hidden="true" />
+                      </a>
+                    }
+                    className={cn(
+                      "bg-brand-charcoal text-brand-milk flex h-12 w-full cursor-pointer items-center justify-center gap-2 px-5 text-sm transition-colors duration-300",
+                      "sm:w-auto",
+                      "hover:bg-brand-terracota focus-visible:ring-brand-terracota-accent focus-visible:ring-2",
+                    )}
+                  />
+                </SiteReveal>
               )}
             </nav>
           )}
         </header>
 
         {project.coverUrl && (
-          <div
-            className={cn(
-              "bg-brand-espresso relative aspect-4/3 w-full overflow-hidden rounded-2xl",
-              "sm:aspect-3/2",
-              "xl:aspect-video",
-            )}
-          >
-            <Image
-              src={project.coverUrl}
-              alt={project.coverImage?.alt ?? project.title}
-              fill
-              priority
-              sizes="(max-width: 1023px) calc(100vw - 40px), (max-width: 1359px) calc(100vw - 80px), 1280px"
-              className="object-cover"
-            />
-          </div>
+          <SiteReveal>
+            <div
+              className={cn(
+                "bg-brand-espresso relative aspect-4/3 w-full overflow-hidden rounded-2xl",
+                "sm:aspect-3/2",
+                "xl:aspect-video",
+              )}
+            >
+              <Image
+                src={project.coverUrl}
+                alt={project.coverImage?.alt ?? project.title}
+                fill
+                priority
+                sizes="(max-width: 1023px) calc(100vw - 40px), (max-width: 1359px) calc(100vw - 80px), 1280px"
+                className="object-cover"
+              />
+            </div>
+          </SiteReveal>
         )}
 
         {hasDescription && (
@@ -196,7 +214,7 @@ async function PublishedProject({ params }: Props) {
               "lg:scroll-mt-32 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0",
             )}
           >
-            <div className="lg:col-span-6">
+            <SiteReveal className="lg:col-span-6">
               <h2
                 id="project-description-title"
                 className={cn(
@@ -206,31 +224,33 @@ async function PublishedProject({ params }: Props) {
               >
                 Описание проекта
               </h2>
-            </div>
+            </SiteReveal>
             <div className="min-w-0 lg:col-span-6">
               <div className={cn("flex flex-col gap-4", "lg:gap-5")}>
-                {project.blocks.map((block) =>
+                {project.blocks.map((block, index) =>
                   block.type === "HEADING" ? (
-                    <h3
-                      key={block.id}
-                      className={cn(
-                        "font-display text-brand-muted pt-4 text-xl leading-snug first:pt-0",
-                        "sm:text-2xl",
-                        "lg:pt-6 lg:text-3xl",
-                      )}
-                    >
-                      {block.body}
-                    </h3>
+                    <SiteReveal key={block.id} delayMs={index * 100}>
+                      <h3
+                        className={cn(
+                          "font-display text-brand-muted pt-4 text-xl leading-snug first:pt-0",
+                          "sm:text-2xl",
+                          "lg:pt-6 lg:text-3xl",
+                        )}
+                      >
+                        {block.body}
+                      </h3>
+                    </SiteReveal>
                   ) : (
-                    <p
-                      key={block.id}
-                      className={cn(
-                        "text-brand-muted text-xl leading-relaxed wrap-break-word whitespace-pre-line",
-                        "lg:text-2xl",
-                      )}
-                    >
-                      {block.body}
-                    </p>
+                    <SiteReveal key={block.id} delayMs={index * 100}>
+                      <p
+                        className={cn(
+                          "text-brand-muted text-xl leading-relaxed wrap-break-word whitespace-pre-line",
+                          "lg:text-2xl",
+                        )}
+                      >
+                        {block.body}
+                      </p>
+                    </SiteReveal>
                   ),
                 )}
               </div>
@@ -247,40 +267,46 @@ async function PublishedProject({ params }: Props) {
               "lg:scroll-mt-32",
             )}
           >
-            <h2
-              id="project-gallery-title"
-              className={cn(
-                "font-display text-2xl font-semibold",
-                "lg:text-3xl",
-              )}
-            >
-              Галерея проекта
-            </h2>
+            <SiteReveal>
+              <h2
+                id="project-gallery-title"
+                className={cn(
+                  "font-display text-2xl font-semibold",
+                  "lg:text-3xl",
+                )}
+              >
+                Галерея проекта
+              </h2>
+            </SiteReveal>
 
             <div className={cn("grid grid-cols-1 gap-4", "md:grid-cols-2")}>
-              {galleryImages.map((image) => (
-                <figure
+              {galleryImages.map((image, index) => (
+                <SiteReveal
                   key={image.id}
-                  className={cn(
-                    "flex min-w-0 items-center justify-center rounded-2xl bg-[#EAE4DF] p-3",
-                    "sm:p-4",
-                    "lg:p-6",
-                  )}
+                  delayMs={index % 2 === 0 ? 100 : 300}
                 >
-                  <Image
-                    src={image.url}
-                    alt={image.alt}
-                    width={image.width}
-                    height={image.height}
-                    sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 1023px) 42vw, (max-width: 1359px) 40vw, 580px"
-                    loading="lazy"
+                  <figure
                     className={cn(
-                      "block h-auto max-h-[75svh] w-auto max-w-full object-contain",
-                      "sm:max-h-[80svh]",
-                      "lg:max-h-[min(90svh,920px)]",
+                      "flex min-w-0 items-center justify-center rounded-2xl bg-[#EAE4DF] p-3",
+                      "sm:p-4",
+                      "lg:p-6",
                     )}
-                  />
-                </figure>
+                  >
+                    <Image
+                      src={image.url}
+                      alt={image.alt}
+                      width={image.width}
+                      height={image.height}
+                      sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 1023px) 42vw, (max-width: 1359px) 40vw, 580px"
+                      loading="lazy"
+                      className={cn(
+                        "block h-auto max-h-[75svh] w-auto max-w-full object-contain",
+                        "sm:max-h-[80svh]",
+                        "lg:max-h-[min(90svh,920px)]",
+                      )}
+                    />
+                  </figure>
+                </SiteReveal>
               ))}
             </div>
           </section>

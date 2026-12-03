@@ -7,6 +7,7 @@ import { getPublicImageUrl } from "@/lib/storage/public-image";
 import { passportInformation } from "./passport-description";
 import { cn } from "@/lib/utils";
 import { Heart, MoveDown, MoveRight } from "lucide-react";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function PassportCaseStudy() {
   const { caseStudy } = passportInformation;
@@ -15,7 +16,9 @@ export function PassportCaseStudy() {
     <SiteSection aria-labelledby="passport-case-title">
       <SiteContainer>
         <div className="flex flex-col gap-y-8">
-          <div className={cn("flex w-full flex-col gap-y-4", "lg:max-w-2/3")}>
+          <SiteReveal
+            className={cn("flex w-full flex-col gap-y-4", "lg:max-w-2/3")}
+          >
             <h2
               id="passport-case-title"
               className={cn(
@@ -28,7 +31,7 @@ export function PassportCaseStudy() {
             <p className="text-brand-neutral text-lg leading-relaxed">
               {caseStudy.description}
             </p>
-          </div>
+          </SiteReveal>
 
           <div className="grid grid-cols-12 gap-y-8">
             <div
@@ -37,45 +40,52 @@ export function PassportCaseStudy() {
                 "xl:col-span-7",
               )}
             >
-              <h3 className="text-brand-milk font-display text-xl font-medium">
-                {caseStudy.referencesTitle}
-              </h3>
+              <SiteReveal>
+                <h3 className="text-brand-milk font-display text-xl font-medium">
+                  {caseStudy.referencesTitle}
+                </h3>
+              </SiteReveal>
               <div className="grid grid-cols-12 gap-x-4 gap-y-8">
-                {caseStudy.references.map((reference) => (
-                  <figure
+                {caseStudy.references.map((reference, index) => (
+                  <SiteReveal
                     key={reference.image.objectKey}
+                    delayMs={50 * (index + 1)}
                     className={cn(
                       "col-span-12 rounded-2xl bg-neutral-900",
                       "md:col-span-6",
                       "xl:col-span-4",
                     )}
                   >
-                    <div className="relative m-2 aspect-3/4 items-center overflow-hidden rounded-xl">
-                      <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
-                        <Image
-                          src={getPublicImageUrl(reference.image.objectKey)}
-                          alt={reference.image.alt}
-                          fill
-                          className="h-auto max-w-full"
-                        />
+                    <figure>
+                      <div className="relative m-2 aspect-3/4 items-center overflow-hidden rounded-xl">
+                        <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
+                          <Image
+                            src={getPublicImageUrl(reference.image.objectKey)}
+                            alt={reference.image.alt}
+                            fill
+                            className="h-auto max-w-full"
+                          />
+                        </div>
                       </div>
-                    </div>
 
-                    <figcaption className="flex flex-col gap-y-4 p-5">
-                      <strong className="text-brand-milk font-display text-lg font-medium">
-                        {reference.title}
-                      </strong>
-                      <p className="text-brand-neutral text-xs lg:text-sm">
-                        {reference.description}
-                      </p>
-                    </figcaption>
-                  </figure>
+                      <figcaption className="flex flex-col gap-y-4 p-5">
+                        <strong className="text-brand-milk font-display text-lg font-medium">
+                          {reference.title}
+                        </strong>
+                        <p className="text-brand-neutral text-xs lg:text-sm">
+                          {reference.description}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  </SiteReveal>
                 ))}
               </div>
-              <div className="text-brand-milk bg-brand-terracota/30 mt-4 flex items-center gap-5 rounded-2xl p-1 py-4 pr-5">
-                <Heart size={20} className="ml-4 shrink-0" />
-                <p className="text-sm">{caseStudy.conclusion}</p>
-              </div>
+              <SiteReveal delayMs={50 * caseStudy.references.length}>
+                <div className="text-brand-milk bg-brand-terracota/30 mt-4 flex items-center gap-5 rounded-2xl p-1 py-4 pr-5">
+                  <Heart size={20} className="ml-4 shrink-0" />
+                  <p className="text-sm">{caseStudy.conclusion}</p>
+                </div>
+              </SiteReveal>
             </div>
 
             <div
@@ -85,8 +95,10 @@ export function PassportCaseStudy() {
                 "xl:col-span-1",
               )}
             >
-              <MoveRight size={32} className={cn("hidden", "xl:flex")} />
-              <MoveDown size={32} className={cn("flex", "xl:hidden")} />
+              <SiteReveal delayMs={50 * caseStudy.references.length}>
+                <MoveRight size={32} className={cn("hidden", "xl:flex")} />
+                <MoveDown size={32} className={cn("flex", "xl:hidden")} />
+              </SiteReveal>
             </div>
 
             <div
@@ -95,32 +107,41 @@ export function PassportCaseStudy() {
                 "xl:col-span-4",
               )}
             >
-              <h3 className="text-brand-milk font-display text-xl font-medium">
-                {caseStudy.resultTitle}
-              </h3>
-              <figure className="col-span-4 rounded-2xl bg-neutral-900">
-                <div
-                  className={cn(
-                    "relative m-2 aspect-3/4 items-center overflow-hidden rounded-xl",
-                  )}
-                >
-                  <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
-                    <Image
-                      src={getPublicImageUrl(caseStudy.result.image.objectKey)}
-                      alt={caseStudy.result.image.alt}
-                      fill
-                    />
+              <SiteReveal>
+                <h3 className="text-brand-milk font-display text-xl font-medium">
+                  {caseStudy.resultTitle}
+                </h3>
+              </SiteReveal>
+              <SiteReveal
+                delayMs={50 * (caseStudy.references.length + 1)}
+                className="col-span-4"
+              >
+                <figure className="rounded-2xl bg-neutral-900">
+                  <div
+                    className={cn(
+                      "relative m-2 aspect-3/4 items-center overflow-hidden rounded-xl",
+                    )}
+                  >
+                    <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
+                      <Image
+                        src={getPublicImageUrl(
+                          caseStudy.result.image.objectKey,
+                        )}
+                        alt={caseStudy.result.image.alt}
+                        fill
+                      />
+                    </div>
                   </div>
-                </div>
-                <figcaption className="flex flex-col gap-y-4 p-5">
-                  <strong className="text-brand-milk font-display text-lg">
-                    {caseStudy.result.title}
-                  </strong>
-                  <p className="text-brand-neutral text-sm lg:text-base">
-                    {caseStudy.result.description}
-                  </p>
-                </figcaption>
-              </figure>
+                  <figcaption className="flex flex-col gap-y-4 p-5">
+                    <strong className="text-brand-milk font-display text-lg">
+                      {caseStudy.result.title}
+                    </strong>
+                    <p className="text-brand-neutral text-sm lg:text-base">
+                      {caseStudy.result.description}
+                    </p>
+                  </figcaption>
+                </figure>
+              </SiteReveal>
             </div>
           </div>
         </div>

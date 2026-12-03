@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { ArrowRight, ArrowUpRight, Book } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { getPublicDocumentUrl } from "@/lib/storage/public-document";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 async function PassportPrice() {
   const { order } = passportInformation;
@@ -43,7 +44,7 @@ export function PassportOrder() {
     <SiteSection id="passport-order" aria-labelledby="passport-order-title">
       <SiteContainer className={cn("pt-10", "lg:pt-10")}>
         <div className="grid grid-cols-12 gap-x-4 gap-y-8">
-          <div
+          <SiteReveal
             className={cn("col-span-12 flex flex-col gap-y-4", "lg:col-span-6")}
           >
             <h2
@@ -70,8 +71,11 @@ export function PassportOrder() {
               {order.action.label}
               <ArrowUpRight size={16} />
             </Link>
-          </div>
-          <div className={cn("col-span-12", "lg:col-span-6 lg:col-start-8")}>
+          </SiteReveal>
+          <SiteReveal
+            delayMs={150}
+            className={cn("col-span-12", "lg:col-span-6 lg:col-start-8")}
+          >
             <div className="flex flex-col gap-y-4">
               <h3 className="text-brand-milk font-display text-xl font-medium">
                 {order.lead}
@@ -137,7 +141,7 @@ export function PassportOrder() {
                 </a>
               </div>
             </div>
-          </div>
+          </SiteReveal>
         </div>
       </SiteContainer>
     </SiteSection>

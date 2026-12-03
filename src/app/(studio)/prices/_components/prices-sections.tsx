@@ -11,6 +11,7 @@ import { pricesInformation } from "./prices-description";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { SquareText } from "lucide-react";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 const byDefinition = new Map(PRICE_CATALOG.map((entry) => [entry.code, entry]));
 
@@ -30,69 +31,80 @@ export async function PricesSections() {
                   "lg:col-span-6",
                 )}
               >
-                <h2
-                  className={cn(
-                    "text-brand-milk font-display text-2xl font-semibold",
-                    "lg:text-3xl",
-                  )}
-                >
-                  {section.label}
-                </h2>
-                <p className="text-brand-neutral text-lg leading-relaxed">
-                  {section.description}
-                </p>
-                {"result" in section && section.result && (
-                  <p className="border-brand-terracota-accent text-brand-neutral mt-4 border-l-2 pl-5 text-base">
-                    {section.result}
-                  </p>
-                )}
-                {section.link && (
-                  <Link
-                    href={section.link.href}
+                <SiteReveal>
+                  <h2
                     className={cn(
-                      buttonVariants({ variant: "default", size: "lg" }),
-                      "flex h-12 w-fit items-center gap-2 px-5 text-sm",
-                      "bg-brand-terracota-accent text-brand-milk",
-                      "hover:bg-brand-terracota transition-colors duration-300",
+                      "text-brand-milk font-display text-2xl font-semibold",
+                      "lg:text-3xl",
                     )}
                   >
-                    {section.link.label}
-                    <section.link.icon size={16} />
-                  </Link>
+                    {section.label}
+                  </h2>
+                </SiteReveal>
+                <SiteReveal>
+                  <p className="text-brand-neutral text-lg leading-relaxed">
+                    {section.description}
+                  </p>
+                </SiteReveal>
+                {"result" in section && section.result && (
+                  <SiteReveal>
+                    <p className="border-brand-terracota-accent text-brand-neutral mt-4 border-l-2 pl-5 text-base">
+                      {section.result}
+                    </p>
+                  </SiteReveal>
+                )}
+                {section.link && (
+                  <SiteReveal delayMs={150}>
+                    <Link
+                      href={section.link.href}
+                      className={cn(
+                        buttonVariants({ variant: "default", size: "lg" }),
+                        "flex h-12 w-fit items-center gap-2 px-5 text-sm",
+                        "bg-brand-terracota-accent text-brand-milk",
+                        "hover:bg-brand-terracota transition-colors duration-300",
+                      )}
+                    >
+                      {section.link.label}
+                      <section.link.icon size={16} />
+                    </Link>
+                  </SiteReveal>
                 )}
               </div>
               <div
                 className={cn("col-span-12", "lg:col-span-6 lg:col-start-8")}
               >
                 {section.rows.length === 0 ? (
-                  <div
-                    className={cn(
-                      "flex flex-col gap-y-8 rounded-2xl bg-neutral-900 p-5",
-                      "lg:p-10",
-                    )}
-                  >
-                    <p className="text-brand-milk text-xl font-medium">
-                      Цена в карточке
-                    </p>
-                    <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
-                      <SquareText
-                        size={24}
-                        strokeWidth={1.4}
-                        className="text-brand-neutral ml-4 shrink-0"
-                      />
-                      <p
-                        className={cn(
-                          "text-brand-neutral text-sm",
-                          "lg:text-base",
-                        )}
-                      >
-                        Стоимость зависит от выбранного материала. Ознакомиться
-                        с составом материалов можно в каталоге.
+                  <SiteReveal delayMs={150}>
+                    <div
+                      className={cn(
+                        "flex flex-col gap-y-8 rounded-2xl bg-neutral-900 p-5",
+                        "lg:p-10",
+                      )}
+                    >
+                      <p className="text-brand-milk text-xl font-medium">
+                        Цена в карточке
                       </p>
+                      <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
+                        <SquareText
+                          size={24}
+                          strokeWidth={1.4}
+                          className="text-brand-neutral ml-4 shrink-0"
+                        />
+                        <p
+                          className={cn(
+                            "text-brand-neutral text-sm",
+                            "lg:text-base",
+                          )}
+                        >
+                          Стоимость зависит от выбранного материала.
+                          Ознакомиться с составом материалов можно в каталоге.
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </SiteReveal>
                 ) : (
-                  <div
+                  <SiteReveal
+                    delayMs={150}
                     className={cn(
                       "flex flex-col gap-y-8 divide-y divide-white/15 rounded-2xl bg-neutral-900 p-5",
                       "lg:p-10",
@@ -152,7 +164,7 @@ export async function PricesSections() {
                         </div>
                       );
                     })}
-                  </div>
+                  </SiteReveal>
                 )}
               </div>
             </div>

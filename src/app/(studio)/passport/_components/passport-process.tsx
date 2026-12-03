@@ -3,6 +3,7 @@ import { SiteSection } from "@/components/layout/site-section";
 
 import { passportInformation } from "./passport-description";
 import { cn } from "@/lib/utils";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function PassportProcess() {
   const { process } = passportInformation;
@@ -12,7 +13,7 @@ export function PassportProcess() {
       <SiteContainer>
         <div className="flex flex-col gap-y-8">
           <div className="grid grid-cols-12 gap-x-4 gap-y-8">
-            <div
+            <SiteReveal
               className={cn(
                 "col-span-12 flex flex-col gap-y-4",
                 "lg:col-span-6",
@@ -27,37 +28,42 @@ export function PassportProcess() {
               >
                 {process.title}
               </h2>
-            </div>
+            </SiteReveal>
             <div
               className={cn(
                 "col-span-12 flex flex-col gap-y-8",
                 "lg:col-span-6 lg:col-start-8",
               )}
             >
-              <h3 className="text-brand-milk font-display text-xl">
-                Как создается паспорт
-              </h3>
-              {process.steps.map((step) => (
-                <li
+              <SiteReveal delayMs={150}>
+                <h3 className="text-brand-milk font-display text-xl">
+                  Как создается паспорт
+                </h3>
+              </SiteReveal>
+              {process.steps.map((step, index) => (
+                <SiteReveal
                   key={step.number}
+                  delayMs={50 * (index + 1)}
                   className={cn(
                     "border-brand-milk/15 col-span-12 flex h-full flex-col gap-y-4 pb-8",
                     "not-last:border-b",
                     "lg:col-span-4",
                   )}
                 >
-                  <div className="flex items-center gap-x-2">
-                    <span className="text-brand-terracota text-lg font-semibold">
-                      {step.number}
-                      {"."}
-                    </span>
-                    <h3 className="text-brand-milk text-lg font-semibold">
-                      {step.title}
-                    </h3>
-                  </div>
+                  <li>
+                    <div className="flex items-center gap-x-2">
+                      <span className="text-brand-terracota text-lg font-semibold">
+                        {step.number}
+                        {"."}
+                      </span>
+                      <h3 className="text-brand-milk text-lg font-semibold">
+                        {step.title}
+                      </h3>
+                    </div>
 
-                  <p className="text-brand-neutral">{step.description}</p>
-                </li>
+                    <p className="text-brand-neutral">{step.description}</p>
+                  </li>
+                </SiteReveal>
               ))}
             </div>
           </div>

@@ -8,6 +8,7 @@ import { passportInformation } from "./passport-description";
 import { PassportImageDialog } from "./passport-image-dialog";
 import { cn } from "@/lib/utils";
 import { Paintbrush, Wand } from "lucide-react";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function PassportAlbum() {
   const { album } = passportInformation;
@@ -17,7 +18,7 @@ export function PassportAlbum() {
     <SiteSection aria-labelledby="passport-album-title">
       <SiteContainer>
         <div className="grid grid-cols-12 gap-x-4 gap-y-8">
-          <div
+          <SiteReveal
             className={cn("col-span-12 flex flex-col gap-y-4", "lg:col-span-6")}
           >
             <h2
@@ -29,18 +30,19 @@ export function PassportAlbum() {
             >
               {album.title}
             </h2>
-          </div>
+          </SiteReveal>
           <div
             className={cn(
               "col-span-12 flex flex-col gap-y-8",
               "lg:col-span-6 lg:col-start-8",
             )}
           >
-            <p className="text-brand-neutral text-lg leading-relaxed">
-              {album.description}
-            </p>
-
-            <div className="flex flex-col gap-y-4">
+            <SiteReveal delayMs={150}>
+              <p className="text-brand-neutral text-lg leading-relaxed">
+                {album.description}
+              </p>
+            </SiteReveal>
+            <SiteReveal delayMs={200} className="flex flex-col gap-y-4">
               <figure
                 className={cn(
                   "relative flex aspect-square w-full items-center overflow-hidden rounded-2xl bg-white",
@@ -64,55 +66,62 @@ export function PassportAlbum() {
               <span className="text-brand-muted text-sm font-medium">
                 {album.caption}
               </span>
-            </div>
+            </SiteReveal>
 
             <ul className="flex flex-col gap-y-4">
-              {album.points.map((point) => (
-                <li
+              {album.points.map((point, index) => (
+                <SiteReveal
                   key={point.title}
+                  delayMs={50 * (index + 1)}
                   className={cn(
                     "border-brand-milk/15 flex flex-col gap-y-2",
                     "not-last:border-b not-last:pb-8",
                   )}
                 >
-                  <strong className="text-brand-milk font-display text-lg font-medium">
-                    {point.title}
-                  </strong>
-                  <p className={cn("text-brand-neutral")}>
-                    {point.description}
-                  </p>
-                </li>
+                  <li>
+                    <strong className="text-brand-milk font-display text-lg font-medium">
+                      {point.title}
+                    </strong>
+                    <p className={cn("text-brand-neutral")}>
+                      {point.description}
+                    </p>
+                  </li>
+                </SiteReveal>
               ))}
             </ul>
 
             <div className="flex flex-col gap-y-4">
-              <div
-                className={cn(
-                  "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
-                )}
-              >
-                <Paintbrush
-                  size={20}
-                  className="text-brand-milk ml-4 shrink-0"
-                />
-                <div className="flex flex-col gap-y-2 text-sm">
-                  <span className="text-brand-muted font-medium">
-                    {album.lead}
-                  </span>
+              <SiteReveal delayMs={50 * (album.points.length + 1)}>
+                <div
+                  className={cn(
+                    "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
+                  )}
+                >
+                  <Paintbrush
+                    size={20}
+                    className="text-brand-milk ml-4 shrink-0"
+                  />
+                  <div className="flex flex-col gap-y-2 text-sm">
+                    <span className="text-brand-muted font-medium">
+                      {album.lead}
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <div
-                className={cn(
-                  "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
-                )}
-              >
-                <Wand size={20} className="text-brand-milk ml-4 shrink-0" />
-                <div className="flex flex-col gap-y-2 text-sm">
-                  <span className="text-brand-muted font-medium">
-                    {album.conclusion}
-                  </span>
+              </SiteReveal>
+              <SiteReveal delayMs={50 * (album.points.length + 2)}>
+                <div
+                  className={cn(
+                    "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
+                  )}
+                >
+                  <Wand size={20} className="text-brand-milk ml-4 shrink-0" />
+                  <div className="flex flex-col gap-y-2 text-sm">
+                    <span className="text-brand-muted font-medium">
+                      {album.conclusion}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </SiteReveal>
             </div>
           </div>
         </div>

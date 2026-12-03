@@ -99,7 +99,7 @@ export function SolutionsSection() {
                 >
                   {solution.images &&
                     solution.images.map((image, index) => (
-                      <SiteReveal delayMs={index * 100} key={image.alt}>
+                      <SiteReveal delayMs={(index + 1) * 50} key={image.alt}>
                         <div
                           className={cn(
                             "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl",

@@ -4,6 +4,7 @@ import { SiteSection } from "@/components/layout/site-section";
 import { passportInformation } from "./passport-description";
 import { cn } from "@/lib/utils";
 import { HouseHeart } from "lucide-react";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function PassportProblems() {
   const { problems } = passportInformation;
@@ -12,7 +13,7 @@ export function PassportProblems() {
     <SiteSection aria-labelledby="passport-problems-title">
       <SiteContainer>
         <div className="grid grid-cols-12 gap-x-4 gap-y-8">
-          <div
+          <SiteReveal
             className={cn("col-span-12 flex flex-col gap-y-4", "lg:col-span-6")}
           >
             <h2
@@ -27,29 +28,32 @@ export function PassportProblems() {
             <p className="text-brand-neutral text-lg leading-relaxed">
               {problems.description}
             </p>
-          </div>
+          </SiteReveal>
           <div
             className={cn(
               "col-span-12 flex flex-col gap-y-8",
               "lg:col-span-6 lg:col-start-8",
             )}
           >
-            {problems.items.map((item) => (
-              <article
-                className={cn(
-                  "border-brand-milk/15 flex flex-col gap-4 pb-8 not-last:border-b",
-                )}
+            {problems.items.map((item, index) => (
+              <SiteReveal
+                delayMs={50 * (index + 1)}
                 key={item.title}
+                className={cn("border-brand-milk/15", "not-last:border-b")}
               >
-                <h3 className="text-brand-milk font-display text-xl font-medium">
-                  {item.title}
-                </h3>
-                <p className="text-brand-neutral text-sm lg:text-base">
-                  {item.description}
-                </p>
-              </article>
+                <article className={cn("flex flex-col gap-4 pb-8")}>
+                  <h3 className="text-brand-milk font-display text-xl font-medium">
+                    {item.title}
+                  </h3>
+                  <p className="text-brand-neutral text-sm lg:text-base">
+                    {item.description}
+                  </p>
+                </article>
+              </SiteReveal>
             ))}
-            <div
+
+            <SiteReveal
+              delayMs={problems.items.length * 50}
               className={cn(
                 "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
               )}
@@ -60,7 +64,7 @@ export function PassportProblems() {
                   {problems.conclusion}
                 </span>
               </div>
-            </div>
+            </SiteReveal>
           </div>
         </div>
       </SiteContainer>

@@ -10,6 +10,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { ArrowUpRight, Send } from "lucide-react";
 import { IndividualDrawingsAccordion } from "./individual-drawings-accordion";
 import { getPublicDocumentUrl } from "@/lib/storage/public-document";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 type Props = {
   prices: IndividualPriceMap;
@@ -19,7 +20,8 @@ export function IndividualServices({ prices }: Props) {
   return (
     <SiteSection aria-label="Индивидуальные услуги">
       <SiteContainer>
-        <div
+        <SiteReveal
+          delayMs={150}
           className={cn("grid grid-cols-12 gap-4 rounded-2xl bg-neutral-900")}
         >
           {individualInformation.services.map((service) => (
@@ -126,7 +128,7 @@ export function IndividualServices({ prices }: Props) {
               </div>
             </article>
           ))}
-        </div>
+        </SiteReveal>
       </SiteContainer>
     </SiteSection>
   );

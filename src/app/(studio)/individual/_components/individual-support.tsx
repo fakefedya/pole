@@ -5,6 +5,7 @@ import { SiteSection } from "@/components/layout/site-section";
 import { SiteContainer } from "@/components/layout/site-container";
 import { cn } from "@/lib/utils";
 import { SquareText } from "lucide-react";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 type Props = {
   prices: IndividualPriceMap;
@@ -17,7 +18,9 @@ export function IndividualSupport({ prices }: Props) {
     <SiteSection id="support" aria-labelledby="individual-support-title">
       <SiteContainer className={cn("pb-24")}>
         <div className="flex flex-col gap-y-8">
-          <div className={cn("flex w-full flex-col gap-y-4", "lg:max-w-2/3")}>
+          <SiteReveal
+            className={cn("flex w-full flex-col gap-y-4", "lg:max-w-2/3")}
+          >
             <h2
               className={cn(
                 "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
@@ -30,52 +33,57 @@ export function IndividualSupport({ prices }: Props) {
             <p className="text-brand-neutral text-lg leading-relaxed">
               {support.description}
             </p>
-          </div>
+          </SiteReveal>
           <div>
             <div className="grid grid-cols-12 gap-4">
-              {support.services.map((service) => (
-                <article
+              {support.services.map((service, index) => (
+                <SiteReveal
+                  delayMs={150 * (index + 1)}
                   className={cn(
                     "col-span-12 flex flex-col gap-y-4 rounded-2xl bg-neutral-900 p-5",
                     "lg:col-span-6 lg:p-10",
                   )}
                   key={service.code}
                 >
-                  <h3
-                    className={cn(
-                      "text-brand-milk font-display text-2xl font-semibold",
-                      "lg:text-3xl",
-                    )}
-                  >
-                    {getPriceDefinition(service.code).title}
-                  </h3>
-                  <div className={cn("text-2xl font-semibold", "sm:text-3xl")}>
-                    <IndividualPrice code={service.code} prices={prices} />
-                  </div>
-                  {service.paragraphs.map((paragraph) => (
-                    <p
-                      className="text-brand-neutral text-lg leading-relaxed"
-                      key={paragraph}
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                  <div className="mt-auto flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
-                    <SquareText
-                      size={24}
-                      strokeWidth={1.4}
-                      className="text-brand-neutral ml-4 shrink-0"
-                    />
-                    <p
+                  <article>
+                    <h3
                       className={cn(
-                        "text-brand-neutral text-sm",
-                        "lg:text-base",
+                        "text-brand-milk font-display text-2xl font-semibold",
+                        "lg:text-3xl",
                       )}
                     >
-                      {service.note}
-                    </p>
-                  </div>
-                </article>
+                      {getPriceDefinition(service.code).title}
+                    </h3>
+                    <div
+                      className={cn("text-2xl font-semibold", "sm:text-3xl")}
+                    >
+                      <IndividualPrice code={service.code} prices={prices} />
+                    </div>
+                    {service.paragraphs.map((paragraph) => (
+                      <p
+                        className="text-brand-neutral text-lg leading-relaxed"
+                        key={paragraph}
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                    <div className="mt-auto flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
+                      <SquareText
+                        size={24}
+                        strokeWidth={1.4}
+                        className="text-brand-neutral ml-4 shrink-0"
+                      />
+                      <p
+                        className={cn(
+                          "text-brand-neutral text-sm",
+                          "lg:text-base",
+                        )}
+                      >
+                        {service.note}
+                      </p>
+                    </div>
+                  </article>
+                </SiteReveal>
               ))}
             </div>
           </div>
