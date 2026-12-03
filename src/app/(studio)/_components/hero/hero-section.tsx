@@ -3,6 +3,7 @@ import Image from "next/image";
 import { HeroLighting } from "./hero-lighting";
 import { hotspots, scenes } from "./hero-scenes";
 import { cn } from "cn";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function HeroSection() {
   return (
@@ -13,12 +14,14 @@ export function HeroSection() {
           "lg:top-7.5 lg:left-7.5",
         )}
       >
-        <Image
-          src="/brand/logo-icon.png"
-          alt="STUDIO POLE"
-          width={64}
-          height={64}
-        />
+        <SiteReveal>
+          <Image
+            src="/brand/logo-icon.png"
+            alt="STUDIO POLE"
+            width={64}
+            height={64}
+          />
+        </SiteReveal>
       </div>
     </HeroLighting>
   );

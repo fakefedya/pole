@@ -5,6 +5,7 @@ import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 import { MobileLightingSwitcher } from "./mobile-lighting-switcher";
+import { SiteReveal } from "@/components/layout/site-reveal";
 
 export type HeroSceneId = "day" | "pendants" | "chandelier" | "stone";
 
@@ -125,7 +126,7 @@ export function HeroLighting({
 
         {/* Точки привязаны к исходному изображению */}
         <div className="pointer-events-auto absolute inset-0 hidden lg:block">
-          {hotspots.map((hotspot) => {
+          {hotspots.map((hotspot, index) => {
             const isSelected = hotspot.id === selectedHotspot;
 
             return (
@@ -149,34 +150,34 @@ export function HeroLighting({
                   "focus-visible:outline-brand-milk",
                 )}
               >
-                <span
-                  className={cn(
-                    "relative isolate grid size-8 place-items-center rounded-full",
-                    "border-brand-milk/80 border bg-black/25",
-                    "backdrop-blur-sm transition-colors duration-300",
-                    isSelected &&
-                      "border-brand-terracota-accent bg-brand-terracota-accent/80",
-                  )}
-                >
-                  {/* The pulse stays mounted even while this hotspot is selected.
-                      Its animation clock must not restart when selection changes. */}
+                <SiteReveal delayMs={index * 150}>
                   <span
-                    aria-hidden="true"
                     className={cn(
-                      "pointer-events-none absolute inset-1",
-                      "transition-opacity duration-200 motion-reduce:opacity-0",
-                      isSelected ? "opacity-0" : "opacity-100",
+                      "relative isolate grid size-8 place-items-center rounded-full",
+                      "border-brand-milk/80 border bg-black/25",
+                      "backdrop-blur-sm transition-colors duration-300",
+                      isSelected &&
+                        "border-brand-terracota-accent bg-brand-terracota-accent/80",
                     )}
                   >
-                    <span className="bg-brand-milk/60 block size-full animate-[ping_2s_ease-in-out_infinite] rounded-full motion-reduce:animate-none" />
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "pointer-events-none absolute inset-1",
+                        "transition-opacity duration-200 motion-reduce:opacity-0",
+                        isSelected ? "opacity-0" : "opacity-100",
+                      )}
+                    >
+                      <span className="bg-brand-milk/60 block size-full animate-[ping_2s_ease-in-out_infinite] rounded-full motion-reduce:animate-none" />
+                    </span>
+                    <span
+                      className={cn(
+                        "relative z-10 size-1.5 rounded-full",
+                        isSelected ? "bg-brand-milk" : "bg-white",
+                      )}
+                    />
                   </span>
-                  <span
-                    className={cn(
-                      "relative z-10 size-1.5 rounded-full",
-                      isSelected ? "bg-brand-milk" : "bg-white",
-                    )}
-                  />
-                </span>
+                </SiteReveal>
               </button>
             );
           })}

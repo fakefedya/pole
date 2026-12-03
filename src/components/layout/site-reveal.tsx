@@ -6,19 +6,11 @@ import { cn } from "@/lib/utils";
 type SiteRevealProps = {
   children: ReactNode;
   className?: string;
-  /** Delay after entering the viewport, in milliseconds. */
   delayMs?: number;
-  /** Distance moved upward when revealed, in pixels. */
   offsetPx?: number;
-  /** Use `fade` when translation would interfere with a component's layout. */
   variant?: "fade-up" | "fade";
 };
 
-/**
- * Progressive enhancement: content is visible in SSR / without JavaScript.
- * Only below-the-fold elements are concealed after mount and then revealed
- * once by IntersectionObserver. Does not subscribe to scroll events or Lenis.
- */
 export function SiteReveal({
   children,
   className,
@@ -36,7 +28,12 @@ export function SiteReveal({
     const rect = element.getBoundingClientRect();
     const revealLine = window.innerHeight * 0.88;
 
-    if (rect.top < revealLine || rect.bottom <= 0) return;
+    if (rect.bottom <= 0) return;
+
+    if (rect.top < revealLine) {
+      element.dataset.siteReveal = "visible";
+      return;
+    }
 
     element.dataset.siteReveal = "pending";
     const observer = new IntersectionObserver(
@@ -52,8 +49,6 @@ export function SiteReveal({
     observer.observe(element);
     return () => {
       observer.disconnect();
-      // Next.js can preserve inactive route DOM (React Activity).
-      // Never leave a hidden element after its effect has been disposed.
       element.dataset.siteReveal = "visible";
     };
   }, []);

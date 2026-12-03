@@ -217,14 +217,11 @@ html.hide-page-scrollbar::-webkit-scrollbar {
   }
 }
 
-/* Scroll-triggered appearance. Visible by default for SSR and no-JS clients. */
+/* Entrance animation: visible on SSR/no-JS, one-shot after client activation. */
 @layer components {
   .site-reveal {
     opacity: 1;
     translate: 0 0;
-    transition:
-      opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--site-reveal-delay, 0ms),
-      translate 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--site-reveal-delay, 0ms);
   }
 
   .site-reveal[data-site-reveal="pending"] {
@@ -232,12 +229,29 @@ html.hide-page-scrollbar::-webkit-scrollbar {
     translate: 0 var(--site-reveal-offset, 24px);
   }
 
+  .site-reveal[data-site-reveal="visible"] {
+    animation: site-reveal-in 720ms cubic-bezier(0.22, 1, 0.36, 1)
+      var(--site-reveal-delay, 0ms) both;
+  }
+
+  @keyframes site-reveal-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--site-reveal-offset, 24px);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .site-reveal,
-    .site-reveal[data-site-reveal="pending"] {
+    .site-reveal[data-site-reveal="pending"],
+    .site-reveal[data-site-reveal="visible"] {
       opacity: 1;
       translate: none;
-      transition: none;
+      animation: none;
     }
   }
 }
