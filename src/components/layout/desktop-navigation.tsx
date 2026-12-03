@@ -126,7 +126,7 @@ export function DesktopNavigation({
     <MotionConfig reducedMotion="user">
       <div
         ref={menuAnchorRef}
-        className="relative isolate flex w-fit rounded-full bg-black/50 p-1.5 backdrop-blur-lg"
+        className="relative isolate flex w-fit rounded-full bg-neutral-900/70 p-1.5 backdrop-blur-lg"
       >
         {pillPosition && (
           <motion.span

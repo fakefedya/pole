@@ -146,7 +146,7 @@ function NavigationMenuPositioner({
         {...props}
       >
         <NavigationMenuPrimitive.Popup
-          className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) text-popover-foreground ring-foreground/5 dark:ring-foreground/10 relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-3xl bg-black/50 shadow-lg ring-1 backdrop-blur-md transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0"
+          className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) text-popover-foreground ring-foreground/5 dark:ring-foreground/10 relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-3xl bg-neutral-900/70 shadow-lg ring-1 backdrop-blur-lg transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0"
           style={matchAnchorWidth ? { width: "100%" } : undefined}
         >
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />

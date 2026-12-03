@@ -57,7 +57,7 @@ export function MobileNavigation({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <div className="w-fit rounded-full bg-black/50 p-1.5 backdrop-blur-lg">
+      <div className="w-fit rounded-full bg-neutral-900/70 p-1.5 backdrop-blur-lg">
         <div className="align-center flex h-fit w-full items-center gap-x-16 px-4 py-2">
           <Link href={"/"}>
             <svg
@@ -87,7 +87,7 @@ export function MobileNavigation({
         showCloseButton={false}
         className={cn(
           "max-h-[min(88dvh,760px)] rounded-t-4xl",
-          "border-none bg-black/50 backdrop-blur-lg",
+          "border-none bg-neutral-900/70 backdrop-blur-lg",
           "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           "data-[side=bottom]:data-starting-style:translate-y-full",
           "data-[side=bottom]:data-ending-style:translate-y-full",
