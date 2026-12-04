@@ -48,7 +48,6 @@ const ProjectSlide = memo(function ProjectSlide({
     project.style,
     project.areaSqM ? `${project.areaSqM} м²` : null,
     project.year ? String(project.year) : null,
-    ...project.tags.slice(0, 2),
   ].filter((value): value is string => Boolean(value));
 
   return (

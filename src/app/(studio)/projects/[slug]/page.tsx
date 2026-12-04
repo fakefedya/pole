@@ -79,6 +79,7 @@ async function PublishedProject({ params }: Props) {
   );
   const hasDescription = project.blocks.length > 0;
   const hasGallery = galleryImages.length > 0;
+  const hasTags = project.tags.length > 0;
 
   const pageUrl = `${SITE_URL}/projects/${encodeURIComponent(project.slug)}`;
   const breadcrumbs = {
@@ -183,7 +184,8 @@ async function PublishedProject({ params }: Props) {
               )}
             </dl>
           </div>
-          {(hasDescription || hasGallery) && (
+
+          {(hasDescription || hasGallery || hasTags) && (
             <nav
               aria-label="Разделы проекта"
               className={cn(
@@ -200,7 +202,28 @@ async function PublishedProject({ params }: Props) {
                         href="#project-description"
                         className="flex items-center gap-2"
                       >
-                        Описание проекта
+                        Описание
+                        <ArrowDown size={16} aria-hidden="true" />
+                      </a>
+                    }
+                    className={cn(
+                      "bg-brand-charcoal text-brand-milk flex h-12 w-full cursor-pointer items-center justify-center gap-2 px-5 text-sm transition-colors duration-300",
+                      "sm:w-auto",
+                      "hover:bg-brand-terracota focus-visible:ring-brand-terracota-accent focus-visible:ring-2",
+                    )}
+                  />
+                </SiteReveal>
+              )}
+              {hasTags && (
+                <SiteReveal delayMs={500}>
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <a
+                        href="#project-tags"
+                        className="flex items-center gap-2"
+                      >
+                        Особенности
                         <ArrowDown size={16} aria-hidden="true" />
                       </a>
                     }
@@ -221,7 +244,7 @@ async function PublishedProject({ params }: Props) {
                         href="#project-gallery"
                         className="flex items-center gap-2"
                       >
-                        Галерея проекта
+                        Галерея
                         <ArrowDown size={16} aria-hidden="true" />
                       </a>
                     }
@@ -250,12 +273,51 @@ async function PublishedProject({ params }: Props) {
                 src={project.coverUrl}
                 alt={project.coverImage?.alt ?? project.title}
                 fill
-                priority
+                preload
                 sizes="(max-width: 1023px) calc(100vw - 40px), (max-width: 1359px) calc(100vw - 80px), 1280px"
                 className="object-cover"
               />
             </div>
           </SiteReveal>
+        )}
+
+        {hasTags && (
+          <section
+            id="project-tags"
+            aria-labelledby="project-tags-title"
+            className={cn(
+              "grid scroll-mt-24 grid-cols-1 gap-y-6",
+              "lg:scroll-mt-32 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0",
+            )}
+          >
+            <SiteReveal className="lg:col-span-6">
+              <h2
+                id="project-tags-title"
+                className={cn(
+                  "font-display text-2xl font-semibold",
+                  "lg:text-3xl",
+                )}
+              >
+                Особенности
+              </h2>
+            </SiteReveal>
+            <div className={cn("min-w-0", "lg:col-span-6 lg:col-start-8")}>
+              <div className={cn("flex flex-wrap gap-2")}>
+                {project.tags.map((el, index) => (
+                  <SiteReveal
+                    key={index}
+                    delayMs={50 * (index + 1)}
+                    className={cn(
+                      "text-brand-charcoal/80 rounded-lg bg-[#eae4df] px-3 py-1.5 text-sm font-semibold",
+                      "lg:px-5 lg:py-2.5",
+                    )}
+                  >
+                    {el}
+                  </SiteReveal>
+                ))}
+              </div>
+            </div>
+          </section>
         )}
 
         {hasDescription && (
@@ -278,7 +340,7 @@ async function PublishedProject({ params }: Props) {
                 Описание проекта
               </h2>
             </SiteReveal>
-            <div className="min-w-0 lg:col-span-6">
+            <div className={cn("min-w-0", "lg:col-span-6 lg:col-start-8")}>
               <div className={cn("flex flex-col gap-4", "lg:gap-5")}>
                 {project.blocks.map((block, index) =>
                   block.type === "HEADING" ? (
@@ -297,8 +359,8 @@ async function PublishedProject({ params }: Props) {
                     <SiteReveal key={block.id} delayMs={index * 100}>
                       <p
                         className={cn(
-                          "text-brand-muted text-xl leading-relaxed wrap-break-word whitespace-pre-line",
-                          "lg:text-2xl",
+                          "text-brand-muted text-lg leading-relaxed wrap-break-word whitespace-pre-line",
+                          "lg:text-xl",
                         )}
                       >
                         {block.body}
