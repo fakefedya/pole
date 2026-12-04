@@ -22,7 +22,6 @@ export default function RootError({ error, reset }: ErrorProps) {
     <main>
       <SiteStatus
         code="500"
-        eyebrow="Ошибка загрузки страницы"
         title="Не удалось открыть страницу"
         description="Произошла временная ошибка. Попробуйте загрузить страницу ещё раз."
         primaryAction={

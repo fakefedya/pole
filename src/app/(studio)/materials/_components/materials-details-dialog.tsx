@@ -66,7 +66,7 @@ export function MaterialsDetailsDialog({ material }: Props) {
           <XIcon aria-hidden="true" className="size-4" />
         </DialogClose>
         <DialogHeader className="gap-y-4">
-          <DialogTitle className="text-brand-milk text-3xl font-medium">
+          <DialogTitle className="text-brand-milk pr-10 text-3xl font-medium">
             {material.title}
           </DialogTitle>
           <DialogDescription className="text-brand-neutral text-sm lg:text-lg">
