@@ -84,16 +84,14 @@ export async function PricesSections() {
                       <p className="text-brand-milk text-xl font-medium">
                         Цена в карточке
                       </p>
-                      <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
+                      <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-3 pr-5">
                         <SquareText
-                          size={24}
-                          strokeWidth={1.4}
-                          className="text-brand-neutral ml-4 shrink-0"
+                          size={20}
+                          className="text-brand-milk ml-4 shrink-0"
                         />
                         <p
                           className={cn(
-                            "text-brand-neutral text-sm",
-                            "lg:text-base",
+                            "text-brand-neutral text-sm font-medium",
                           )}
                         >
                           Стоимость зависит от выбранного материала.
@@ -145,16 +143,15 @@ export async function PricesSections() {
                               : formatPrice(amount, definition.unit)}
                           </p>
                           {"note" in row && row.note && (
-                            <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
+                            <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-3 pr-5">
                               <SquareText
-                                size={24}
-                                strokeWidth={1.4}
-                                className="text-brand-neutral ml-4 shrink-0"
+                                size={20}
+
+                                className="text-brand-milk ml-4 shrink-0"
                               />
                               <p
                                 className={cn(
-                                  "text-brand-neutral text-sm",
-                                  "lg:text-base",
+                                  "text-brand-neutral text-sm font-medium",
                                 )}
                               >
                                 {row.note}
