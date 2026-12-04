@@ -1,6 +1,14 @@
 "use client";
 
-import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -25,7 +33,6 @@ type Props = { projects: PublicProjectCard[] };
 const SLIDE_SPEED = 800;
 const AUTOPLAY_DELAY = 5000;
 
-// Swiper consumes these variables directly, irrespective of CSS module load order.
 const paginationStyles: CSSProperties & Record<`--${string}`, string> = {
   "--swiper-pagination-color": "#fff",
   "--swiper-pagination-bullet-size": "8px",
@@ -129,9 +136,46 @@ const ProjectSlide = memo(function ProjectSlide({
 });
 
 export function ProjectSwiperGallery({ projects }: Props) {
+  const lastIndexRef = useRef(0);
+  const [visit, setVisit] = useState({ key: 0, initialIndex: 0 });
+
+  const rememberIndex = useCallback((index: number) => {
+    lastIndexRef.current = index;
+  }, []);
+
+  useLayoutEffect(() => {
+    return () => {
+      const initialIndex = lastIndexRef.current;
+      setVisit((previous) => ({ key: previous.key + 1, initialIndex }));
+    };
+  }, []);
+
+  return (
+    <ProjectSwiperInstance
+      key={visit.key}
+      projects={projects}
+      initialIndex={Math.max(
+        0,
+        Math.min(visit.initialIndex, projects.length - 1),
+      )}
+      onActiveIndexChange={rememberIndex}
+    />
+  );
+}
+
+type InstanceProps = Props & {
+  initialIndex: number;
+  onActiveIndexChange: (index: number) => void;
+};
+
+function ProjectSwiperInstance({
+  projects,
+  initialIndex,
+  onActiveIndexChange,
+}: InstanceProps) {
   const swiperRef = useRef<SwiperInstance | null>(null);
   const reduceMotion = useReducedMotion() ?? false;
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
   const total = projects.length;
 
   useEffect(() => {
@@ -172,6 +216,7 @@ export function ProjectSwiperGallery({ projects }: Props) {
         modules={[Pagination, Parallax, Autoplay, Mousewheel, Keyboard, A11y]}
         direction="vertical"
         slidesPerView={1}
+        initialSlide={initialIndex}
         speed={reduceMotion ? 0 : SLIDE_SPEED}
         parallax={!reduceMotion}
         loop={total > 1}
@@ -213,10 +258,12 @@ export function ProjectSwiperGallery({ projects }: Props) {
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
           setActiveIndex(swiper.realIndex);
+          onActiveIndexChange(swiper.realIndex);
           if (reduceMotion) swiper.autoplay?.stop();
         }}
         onSlideChange={(swiper) => {
           setActiveIndex(swiper.realIndex);
+          onActiveIndexChange(swiper.realIndex);
         }}
         onDestroy={(swiper) => {
           if (swiperRef.current === swiper) swiperRef.current = null;
