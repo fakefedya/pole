@@ -1,10 +1,3 @@
-/**
- * Run every minute with a single-instance lock (example in docs/production-hardening.md):
- * bun scripts/retry-contact-mail.ts
- *
- * Handles PENDING jobs left by a process crash, FAILED jobs after backoff, and
- * SENDING jobs whose claim lease expired. At-least-once, not exactly-once.
- */
 import { loadEnvConfig } from "@next/env";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
@@ -68,19 +61,32 @@ async function main() {
       const job = jobs[index];
       try {
         const ok = await deliverContactMailJobWithDependencies(
-          { prisma, smtpTransport, from, leadNotificationEmail },
+          {
+            prisma,
+            smtpTransport,
+            from,
+            leadNotificationEmail,
+            dashboardBaseUrl: required("BETTER_AUTH_URL"),
+          },
           job.id,
         );
         if (ok) delivered++;
         else failed++;
       } catch (error) {
         failed++;
-        console.error("Mail retry job error", { jobId: job.id, type: error instanceof Error ? error.name : "UNKNOWN" });
+        console.error("Mail retry job error", {
+          jobId: job.id,
+          type: error instanceof Error ? error.name : "UNKNOWN",
+        });
       }
     }
   };
-  await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, () => work()));
-  console.info(`Mail retry: selected=${jobs.length}, sent=${delivered}, skipped_or_failed=${failed}`);
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, jobs.length) }, () => work()),
+  );
+  console.info(
+    `Mail retry: selected=${jobs.length}, sent=${delivered}, skipped_or_failed=${failed}`,
+  );
   if (failed > 0) process.exitCode = 1;
 }
 
