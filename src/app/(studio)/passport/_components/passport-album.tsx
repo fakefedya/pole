@@ -16,7 +16,7 @@ export function PassportAlbum() {
 
   return (
     <SiteSection aria-labelledby="passport-album-title">
-      <SiteContainer>
+      <SiteContainer className={cn("pb-24", "lg:pb-10")}>
         <div className="grid grid-cols-12 gap-x-4 gap-y-8">
           <SiteReveal
             className={cn("col-span-12 flex flex-col gap-y-4", "lg:col-span-6")}
@@ -78,7 +78,7 @@ export function PassportAlbum() {
                     "not-last:border-b not-last:pb-8",
                   )}
                 >
-                  <li>
+                  <li className="flex flex-col gap-y-4">
                     <strong className="text-brand-milk font-display text-lg font-medium">
                       {point.title}
                     </strong>

@@ -23,7 +23,7 @@ export async function PricesSections() {
     <>
       {pricesInformation.map((section) => (
         <SiteSection id={section.id} key={section.id}>
-          <SiteContainer className={cn("z-2 pt-24 pb-24", "lg:pt-32 lg:pb-10")}>
+          <SiteContainer className={cn("z-2 pt-12 pb-12", "lg:pt-32 lg:pb-10")}>
             <div className="grid grid-cols-12 gap-x-8 gap-y-8">
               <div
                 className={cn(
@@ -126,7 +126,7 @@ export async function PricesSections() {
                             "last:pb-0",
                           )}
                         >
-                          <h3 className="text-brand-milk text-xl font-medium">
+                          <h3 className="text-brand-milk font-display text-xl font-medium">
                             {"heading" in row && row.heading
                               ? row.heading
                               : definition.title}

@@ -32,7 +32,7 @@ export function PassportDna() {
             </p>
           </SiteReveal>
 
-          <div className={cn("grid grid-cols-12 gap-x-4 gap-y-16")}>
+          <div className={cn("grid grid-cols-12 gap-x-4 gap-y-8")}>
             {dna.items.map((item, index) => (
               <SiteReveal
                 key={item.title}

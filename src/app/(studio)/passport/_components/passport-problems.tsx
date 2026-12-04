@@ -42,10 +42,15 @@ export function PassportProblems() {
                 className={cn("border-brand-milk/15", "not-last:border-b")}
               >
                 <article className={cn("flex flex-col gap-4 pb-8")}>
-                  <h3 className="text-brand-milk font-display text-xl font-medium">
+                  <h3
+                    className={cn(
+                      "text-brand-milk font-display text-lg font-medium",
+                      "lg:text-xl",
+                    )}
+                  >
                     {item.title}
                   </h3>
-                  <p className="text-brand-neutral text-sm lg:text-base">
+                  <p className="text-brand-neutral text-base">
                     {item.description}
                   </p>
                 </article>

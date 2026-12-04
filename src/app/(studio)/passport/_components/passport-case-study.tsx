@@ -72,7 +72,7 @@ export function PassportCaseStudy() {
                         <strong className="text-brand-milk font-display text-lg font-medium">
                           {reference.title}
                         </strong>
-                        <p className="text-brand-neutral text-xs lg:text-sm">
+                        <p className="text-brand-neutral text-base lg:text-sm">
                           {reference.description}
                         </p>
                       </figcaption>
@@ -136,7 +136,7 @@ export function PassportCaseStudy() {
                     <strong className="text-brand-milk font-display text-lg">
                       {caseStudy.result.title}
                     </strong>
-                    <p className="text-brand-neutral text-sm lg:text-base">
+                    <p className="text-brand-neutral">
                       {caseStudy.result.description}
                     </p>
                   </figcaption>

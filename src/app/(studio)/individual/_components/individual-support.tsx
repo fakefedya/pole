@@ -50,7 +50,7 @@ export function IndividualSupport({ prices }: Props) {
                   >
                     <h3
                       className={cn(
-                        "text-brand-milk font-display text-2xl font-semibold",
+                        "text-brand-milk font-display text-xl font-semibold",
                         "lg:text-3xl",
                       )}
                     >

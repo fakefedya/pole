@@ -25,9 +25,7 @@ const sectionDescription: Description = {
 export function HeroSection() {
   return (
     <SiteSection>
-      <SiteContainer
-        className={cn("z-2 px-5 pt-35 pb-20", "lg:px-10 lg:pt-40")}
-      >
+      <SiteContainer>
         <div className="flex flex-col gap-y-4">
           <div
             className={cn(
@@ -65,32 +63,40 @@ export function HeroSection() {
                 <SiteReveal delayMs={400}>
                   <div
                     className={cn(
-                      "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-2 pr-5",
+                      "flex max-w-80 items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
                       "lg:max-w-sm",
                     )}
                   >
-                    <GraduationCap size={20} className="text-brand-milk ml-4" />
-                    <div className="flex flex-col text-sm">
-                      <span className="text-brand-milk font-bold">
+                    <GraduationCap
+                      size={20}
+                      className="text-brand-milk ml-4 shrink-0"
+                    />
+                    <div className="flex flex-col gap-y-2 text-sm">
+                      <span className="text-brand-milk font-bold">СПбГАСУ</span>
+                      <span className="text-brand-muted font-medium">
                         Высшее образование
                       </span>
-                      <span className="text-brand-muted">СПбГАСУ</span>
                     </div>
                   </div>
                 </SiteReveal>
                 <SiteReveal delayMs={500}>
                   <div
                     className={cn(
-                      "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-2 pr-5",
+                      "flex max-w-80 items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
                       "lg:max-w-sm",
                     )}
                   >
-                    <Certificate size={20} className="text-brand-milk ml-4" />
-                    <div className="flex flex-col text-sm">
+                    <Certificate
+                      size={20}
+                      className="text-brand-milk ml-4 shrink-0"
+                    />
+                    <div className="flex flex-col gap-y-2 text-sm">
                       <span className="text-brand-milk font-bold">
+                        marso.academy
+                      </span>
+                      <span className="text-brand-muted font-medium">
                         Курсы повышения квалификации
                       </span>
-                      <span className="text-brand-muted">marso.academy</span>
                     </div>
                   </div>
                 </SiteReveal>

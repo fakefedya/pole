@@ -75,10 +75,10 @@ export function IndividualProcess() {
                         </div>
                       )}
                       <div className="flex flex-col gap-y-4 px-5 pt-0 pb-5">
-                        <h3 className="text-brand-milk text-xl font-medium">
+                        <h3 className="text-brand-milk text-xl font-semibold">
                           {step.title}
                         </h3>
-                        <p className="text-brand-neutral text-sm lg:text-base">
+                        <p className="text-brand-neutral text-base">
                           {step.description}
                         </p>
                       </div>

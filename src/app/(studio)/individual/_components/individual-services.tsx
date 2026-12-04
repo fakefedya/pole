@@ -27,9 +27,9 @@ export function IndividualServices({ prices }: Props) {
           {individualInformation.services.map((service) => (
             <article
               className={cn(
-                "col-span-12 p-5",
+                "border-brand-milk/15 col-span-12 border-b p-5",
                 "even:pl-6",
-                "lg:odd:border-brand-milk/15 lg:col-span-6 lg:p-10 lg:odd:border-r lg:odd:pr-10",
+                "lg:odd:border-brand-milk/15 lg:col-span-6 lg:border-b-0 lg:p-10 lg:odd:border-r lg:odd:pr-10",
               )}
               id={service.id}
               key={service.code}
@@ -38,7 +38,7 @@ export function IndividualServices({ prices }: Props) {
                 <header className="border-brand-milk/15 flex flex-col gap-y-4 border-b pb-8">
                   <h2
                     className={cn(
-                      "text-brand-milk font-display text-2xl font-semibold",
+                      "text-brand-milk font-display text-xl font-semibold",
                       "lg:text-3xl",
                     )}
                   >
@@ -65,7 +65,12 @@ export function IndividualServices({ prices }: Props) {
                 </header>
 
                 <div className="flex flex-col gap-y-8">
-                  <h3 className="text-brand-milk text-xl font-medium">
+                  <h3
+                    className={cn(
+                      "text-brand-milk text-lg font-semibold",
+                      "lg:text-xl",
+                    )}
+                  >
                     {service.contentsTitle}
                   </h3>
 
@@ -95,13 +100,18 @@ export function IndividualServices({ prices }: Props) {
                     <div className="border-brand-terracota-accent bg-brand-terracota/30 flex flex-col gap-y-4 rounded-2xl border p-5">
                       <h3
                         className={cn(
-                          "text-brand-milk font-display text-xl font-semibold",
+                          "text-brand-milk font-display text-lg font-semibold",
                           "lg:text-2xl",
                         )}
                       >
                         {service.album.title}
                       </h3>
-                      <p className="text-brand-neutral text-lg leading-relaxed">
+                      <p
+                        className={cn(
+                          "text-brand-neutral text-base leading-relaxed",
+                          "lg:text-lg",
+                        )}
+                      >
                         {service.album.description}
                       </p>
                       {service.album.action && (

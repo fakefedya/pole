@@ -43,7 +43,12 @@ export function AuthorSection() {
                   </div>
                 </div>
               </div>
-              <div className="col-span-12 flex h-full flex-col gap-4 lg:col-span-6 lg:pl-14">
+              <div
+                className={cn(
+                  "col-span-12 flex h-full flex-col gap-4",
+                  "lg:col-span-6 lg:col-start-8",
+                )}
+              >
                 <Quote
                   size={48}
                   className="text-brand-neutral fill-brand-neutral"
@@ -61,25 +66,32 @@ export function AuthorSection() {
 
                 <div className="mt-4 flex flex-col gap-8">
                   <div className="flex w-full flex-col gap-4">
-                    <div className="flex w-full max-w-sm items-center gap-5 rounded-lg bg-neutral-900 p-1 py-2 pr-5">
+                    <div className="flex w-full max-w-sm items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5">
                       <GraduationCap
                         size={20}
-                        className="text-brand-milk ml-4"
+                        className="text-brand-milk ml-4 shrink-0"
                       />
-                      <div className="flex flex-col text-sm">
+                      <div className="flex flex-col gap-y-2 text-sm">
                         <span className="text-brand-milk font-bold">
+                          СПбГАСУ
+                        </span>
+                        <span className="text-brand-muted font-medium">
                           Высшее образование
                         </span>
-                        <span className="text-brand-muted">СПбГАСУ</span>
                       </div>
                     </div>
                     <div className="flex w-full max-w-sm items-center gap-5 rounded-lg bg-neutral-900 p-1 py-2 pr-5">
-                      <Certificate size={20} className="text-brand-milk ml-4" />
-                      <div className="flex flex-col text-sm">
+                      <Certificate
+                        size={20}
+                        className="text-brand-milk ml-4 shrink-0"
+                      />
+                      <div className="flex flex-col gap-y-2 text-sm">
                         <span className="text-brand-milk font-bold">
+                          marso.academy
+                        </span>
+                        <span className="text-brand-muted font-medium">
                           Курсы повышения квалификации
                         </span>
-                        <span className="text-brand-muted">marso.academy</span>
                       </div>
                     </div>
                   </div>

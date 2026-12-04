@@ -118,7 +118,12 @@ export function PassportOrder() {
               </ul>
 
               <div className="border-brand-terracota-accent bg-brand-terracota/30 mt-4 flex flex-col gap-y-4 rounded-2xl border p-5">
-                <h3 className="text-brand-milk font-display text-xl font-medium">
+                <h3
+                  className={cn(
+                    "text-brand-milk font-display text-lg font-medium",
+                    "lg:text-xl",
+                  )}
+                >
                   {order.sample.title}
                 </h3>
                 <p className="text-brand-neutral text-base leading-relaxed">

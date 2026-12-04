@@ -49,7 +49,7 @@ export const contacts = [
     header: "Instagram",
     link: {
       label: "Процесс работы",
-      href: "https://ru.pinterest.com/POLEinteriordesign/",
+      href: "https://www.instagram.com/studiopole.design",
     },
     icon: "brand-ig.svg",
   },
@@ -67,7 +67,7 @@ export const contacts = [
     header: "Telegram",
     link: {
       label: "Полезная информация",
-      href: "https://vk.ru/studiopole",
+      href: "https://t.me/studiopole_design",
     },
     icon: "brand-tg.svg",
   },

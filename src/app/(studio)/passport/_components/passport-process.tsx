@@ -50,13 +50,23 @@ export function PassportProcess() {
                     "lg:col-span-4",
                   )}
                 >
-                  <li>
+                  <li className="flex flex-col gap-y-4">
                     <div className="flex items-center gap-x-2">
-                      <span className="text-brand-terracota text-lg font-semibold">
+                      <span
+                        className={cn(
+                          "text-brand-terracota text-lg font-medium",
+                          "lg:text-xl",
+                        )}
+                      >
                         {step.number}
                         {"."}
                       </span>
-                      <h3 className="text-brand-milk text-lg font-semibold">
+                      <h3
+                        className={cn(
+                          "text-brand-milk text-lg font-medium",
+                          "lg:text-xl",
+                        )}
+                      >
                         {step.title}
                       </h3>
                     </div>

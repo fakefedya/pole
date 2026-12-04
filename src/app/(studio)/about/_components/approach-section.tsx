@@ -49,8 +49,8 @@ export function ApproachSection() {
                 <div className="flex flex-col gap-y-4">
                   <h4
                     className={cn(
-                      "text-brand-milk text-xl font-medium",
-                      "lg:text-2xl",
+                      "text-brand-milk font-display text-lg font-medium",
+                      "lg:text-xl",
                     )}
                   >
                     {el.title}

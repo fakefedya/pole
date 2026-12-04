@@ -77,12 +77,10 @@ export function MaterialsCard({ material }: Props) {
             {material.type}
           </span>
         </div>
-        <h3 className="text-brand-milk text-xl font-medium">
+        <h3 className="text-brand-milk text-xl font-semibold">
           {material.title}
         </h3>
-        <p className="text-brand-neutral text-sm lg:text-base">
-          {material.description}
-        </p>
+        <p className="text-brand-neutral text-base">{material.description}</p>
         <p
           className={cn(
             price === "Скоро в продаже" && "text-brand-muted",

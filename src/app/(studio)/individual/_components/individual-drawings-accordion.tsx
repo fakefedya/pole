@@ -25,7 +25,7 @@ export function IndividualDrawingsAccordion({ title, items }: Props) {
             "**:data-[slot=accordion-trigger-icon]:hidden!",
           )}
         >
-          <span className="text-brand-milk text-xl font-medium">{title}</span>
+          <span className="text-brand-milk text-lg font-medium">{title}</span>
           <span
             aria-hidden="true"
             className="text-brand-neutral ml-auto shrink-0 text-3xl leading-none"
@@ -43,7 +43,11 @@ export function IndividualDrawingsAccordion({ title, items }: Props) {
             {items.map((item, index) => (
               <li
                 key={item}
-                className="text-brand-milk border-brand-milk/15 flex items-start gap-3 border-b py-3 text-lg leading-[1.45]"
+                className={cn(
+                  "text-brand-milk border-brand-milk/15 flex items-start gap-3 py-3 leading-[1.45]",
+                  "lg:text-lg",
+                  "not-last:border-b",
+                )}
               >
                 <span
                   aria-hidden="true"

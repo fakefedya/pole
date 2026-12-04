@@ -19,7 +19,7 @@ export function MaterialsCatalog() {
           >
             <h2
               className={cn(
-                "text-brand-milk font-display text-2xl font-semibold",
+                "text-brand-milk font-display text-2xl font-medium",
                 "lg:text-3xl",
               )}
               id="individual-process-title"
