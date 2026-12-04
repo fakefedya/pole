@@ -1,11 +1,6 @@
 import { InternalHref } from "@/config/site-navigation";
 import type { PriceCode } from "@/features/prices/config/price-catalog";
-import {
-  ArrowUpRight,
-  LucideIcon,
-  MessageCircleText,
-  Send,
-} from "lucide-react";
+import { ArrowUpRight, LucideIcon, MessageCircleText } from "lucide-react";
 
 type PriceRow = {
   code: PriceCode;
