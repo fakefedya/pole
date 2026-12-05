@@ -1,5 +1,5 @@
 #!/bin/sh
-# PostgreSQL's official entrypoint runs this only on a fresh data volume.
+
 (
   set -eu
   test "$APP_DB_USER" != "$POSTGRES_USER"

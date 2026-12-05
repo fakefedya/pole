@@ -1,0 +1,451 @@
+diff --git a/prisma/migrations/20261206000000_add_project_portfolio_order/migration.sql b/prisma/migrations/20261206000000_add_project_portfolio_order/migration.sql
+new file mode 100644
+index 0000000..413c0b1
+--- /dev/null
++++ b/prisma/migrations/20261206000000_add_project_portfolio_order/migration.sql
+@@ -0,0 +1,20 @@
++-- Add an independent order for the public /projects gallery.
++-- Preserve the exact existing order of projects that can appear in the gallery.
++BEGIN;
++
++ALTER TABLE "Project" ADD COLUMN "portfolioOrder" INTEGER;
++
++WITH numbered AS (
++  SELECT p."id", ROW_NUMBER() OVER (ORDER BY p."publishedAt" DESC, p."id" ASC)::integer AS position
++  FROM "Project" AS p
++  WHERE p."status" = 'PUBLISHED'
++    AND EXISTS (SELECT 1 FROM "ProjectImage" AS i WHERE i."id" = p."coverImageId")
++)
++UPDATE "Project" AS p
++SET "portfolioOrder" = numbered.position
++FROM numbered
++WHERE p."id" = numbered."id";
++
++CREATE INDEX "Project_status_portfolioOrder_idx" ON "Project"("status", "portfolioOrder");
++
++COMMIT;
+diff --git a/prisma/models/project.prisma b/prisma/models/project.prisma
+index e8ea9c5..70a0756 100644
+--- a/prisma/models/project.prisma
++++ b/prisma/models/project.prisma
+@@ -20,6 +20,7 @@ model Project {
+   status     ProjectStatus @default(DRAFT)
+   showOnHome Boolean       @default(false)
+   homeOrder  Int           @default(0)
++  portfolioOrder Int?
+ 
+   location       String?  @db.VarChar(160)
+   areaSqM        Decimal? @db.Decimal(7, 2)
+@@ -42,6 +43,7 @@ model Project {
+ 
+   @@index([status, publishedAt(sort: Desc)])
+   @@index([status, showOnHome, homeOrder])
++  @@index([status, portfolioOrder])
+ }
+ 
+ model ProjectImage {
+diff --git a/src/app/dashboard/(protected)/projects/page.tsx b/src/app/dashboard/(protected)/projects/page.tsx
+index 95af47d..ae1f68e 100644
+--- a/src/app/dashboard/(protected)/projects/page.tsx
++++ b/src/app/dashboard/(protected)/projects/page.tsx
+@@ -1,15 +1,16 @@
+ import { Suspense } from 'react'
+ import Link from 'next/link'
+-import { Plus } from 'lucide-react'
++import { ArrowDownUp, ChevronDown, Plus } from 'lucide-react'
+ import { buttonVariants } from '@/components/ui/button'
+ import { cn } from '@/lib/utils'
+ import { DashboardPageSkeleton } from '@/features/dashboard/components/dashboard-page-skeleton'
+ import { DashboardPageHeader } from '@/features/dashboard/components/dashboard-page-header'
+ import { ProjectsDataTable } from '@/features/projects/components/data-table'
++import { ProjectOrderEditor } from '@/features/projects/components/project-order-editor'
+ import type { ProjectTableRow } from '@/features/projects/components/types'
+ import { PERMISSION, hasPermission } from '@/lib/auth/authorization'
+ import { requirePagePermission } from '@/features/auth/server/access'
+-import { listAdminProjects } from '@/features/projects/server/admin-queries'
++import { listAdminProjects, listPortfolioProjects } from '@/features/projects/server/admin-queries'
+ import { getPublicImageUrl } from '@/lib/storage/public-image'
+ 
+ async function ProjectsList() {
+@@ -17,6 +18,12 @@ async function ProjectsList() {
+ 	const projects = await listAdminProjects()
+ 	const canCreate = hasPermission(session.user.role, PERMISSION.PROJECT_CREATE)
+ 	const canEdit = hasPermission(session.user.role, PERMISSION.PROJECT_UPDATE)
++	const portfolioProjects = canEdit ? (await listPortfolioProjects()).map((p) => ({
++		id: p.id,
++		title: p.title,
++		slug: p.slug,
++		coverUrl: p.coverImage ? getPublicImageUrl(p.coverImage.objectKey) : null,
++	})) : []
+ 	const rows: ProjectTableRow[] = projects.map((p) => ({
+ 		id: p.id,
+ 		title: p.title,
+@@ -49,6 +56,20 @@ async function ProjectsList() {
+ 					) : undefined
+ 				}
+ 			/>
++			{canEdit && (
++				<details className='group rounded-xl border border-dashboard-border bg-dashboard-input'>
++					<summary className='flex cursor-pointer items-center gap-2 p-4 text-sm font-medium text-brand-milk focus-visible:outline-2 focus-visible:outline-brand-terracota-accent [&::-webkit-details-marker]:hidden'>
++						<ArrowDownUp className='size-4' aria-hidden='true' />
++						Порядок проектов на сайте
++						<span className='ml-auto text-xs text-muted-foreground'>{portfolioProjects.length}</span>
++						<ChevronDown className='size-4 transition-transform group-open:rotate-180' aria-hidden='true' />
++					</summary>
++					<ProjectOrderEditor
++						key={JSON.stringify(portfolioProjects.map((p) => p.id))}
++						projects={portfolioProjects}
++					/>
++				</details>
++			)}
+ 			<ProjectsDataTable projects={rows} canEdit={canEdit} />
+ 		</main>
+ 	)
+diff --git a/src/features/projects/components/project-order-editor.tsx b/src/features/projects/components/project-order-editor.tsx
+new file mode 100644
+index 0000000..d01bd28
+--- /dev/null
++++ b/src/features/projects/components/project-order-editor.tsx
+@@ -0,0 +1,124 @@
++"use client";
++
++import Image from "next/image";
++import { useRouter } from "next/navigation";
++import { useState, useTransition } from "react";
++import { ArrowDown, ArrowUp, Save } from "lucide-react";
++import { toast } from "sonner";
++import { Button } from "@/components/ui/button";
++import { reorderPortfolioAction } from "../server/reorder-actions";
++
++type PortfolioProject = {
++  id: string;
++  title: string;
++  slug: string;
++  coverUrl: string | null;
++};
++
++export function ProjectOrderEditor({ projects }: { projects: PortfolioProject[] }) {
++  const router = useRouter();
++  const initialIds = projects.map((project) => project.id);
++  const [ids, setIds] = useState(initialIds);
++  const [error, setError] = useState<string | null>(null);
++  const [pending, startTransition] = useTransition();
++  const projectsById = new Map(projects.map((project) => [project.id, project]));
++  const dirty = ids.some((id, index) => id !== initialIds[index]);
++
++  const move = (index: number, direction: -1 | 1) => {
++    setError(null);
++    setIds((previous) => {
++      const target = index + direction;
++      if (target < 0 || target >= previous.length) return previous;
++      const next = [...previous];
++      [next[index], next[target]] = [next[target], next[index]];
++      return next;
++    });
++  };
++
++  const save = () => {
++    if (!dirty || pending) return;
++    setError(null);
++    startTransition(async () => {
++      try {
++        const result = await reorderPortfolioAction(initialIds, ids);
++        if (result.error) {
++          setError(result.error);
++          toast.error(result.error);
++          return;
++        }
++        toast.success("Порядок проектов сохранён.");
++        router.refresh();
++      } catch {
++        const message = "Не удалось сохранить порядок. Обновите список и проверьте результат.";
++        setError(message);
++        toast.error(message);
++      }
++    });
++  };
++
++  return (
++    <div className="space-y-4 border-t border-dashboard-border p-4" aria-busy={pending}>
++      <p className="text-sm text-muted-foreground">
++        Только опубликованные проекты с обложкой. Первый в списке — первый слайд
++        портфолио. Порядок на главной странице не изменится.
++      </p>
++      {projects.length > 100 && (
++        <p className="text-sm text-muted-foreground">
++          На сайте сейчас отображаются первые 100 проектов из этого списка.
++        </p>
++      )}
++      {projects.length === 0 ? (
++        <p className="py-4 text-sm text-muted-foreground">Опубликованных проектов пока нет.</p>
++      ) : (
++        <ol className="divide-y divide-dashboard-border rounded-lg border border-dashboard-border">
++          {ids.map((id, index) => {
++            const project = projectsById.get(id);
++            if (!project) return null;
++            return (
++              <li key={id} className="flex items-center gap-3 p-3">
++                <span className="w-8 shrink-0 text-center text-sm text-muted-foreground tabular-nums" aria-hidden="true">{index + 1}</span>
++                <div className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-dashboard-border bg-dashboard-input">
++                  {project.coverUrl && (
++                    <Image unoptimized src={project.coverUrl} alt="" fill sizes="48px" className="object-cover" />
++                  )}
++                </div>
++                <div className="min-w-0 flex-1">
++                  <p className="break-words text-sm font-medium text-brand-milk">{project.title}</p>
++                  <p className="truncate text-xs text-muted-foreground">/{project.slug}</p>
++                </div>
++                <div className="flex shrink-0 gap-1">
++                  <Button type="button" variant="outline" size="icon" aria-label={`Переместить ${project.title} вверх`} disabled={pending || index === 0} onClick={() => move(index, -1)}>
++                    <ArrowUp className="size-4" aria-hidden="true" />
++                  </Button>
++                  <Button type="button" variant="outline" size="icon" aria-label={`Переместить ${project.title} вниз`} disabled={pending || index === ids.length - 1} onClick={() => move(index, 1)}>
++                    <ArrowDown className="size-4" aria-hidden="true" />
++                  </Button>
++                </div>
++              </li>
++            );
++          })}
++        </ol>
++      )}
++      {error && (
++        <div className="flex flex-wrap items-center gap-3">
++          <p role="alert" className="text-sm text-red-400">{error}</p>
++          <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => router.refresh()}>Обновить список</Button>
++        </div>
++      )}
++      <div className="flex flex-wrap items-center justify-between gap-3">
++        <p role="status" className="text-sm text-muted-foreground">
++          {pending ? "Сохранение…" : dirty ? "Есть несохранённые изменения" : `Проектов в списке: ${projects.length}`}
++        </p>
++        <div className="flex flex-wrap gap-2">
++          <Button type="button" variant="outline" disabled={!dirty || pending} onClick={() => { setIds(initialIds); setError(null); }}>
++            Сбросить изменения
++          </Button>
++          <Button type="button" disabled={!dirty || pending} onClick={save} className="rounded-lg bg-brand-terracota-accent text-white hover:bg-brand-terracota">
++            <Save className="size-4" aria-hidden="true" />
++            Сохранить порядок
++          </Button>
++        </div>
++      </div>
++    </div>
++  );
++}
+diff --git a/src/features/projects/server/actions.ts b/src/features/projects/server/actions.ts
+index 1b72465..9edd3e7 100644
+--- a/src/features/projects/server/actions.ts
++++ b/src/features/projects/server/actions.ts
+@@ -57,7 +57,7 @@ export async function saveProjectAction(
+     if (id) {
+       // Project row lock coordinates publishing with cover updates and image deletion.
+       const saved = await serializable(async (tx) => {
+-        // Serialize homepage slot assignments across different projects, not just this row.
++        // Serialize homepage slot assignments and portfolio order across projects.
+         await lockFeaturedMutations(tx);
+         await lockProject(tx, id);
+         const existing = await tx.project.findUniqueOrThrow({
+@@ -66,6 +66,7 @@ export async function saveProjectAction(
+             coverImageId: true,
+             publishedAt: true,
+             contentRevision: true,
++            portfolioOrder: true,
+           },
+         });
+         if (
+@@ -93,9 +94,18 @@ export async function saveProjectAction(
+           data.status === "PUBLISHED"
+             ? (existing.publishedAt ?? new Date())
+             : existing.publishedAt;
++        // Preserve the saved order on edits; new/re-published projects go last.
++        let portfolioOrder = data.status === "PUBLISHED" ? existing.portfolioOrder : null;
++        if (data.status === "PUBLISHED" && portfolioOrder === null) {
++          const { _max } = await tx.project.aggregate({
++            where: { status: "PUBLISHED" },
++            _max: { portfolioOrder: true },
++          });
++          portfolioOrder = (_max.portfolioOrder ?? 0) + 1;
++        }
+         const savedProject = await tx.project.update({
+           where: { id },
+-          data: { ...data, publishedAt, contentRevision: { increment: 1 } },
++          data: { ...data, publishedAt, portfolioOrder, contentRevision: { increment: 1 } },
+         });
+         // Update blocks in place: stable IDs matter for future references and auditing.
+         const existingBlocks = await tx.projectContentBlock.findMany({
+diff --git a/src/features/projects/server/admin-queries.ts b/src/features/projects/server/admin-queries.ts
+index 46a2e23..3c195ac 100644
+--- a/src/features/projects/server/admin-queries.ts
++++ b/src/features/projects/server/admin-queries.ts
+@@ -1,5 +1,6 @@
+ import 'server-only'
+ import { prisma } from '@/lib/db/prisma'
++import { portfolioOrderBy, portfolioWhere } from './portfolio-order'
+ 
+ /** Always private, no "use cache". The page guards access before calling. */
+ export async function listAdminProjects() {
+@@ -15,6 +16,15 @@ export async function listAdminProjects() {
+   })
+ }
+ 
++/** Private, unpaginated list; call only after the Dashboard permission check. */
++export async function listPortfolioProjects() {
++  return prisma.project.findMany({
++    where: portfolioWhere,
++    orderBy: portfolioOrderBy,
++    select: { id: true, title: true, slug: true, coverImage: { select: { objectKey: true } } },
++  })
++}
++
+ export async function getAdminProject(id: string) {
+   return prisma.project.findUnique({
+     where: { id },
+diff --git a/src/features/projects/server/media-actions.ts b/src/features/projects/server/media-actions.ts
+index 2e69d12..ebc85f3 100644
+--- a/src/features/projects/server/media-actions.ts
++++ b/src/features/projects/server/media-actions.ts
+@@ -149,7 +149,7 @@ export async function removeProjectImageAction(projectId: string, imageId: strin
+     if (project.coverImageId === image.id) {
+       // Published projects must never remain published without an existing cover.
+       await tx.project.update({ where: { id }, data: {
+-        coverImageId: null, status: 'DRAFT', showOnHome: false,
++        coverImageId: null, status: 'DRAFT', showOnHome: false, portfolioOrder: null,
+       } })
+     }
+     await tx.projectImage.delete({ where: { id: image.id } })
+diff --git a/src/features/projects/server/portfolio-order.ts b/src/features/projects/server/portfolio-order.ts
+new file mode 100644
+index 0000000..35fdac6
+--- /dev/null
++++ b/src/features/projects/server/portfolio-order.ts
+@@ -0,0 +1,15 @@
++import 'server-only'
++import type { Prisma } from '@/generated/prisma/client'
++
++/** Shared by the public gallery, dashboard order editor and reorder action. */
++export const portfolioWhere = {
++  status: 'PUBLISHED',
++  coverImageId: { not: null },
++  coverImage: { isNot: null },
++} satisfies Prisma.ProjectWhereInput
++
++export const portfolioOrderBy = [
++  { portfolioOrder: { sort: 'asc', nulls: 'last' } },
++  { publishedAt: 'desc' },
++  { id: 'asc' },
++] satisfies Prisma.ProjectOrderByWithRelationInput[]
+diff --git a/src/features/projects/server/public-queries.ts b/src/features/projects/server/public-queries.ts
+index 09faadd..d2c004a 100644
+--- a/src/features/projects/server/public-queries.ts
++++ b/src/features/projects/server/public-queries.ts
+@@ -4,6 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
+ import { prisma } from "@/lib/db/prisma";
+ import { getPublicImageUrl } from "@/lib/storage/public-image";
+ import { MAX_FEATURED_PROJECTS } from "@/features/projects/config/featured-projects";
++import { portfolioOrderBy, portfolioWhere } from "./portfolio-order";
+ 
+ export type PublicProjectCard = {
+   id: string;
+@@ -93,12 +94,8 @@ async function getPublishedProjectsCached(): Promise<PublicProjectCard[]> {
+   cacheTag("published-projects");
+   cacheLife("hours");
+   const projects = await prisma.project.findMany({
+-    where: {
+-      status: "PUBLISHED",
+-      coverImageId: { not: null },
+-      coverImage: { isNot: null },
+-    },
+-    orderBy: [{ publishedAt: "desc" }, { id: "asc" }],
++    where: portfolioWhere,
++    orderBy: portfolioOrderBy,
+     take: 100,
+     select: {
+       id: true,
+diff --git a/src/features/projects/server/reorder-actions.ts b/src/features/projects/server/reorder-actions.ts
+new file mode 100644
+index 0000000..c283aa8
+--- /dev/null
++++ b/src/features/projects/server/reorder-actions.ts
+@@ -0,0 +1,71 @@
++"use server";
++
++import { updateTag, revalidatePath } from "next/cache";
++import { assertMutationPermission } from "@/features/auth/server/access";
++import { PERMISSION } from "@/lib/auth/authorization";
++import { lockFeaturedMutations, serializable } from "@/lib/db/transaction-guards";
++import { portfolioOrderBy, portfolioWhere } from "./portfolio-order";
++
++type ReorderResult = { error: string | null };
++
++const isIdList = (value: unknown): value is string[] =>
++  Array.isArray(value) &&
++  value.every((id: unknown) => typeof id === "string" && id.length > 0 && id.length <= 128) &&
++  new Set(value).size === value.length;
++
++export async function reorderPortfolioAction(
++  expectedIds: string[],
++  orderedIds: string[],
++): Promise<ReorderResult> {
++  await assertMutationPermission(PERMISSION.PROJECT_UPDATE);
++
++  if (!isIdList(expectedIds) || !isIdList(orderedIds) || expectedIds.length !== orderedIds.length) {
++    return { error: "Некорректный список проектов." };
++  }
++  const expectedSet = new Set(expectedIds);
++  if (!orderedIds.every((id) => expectedSet.has(id))) {
++    return { error: "Некорректный список проектов." };
++  }
++
++  try {
++    const saved = await serializable(async (tx) => {
++      await lockFeaturedMutations(tx);
++      const current = await tx.project.findMany({
++        where: portfolioWhere,
++        orderBy: portfolioOrderBy,
++        select: { id: true, portfolioOrder: true, updatedAt: true },
++      });
++      // Reject stale lists, including concurrent publication, hiding and deletion.
++      if (current.length !== expectedIds.length ||
++          current.some((project, index) => project.id !== expectedIds[index])) {
++        return false;
++      }
++
++      const byId = new Map(current.map((project) => [project.id, project]));
++      for (const [index, id] of orderedIds.entries()) {
++        const project = byId.get(id);
++        if (!project) throw new Error("Portfolio project missing");
++        const portfolioOrder = index + 1;
++        if (project.portfolioOrder === portfolioOrder) continue;
++        await tx.project.update({
++          where: { id },
++          // Do not change the content revision or the SEO/content modification date.
++          data: { portfolioOrder, updatedAt: project.updatedAt },
++        });
++      }
++      return true;
++    });
++    if (!saved) {
++      return { error: "Список проектов уже изменился. Обновите список и повторите перестановку." };
++    }
++  } catch (error) {
++    console.error("Portfolio order update failed", error);
++    return { error: "Не удалось сохранить порядок проектов. Попробуйте ещё раз." };
++  }
++
++  // Do not invalidate the independent homepage ordering.
++  updateTag("published-projects");
++  revalidatePath("/projects");
++  revalidatePath("/dashboard/projects");
++  return { error: null };
++}
+diff --git a/src/lib/db/transaction-guards.ts b/src/lib/db/transaction-guards.ts
+index 578bba9..2c1ac1c 100644
+--- a/src/lib/db/transaction-guards.ts
++++ b/src/lib/db/transaction-guards.ts
+@@ -41,6 +41,7 @@ export async function lockAdminMutations(
+ 	await tx.$queryRaw`SELECT 1::int AS ok FROM (SELECT pg_advisory_xact_lock(41827026)) AS lock_result`
+ }
+ 
++/** Shared lock for publication, homepage slots and portfolio ordering. */
+ export async function lockFeaturedMutations(
+ 	tx: Prisma.TransactionClient,
+ ): Promise<void> {

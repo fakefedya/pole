@@ -41,6 +41,7 @@ export async function lockAdminMutations(
 	await tx.$queryRaw`SELECT 1::int AS ok FROM (SELECT pg_advisory_xact_lock(41827026)) AS lock_result`
 }
 
+/** Shared lock for publication, homepage slots and portfolio ordering. */
 export async function lockFeaturedMutations(
 	tx: Prisma.TransactionClient,
 ): Promise<void> {

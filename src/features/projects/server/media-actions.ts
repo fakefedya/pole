@@ -149,7 +149,7 @@ export async function removeProjectImageAction(projectId: string, imageId: strin
     if (project.coverImageId === image.id) {
       // Published projects must never remain published without an existing cover.
       await tx.project.update({ where: { id }, data: {
-        coverImageId: null, status: 'DRAFT', showOnHome: false,
+        coverImageId: null, status: 'DRAFT', showOnHome: false, portfolioOrder: null,
       } })
     }
     await tx.projectImage.delete({ where: { id: image.id } })

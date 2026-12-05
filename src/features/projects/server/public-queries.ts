@@ -4,6 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { getPublicImageUrl } from "@/lib/storage/public-image";
 import { MAX_FEATURED_PROJECTS } from "@/features/projects/config/featured-projects";
+import { portfolioOrderBy, portfolioWhere } from "./portfolio-order";
 
 export type PublicProjectCard = {
   id: string;
@@ -93,12 +94,8 @@ async function getPublishedProjectsCached(): Promise<PublicProjectCard[]> {
   cacheTag("published-projects");
   cacheLife("hours");
   const projects = await prisma.project.findMany({
-    where: {
-      status: "PUBLISHED",
-      coverImageId: { not: null },
-      coverImage: { isNot: null },
-    },
-    orderBy: [{ publishedAt: "desc" }, { id: "asc" }],
+    where: portfolioWhere,
+    orderBy: portfolioOrderBy,
     take: 100,
     select: {
       id: true,

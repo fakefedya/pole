@@ -20,6 +20,7 @@ model Project {
   status     ProjectStatus @default(DRAFT)
   showOnHome Boolean       @default(false)
   homeOrder  Int           @default(0)
+  portfolioOrder Int?
 
   location       String?  @db.VarChar(160)
   areaSqM        Decimal? @db.Decimal(7, 2)
@@ -42,6 +43,7 @@ model Project {
 
   @@index([status, publishedAt(sort: Desc)])
   @@index([status, showOnHome, homeOrder])
+  @@index([status, portfolioOrder])
 }
 
 model ProjectImage {

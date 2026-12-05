@@ -1,5 +1,6 @@
 import 'server-only'
 import { prisma } from '@/lib/db/prisma'
+import { portfolioOrderBy, portfolioWhere } from './portfolio-order'
 
 /** Always private, no "use cache". The page guards access before calling. */
 export async function listAdminProjects() {
@@ -12,6 +13,15 @@ export async function listAdminProjects() {
       _count: { select: { images: true } },
     },
     orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+  })
+}
+
+/** Private, unpaginated list; call only after the Dashboard permission check. */
+export async function listPortfolioProjects() {
+  return prisma.project.findMany({
+    where: portfolioWhere,
+    orderBy: portfolioOrderBy,
+    select: { id: true, title: true, slug: true, coverImage: { select: { objectKey: true } } },
   })
 }
 

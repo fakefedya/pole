@@ -57,7 +57,7 @@ export async function saveProjectAction(
     if (id) {
       // Project row lock coordinates publishing with cover updates and image deletion.
       const saved = await serializable(async (tx) => {
-        // Serialize homepage slot assignments across different projects, not just this row.
+        // Serialize homepage slot assignments and portfolio order across projects.
         await lockFeaturedMutations(tx);
         await lockProject(tx, id);
         const existing = await tx.project.findUniqueOrThrow({
@@ -66,6 +66,7 @@ export async function saveProjectAction(
             coverImageId: true,
             publishedAt: true,
             contentRevision: true,
+            portfolioOrder: true,
           },
         });
         if (
@@ -93,9 +94,18 @@ export async function saveProjectAction(
           data.status === "PUBLISHED"
             ? (existing.publishedAt ?? new Date())
             : existing.publishedAt;
+        // Preserve the saved order on edits; new/re-published projects go last.
+        let portfolioOrder = data.status === "PUBLISHED" ? existing.portfolioOrder : null;
+        if (data.status === "PUBLISHED" && portfolioOrder === null) {
+          const { _max } = await tx.project.aggregate({
+            where: { status: "PUBLISHED" },
+            _max: { portfolioOrder: true },
+          });
+          portfolioOrder = (_max.portfolioOrder ?? 0) + 1;
+        }
         const savedProject = await tx.project.update({
           where: { id },
-          data: { ...data, publishedAt, contentRevision: { increment: 1 } },
+          data: { ...data, publishedAt, portfolioOrder, contentRevision: { increment: 1 } },
         });
         // Update blocks in place: stable IDs matter for future references and auditing.
         const existingBlocks = await tx.projectContentBlock.findMany({
