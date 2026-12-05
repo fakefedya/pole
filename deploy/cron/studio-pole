@@ -1,0 +1,8 @@
+SHELL=/bin/bash
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=""
+
+# Install with root ownership at /etc/cron.d/studio-pole.
+# Docker exec runs as the app container's configured non-root user (node).
+*/5 * * * * root /usr/bin/flock -n -E 0 /run/lock/studio-pole-jobs.lock /usr/bin/docker exec studio-pole-prod-app bun scripts/retry-contact-mail.ts 2>&1 | /usr/bin/logger -t studio-pole-mail
+7 * * * * root /usr/bin/flock -n -E 0 /run/lock/studio-pole-jobs.lock /usr/bin/docker exec studio-pole-prod-app bun scripts/cleanup-media.ts 2>&1 | /usr/bin/logger -t studio-pole-media

@@ -40,6 +40,11 @@ export const auth = betterAuth({
     updateAge: 60 * 60,
   },
 
+  // Caddy overwrites this single header; direct access is not published.
+  ...(process.env.NODE_ENV === "production"
+    ? { advanced: { ipAddress: { ipAddressHeaders: ["x-real-ip"] } } }
+    : {}),
+
   rateLimit: {
     enabled: true,
     storage: "database",

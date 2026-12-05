@@ -1,6 +1,8 @@
 "use server";
 
 import { createHmac } from "node:crypto";
+import { isIP } from "node:net";
+import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
@@ -21,16 +23,16 @@ const fingerprint = (value: string) =>
   createHmac("sha256", env.AUTH_SECRET).update(value).digest("hex");
 
 /** DB-backed atomic window. Email + phone each permit 3 requests / hour. */
-async function countSubmission(tx: Prisma.TransactionClient, key: string) {
+async function countSubmission(tx: Prisma.TransactionClient, key: string, windowSeconds = 3600) {
   const rows = await tx.$queryRaw<Array<{ count: number }>>`
     INSERT INTO "ContactLeadThrottle" ("key", "windowStart", "count")
     VALUES (${key}, CURRENT_TIMESTAMP, 1)
     ON CONFLICT ("key") DO UPDATE
     SET "count" = CASE
-          WHEN "ContactLeadThrottle"."windowStart" <= CURRENT_TIMESTAMP - INTERVAL '1 hour'
+          WHEN "ContactLeadThrottle"."windowStart" <= CURRENT_TIMESTAMP - (${windowSeconds}::integer * INTERVAL '1 second')
           THEN 1 ELSE "ContactLeadThrottle"."count" + 1 END,
         "windowStart" = CASE
-          WHEN "ContactLeadThrottle"."windowStart" <= CURRENT_TIMESTAMP - INTERVAL '1 hour'
+          WHEN "ContactLeadThrottle"."windowStart" <= CURRENT_TIMESTAMP - (${windowSeconds}::integer * INTERVAL '1 second')
           THEN CURRENT_TIMESTAMP ELSE "ContactLeadThrottle"."windowStart" END
     RETURNING "count";
   `;
@@ -38,11 +40,15 @@ async function countSubmission(tx: Prisma.TransactionClient, key: string) {
 }
 
 /** Retry the complete transaction: PostgreSQL rolls back throttle increments on conflict. */
-async function persistLead(data: ContactLeadData, email: string, phone: string) {
+async function persistLead(data: ContactLeadData, email: string, phone: string, clientIp?: string) {
   const maxAttempts = 12;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
       return await prisma.$transaction(async (tx) => {
+        if (clientIp) {
+          const count = await countSubmission(tx, fingerprint(`ip:${clientIp}`), 60);
+          if (count > 6) return { kind: "RATE_LIMIT" as const };
+        }
         const category = await tx.contactServiceCategory.findUnique({
           where: { code: data.categoryCode }, select: { isActive: true },
         });
@@ -104,7 +110,14 @@ export async function createContactLeadAction(input: unknown): Promise<CreateCon
   const phone = normalizeRussianPhone(data.phone);
 
   try {
-    const outcome = await persistLead(data, email, phone);
+    // The production Caddy overwrites this header; the app has no published port.
+    const clientIp = process.env.NODE_ENV === "production"
+      ? (await headers()).get("x-real-ip") ?? ""
+      : undefined;
+    if (clientIp !== undefined && !isIP(clientIp)) {
+      return { ok: false, code: "FAILED" };
+    }
+    const outcome = await persistLead(data, email, phone, clientIp);
 
     if (outcome.kind === "INVALID_CATEGORY")
       return { ok: false, code: "INVALID", fieldErrors: { categoryCode: "Услуга недоступна. Обновите страницу." } };

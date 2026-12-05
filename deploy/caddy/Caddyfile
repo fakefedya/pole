@@ -1,0 +1,41 @@
+{
+	email {$ACME_EMAIL}
+	servers {
+		protocols h1 h2
+	}
+}
+
+www.studiopole.ru {
+	redir https://studiopole.ru{uri} permanent
+}
+
+studiopole.ru {
+	encode zstd gzip
+	@health path /api/health /api/health/*
+	respond @health 404
+	request_body {
+		max_size 14MB
+	}
+	reverse_proxy app:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+s3.studiopole.ru {
+	header {
+		X-Content-Type-Options nosniff
+		X-Robots-Tag noindex
+		Strict-Transport-Security "max-age=31536000"
+	}
+	# Only actual public objects, no S3 API writes, listings, console or private bucket.
+	@publicObjects {
+		method GET HEAD
+		path_regexp publicKey ^/pole-public/(site|portfolio|products)/([a-z0-9-]+/)*[a-zA-Z0-9-]+[.](avif|webp|jpg|jpeg|png|pdf|xlsx|xls)$
+	}
+	handle @publicObjects {
+		reverse_proxy minio:9000
+	}
+	handle {
+		respond 404
+	}
+}

@@ -1,0 +1,17 @@
+.git
+.env*
+**/.env*
+node_modules
+.next
+out
+build
+src/generated/prisma
+repomix*.xml
+reports
+backups
+import
+*.storage-state.json
+*.pem
+*.key
+*.patch
+*.zip

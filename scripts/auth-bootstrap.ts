@@ -24,7 +24,7 @@ if (!authUrl) {
 	throw new Error('BETTER_AUTH_URL is missing')
 }
 
-const prisma = new PrismaClient({
+export const prisma = new PrismaClient({
 	adapter: new PrismaPg({
 		connectionString: databaseUrl,
 	}),

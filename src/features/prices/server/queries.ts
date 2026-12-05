@@ -1,9 +1,15 @@
 import "server-only";
+import { connection } from "next/server";
 
 import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 
 export async function getPublishedPrices() {
+  await connection();
+  return getPublishedPricesCached();
+}
+
+async function getPublishedPricesCached() {
   "use cache";
   cacheTag("service-prices");
   cacheLife("hours");

@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/db/prisma";
 import { getPublicImageUrl } from "@/lib/storage/public-image";
@@ -47,6 +48,11 @@ function toCard(project: {
 }
 
 export async function getFeaturedProjects(): Promise<PublicProjectCard[]> {
+  await connection();
+  return getFeaturedProjectsCached();
+}
+
+async function getFeaturedProjectsCached(): Promise<PublicProjectCard[]> {
   "use cache";
   cacheTag("featured-projects");
   cacheLife("hours");
@@ -78,6 +84,11 @@ export async function getFeaturedProjects(): Promise<PublicProjectCard[]> {
 }
 
 export async function getPublishedProjects(): Promise<PublicProjectCard[]> {
+  await connection();
+  return getPublishedProjectsCached();
+}
+
+async function getPublishedProjectsCached(): Promise<PublicProjectCard[]> {
   "use cache";
   cacheTag("published-projects");
   cacheLife("hours");
