@@ -311,7 +311,7 @@ export const passportInformation = {
         "Пример персонального альбома: сочетания, ориентиры и правила выбора.",
       action: {
         label: "Посмотреть пример паспорта",
-        href: "site/passport/examples/123.pdf",
+        href: "site/passport/examples/pole-passport-example.pdf",
       },
     },
   },
