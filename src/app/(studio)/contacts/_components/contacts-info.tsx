@@ -39,6 +39,11 @@ export async function ContactsInfoSection() {
                       <p className="text-brand-muted">{item.header}</p>
                       <a
                         className="text-brand-milk group relative w-fit text-lg font-medium"
+                        data-metrika-goal="contact_click"
+                        data-metrika-item={
+                          item.link.href.startsWith("tel:") ? "phone" :
+                          item.link.href.startsWith("mailto:") ? "email" : "telegram"
+                        }
                         href={item.link.href}
                       >
                         <span
@@ -62,6 +67,8 @@ export async function ContactsInfoSection() {
                     .map((item) => (
                       <a
                         key={item.header}
+                        data-metrika-goal="social_click"
+                        data-metrika-item={item.header}
                         href={item.link.href}
                         target="_blank"
                         rel="noopener noreferrer"

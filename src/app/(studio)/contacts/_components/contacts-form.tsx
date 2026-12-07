@@ -13,6 +13,7 @@ import {
 } from "@/features/contacts/schemas/contact-lead";
 import { createContactLeadAction } from "@/features/contacts/server/actions";
 import { Loader, Send } from "lucide-react";
+import { trackGoal } from "@/features/analytics/lib/metrika";
 
 type Props = { categories: readonly { code: string; name: string }[] };
 
@@ -20,7 +21,7 @@ const rowClass =
   "flex flex-col gap-2 md:flex-row md:flex-wrap md:items-baseline md:gap-x-4";
 
 const inputClass = cn(
-  "min-w-0 flex-1 caret-brand-green bg-transparent px-0 font-medium text-brand-green tracking-wide",
+  "ym-disable-keys min-w-0 flex-1 caret-brand-green bg-transparent px-0 font-medium text-brand-green tracking-wide",
   "placeholder:text-brand-muted placeholder:font-medium outline-none transition-colors focus:border-brand-milk placeholder:font-medium",
   "aria-invalid:border-destructive focus-visible:outline-0",
   "autofill:shadow-[inset_0_0_0px_1000px_#000000] autofill:[-webkit-text-fill-color:#40b873]",
@@ -78,7 +79,7 @@ function ContactRadioChips<T extends string>({
               type="radio"
               value={item.value}
               {...register(name)}
-              className="peer sr-only"
+              className="ym-disable-keys peer sr-only"
             />
             <span
               className={cn(
@@ -133,6 +134,9 @@ export function ContactsForm({ categories }: Props) {
     setSubmitError(null);
     const response = await createContactLeadAction(values);
     if (response.ok) {
+      if (response.shortCode) {
+        trackGoal("lead_success", { category: values.categoryCode });
+      }
       setSentCode(response.shortCode ?? null);
       setSent(true);
       reset();
@@ -159,7 +163,7 @@ export function ContactsForm({ categories }: Props) {
     return (
       <div
         role="status"
-        className="text-brand-milk space-y-5 rounded-xl border border-white/20 p-6"
+        className="ym-hide-content ym-disable-clickmap text-brand-milk space-y-5 rounded-xl border border-white/20 p-6"
       >
         <h3 className="font-display text-xl font-semibold uppercase">
           Спасибо за обращение!
@@ -195,7 +199,7 @@ export function ContactsForm({ categories }: Props) {
 
   return (
     <form
-      className="text-brand-milk flex w-full max-w-2xl flex-col gap-y-8"
+      className="ym-hide-content ym-disable-submit ym-disable-clickmap text-brand-milk flex w-full max-w-2xl flex-col gap-y-8"
       onSubmit={submit}
       noValidate
     >
@@ -352,6 +356,7 @@ export function ContactsForm({ categories }: Props) {
         <label htmlFor="contact-website">Сайт компании</label>
         <input
           id="contact-website"
+          className="ym-disable-keys"
           type="text"
           autoComplete="off"
           tabIndex={-1}
@@ -369,7 +374,7 @@ export function ContactsForm({ categories }: Props) {
           <input
             type="checkbox"
             {...register("consent")}
-            className="accent-brand-terracota-accent mt-1 size-4 shrink-0"
+            className="ym-disable-keys accent-brand-terracota-accent mt-1 size-4 shrink-0"
           />
           <span className="text-brand-muted leading-tight font-medium">
             Даю согласие на обработку персональных данных для ответа на

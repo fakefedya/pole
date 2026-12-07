@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
@@ -17,9 +18,10 @@ type Props = {
   lead: string;
   sections: readonly LegalSection[];
   related?: readonly { label: string; href: InternalHref }[];
+  extraAction?: ReactNode;
 };
 
-export function LegalDocument({ title, lead, sections, related }: Props) {
+export function LegalDocument({ title, lead, sections, related, extraAction }: Props) {
   return (
     <SiteSection aria-labelledby="legal-page-title">
       <SiteContainer className={cn("pb-24 lg:pb-48")}>
@@ -86,6 +88,7 @@ export function LegalDocument({ title, lead, sections, related }: Props) {
               </section>
             ))}
           </div>
+          {extraAction}
           {related && related.length > 0 && (
             <nav
               aria-label="Другие юридические страницы"

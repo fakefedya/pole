@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { readyInformation } from "./ready-description";
 import { cn } from "@/lib/utils";
+import { trackGoal } from "@/features/analytics/lib/metrika";
 
 type Props = {
   interiors: ReactNode;
@@ -20,7 +21,15 @@ export function ReadyTabs({ interiors, capsules }: Props) {
   return (
     <SiteSection aria-label="Выбор готового решения">
       <SiteContainer className={cn("pt-5 pb-32", "lg:pt-10 lg:pb-48")}>
-        <Tabs className={cn("gap-12", "lg:gap-24")} defaultValue="interiors">
+        <Tabs
+          className={cn("gap-12", "lg:gap-24")}
+          defaultValue="interiors"
+          onValueChange={(value) => {
+            if (value === "interiors" || value === "capsules") {
+              trackGoal("ready_format", { format: value });
+            }
+          }}
+        >
           <TabsList
             className="min-h-fit bg-neutral-900"
             aria-label="Формат готового решения"

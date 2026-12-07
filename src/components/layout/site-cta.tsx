@@ -46,6 +46,8 @@ export function CTASection({
           </div>
           <div className={cn("flex w-full items-center", "lg:w-fit")}>
             <Link
+              data-metrika-goal="contact_cta"
+              data-metrika-item="section"
               href="/contacts"
               className={cn(
                 buttonVariants({ variant: "default", size: "lg" }),

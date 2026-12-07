@@ -5,6 +5,7 @@ import {
   type SiteNavigationItem,
 } from "@/config/site-navigation";
 import Link from "next/link";
+import { AnalyticsPreferences } from "@/features/analytics/components/yandex-metrika";
 
 type FooterLink = Extract<SiteNavigationItem, { type: "link" }>;
 type FooterDropdown = Extract<SiteNavigationItem, { type: "dropdown" }>;
@@ -156,6 +157,7 @@ export function SiteFooter() {
         </div>
         <div className="text-brand-milk/60 flex flex-wrap justify-between gap-2 text-sm">
           <span>© {currentYear} POLE</span>
+          <AnalyticsPreferences />
           <span>Все права защищены</span>
         </div>
       </SiteContainer>

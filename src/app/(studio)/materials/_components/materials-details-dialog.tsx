@@ -16,9 +16,10 @@ import {
 
 import type { MaterialProduct } from "./materials-description";
 import { cn } from "@/lib/utils";
+import { trackGoal } from "@/features/analytics/lib/metrika";
 
 type Props = {
-  material: Pick<MaterialProduct, "title" | "description" | "contents">;
+  material: Pick<MaterialProduct, "id" | "title" | "description" | "contents">;
 };
 
 export function MaterialsDetailsDialog({ material }: Props) {
@@ -34,7 +35,16 @@ export function MaterialsDetailsDialog({ material }: Props) {
   }, [lenis, open]);
 
   return (
-    <Dialog modal open={open} onOpenChange={setOpen}>
+    <Dialog
+      modal
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (nextOpen && !open) {
+          trackGoal("material_details", { material_id: material.id });
+        }
+        setOpen(nextOpen);
+      }}
+    >
       <DialogTrigger
         type="button"
         className={cn(

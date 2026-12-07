@@ -60,6 +60,8 @@ export function PassportOrder() {
               {order.description}
             </p>
             <Link
+              data-metrika-goal="service_order"
+              data-metrika-item={order.priceCode}
               href={order.action.href}
               className={cn(
                 buttonVariants({ variant: "default", size: "lg" }),
@@ -137,6 +139,8 @@ export function PassportOrder() {
                     "bg-brand-terracota-accent text-brand-milk",
                     "hover:bg-brand-terracota transition-colors duration-300",
                   )}
+                  data-metrika-goal="sample_open"
+                  data-metrika-item={order.priceCode}
                   href={getPublicDocumentUrl(order.sample.action.href)}
                   target="_blank"
                   rel="noopener noreferrer"

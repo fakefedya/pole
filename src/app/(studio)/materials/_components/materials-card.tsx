@@ -105,6 +105,8 @@ export function MaterialsCard({ material }: Props) {
           <MaterialsDetailsDialog material={material} />
           {material.price !== null && (
             <Link
+              data-metrika-goal={material.price === 0 ? "material_download" : "material_order"}
+              data-metrika-item={material.id}
               href={
                 material.id === "renovation-budget"
                   ? getPublicDocumentUrl(material.href)

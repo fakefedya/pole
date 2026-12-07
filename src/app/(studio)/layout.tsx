@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { YandexMetrika } from "@/features/analytics/components/yandex-metrika";
 import { SiteHeaderSkeleton } from "./_components/studio-page-skeletons";
 import "lenis/dist/lenis.css";
 
@@ -19,6 +20,9 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
     <>
       <JsonLd data={organizationStructuredData} />
       <JsonLd data={websiteStructuredData} />
+      <Suspense fallback={null}>
+        <YandexMetrika />
+      </Suspense>
       <SiteSmoothScroll>
         <Suspense fallback={<SiteHeaderSkeleton />}>
           <SiteHeader />

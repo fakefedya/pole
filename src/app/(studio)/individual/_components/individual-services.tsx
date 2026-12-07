@@ -57,6 +57,8 @@ export function IndividualServices({ prices }: Props) {
                       "bg-brand-terracota-accent text-brand-milk",
                       "hover:bg-brand-terracota transition-colors duration-300",
                     )}
+                    data-metrika-goal="service_order"
+                    data-metrika-item={service.code}
                     href={service.action.href}
                   >
                     {service.action.label}
@@ -122,6 +124,8 @@ export function IndividualServices({ prices }: Props) {
                             "bg-brand-terracota-accent text-brand-milk",
                             "hover:bg-brand-terracota transition-colors duration-300",
                           )}
+                          data-metrika-goal="sample_open"
+                          data-metrika-item={service.code}
                           href={getPublicDocumentUrl(
                             service.album.action.objectKey,
                           )}

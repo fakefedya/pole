@@ -1,36 +1,285 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# STUDIO POLE
 
-## Getting Started
+Веб-приложение для студии дизайна интерьера: публичное портфолио, каталог услуг и цифровых материалов, приём заявок и закрытая панель управления контентом.
 
-First, run the development server:
+**Production:** [studiopole.ru](https://studiopole.ru)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Проект используется для работы действующей студии. Основная задача — дать возможность самостоятельно публиковать проекты, управлять ценами и обрабатывать обращения клиентов без участия разработчика и повторного развёртывания приложения.
+
+## Функциональность
+
+**Публичная часть**
+
+- Портфолио с интерактивной галереей и отдельными страницами проектов.
+- Четыре направления: индивидуальные услуги, паспорт интерьерного стиля, готовые решения и полезные материалы.
+- Каталог цифровых продуктов с описаниями, примерами и скачиванием бесплатных материалов.
+- Стоимость услуг из базы данных, форма обращения с выбором направления и способа связи.
+- Адаптивная навигация, интерактивное освещение интерьера, сравнение до/после.
+
+**Dashboard**
+
+- Создание, редактирование, публикация и скрытие проектов.
+- Управление галереями, обложками и последовательностью изображений; независимая сортировка проектов на главной странице и в портфолио.
+- Управление тарифами, их публикацией и историей изменений.
+- Обработка заявок, история смены статусов и повторная отправка почтовых уведомлений.
+- Управление пользователями, ролями и доступом к разделам панели.
+
+## Технологии
+
+| Область           | Стек                                                              |
+| ----------------- | ----------------------------------------------------------------- |
+| Web               | Next.js 16.5, React 19.3, TypeScript 5.9, App Router, Turbopack   |
+| UI                | Tailwind CSS 4, shadcn/ui, Base UI, Lucide, Motion, Lenis, Swiper |
+| Формы и валидация | React Hook Form, Zod, T3 Env                                      |
+| Backend           | React Server Components, Server Actions, Route Handlers           |
+| Данные            | PostgreSQL 17, Prisma 7, `@prisma/adapter-pg`                     |
+| Авторизация       | Better Auth, RBAC, email OTP (2FA)                                |
+| Файлы             | Silo (S3-compatible), AWS SDK v3, Sharp                           |
+| Почта             | Nodemailer, SMTP, Mailpit для локальной разработки                |
+| Инструменты       | Bun 1.4.3, Node.js 24, ESLint, Prettier                           |
+| Инфраструктура    | Docker, Docker Compose, Caddy, Linux VPS                          |
+
+Bun используется для управления зависимостями, CLI и служебных скриптов. Next.js запускается на Node.js — как локально, так и в production.
+
+## Архитектура
+
+Модульный монолит на Next.js. Публичный сайт и административная часть работают в одном приложении; доменная логика сгруппирована по функциональным модулям. Server Components используются для чтения данных и формирования страниц, клиентские компоненты — для интерактивных сценариев. Операции записи выполняются через Server Actions и Route Handlers.
+
+```mermaid
+flowchart LR
+    Browser[Браузер] -->|HTTPS| Caddy
+    Caddy --> App[Next.js]
+    Caddy -->|Чтение публичных объектов| S3[Silo / S3]
+    App --> DB[(PostgreSQL)]
+    App --> S3
+    App --> SMTP[SMTP]
+    Jobs[Периодические задания] --> App
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Структура репозитория
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+src/
+  app/
+    (studio)/             # Публичные страницы и их layout
+    dashboard/            # Закрытая панель управления
+    api/                  # Auth, загрузка изображений, healthcheck
+  components/
+    layout/               # Общие компоненты сайта
+    ui/                   # UI-примитивы
+    seo/                  # Структурированные данные
+  features/
+    auth/                 # Контроль доступа
+    contacts/             # Заявки и доставка уведомлений
+    dashboard/            # Общие компоненты панели
+    prices/               # Тарифы и история изменений
+    projects/             # Портфолио, публикация и медиа
+    users/                # Управление пользователями
+  lib/                    # Интеграции с БД, S3, почтой и auth
+  config/                 # Конфигурация сайта
+  env.ts                  # Валидация окружения
+prisma/                   # Модели и SQL-миграции
+scripts/                  # Bootstrap, фоновые задачи, замеры UI
+deploy/                   # Конфигурация инфраструктуры и запуска
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Инженерные решения
 
-## Learn More
+**Согласованность данных.** Для редактирования проектов, тарифов и заявок используются версии записей. Публикация проектов, смена обложек и перестановка элементов координируются транзакциями PostgreSQL, блокировками строк и advisory locks. Устаревшее состояние формы не должно перезаписывать изменения другого редактора.
 
-To learn more about Next.js, take a look at the following resources:
+**Жизненный цикл изображений.** При загрузке сервер проверяет формат и размер файла, обрабатывает изображение через Sharp и сохраняет WebP во временное приватное хранилище. При подтверждении изображение переносится в публичный бакет и связывается с проектом. Поскольку S3 и PostgreSQL не поддерживают общую транзакцию, удаление объектов вынесено в отдельную очередь с повторными попытками. Временные загрузки очищаются по TTL и служебным скриптом.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Надёжность обработки обращений.** Заявка и задания на отправку писем клиенту и студии создаются в одной транзакции. SMTP вызывается после сохранения заявки, поэтому недоступность почтового сервера не приводит к её потере. Для повторной доставки используются ограниченное число попыток, exponential backoff и временная блокировка задания. В форме предусмотрены серверная валидация, honeypot и ограничение частоты запросов на уровне БД.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Кеширование и SEO.** Включены Cache Components и Partial Prefetching. Публичные запросы к проектам и тарифам кешируются с помощью `use cache` и cache tags; изменения из Dashboard инвалидируют соответствующие данные. Для страниц проектов формируются метаданные и canonical URL, для сайта — JSON-LD, robots.txt и sitemap опубликованных проектов. Ошибки серверных компонентов обрабатываются через error boundaries, ожидание данных — через Suspense и skeleton-компоненты.
 
-## Deploy on Vercel
+**Безопасность.** Публичная регистрация отключена. Права на операции записи проверяются на сервере по актуальной роли пользователя в БД, а не только по данным сессии или состоянию интерфейса. Доступна двухфакторная аутентификация по email. Серверная конфигурация валидируется при запуске, загрузка файлов защищена проверкой Origin и ограничениями на размер и формат. В production используются отдельные учётные записи приложения для PostgreSQL и S3 с ограниченными правами; административные интерфейсы хранилища и базы данных не публикуются в интернете.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Локальный запуск
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Требования
+
+- Node.js 24.x
+- Bun 1.4.3
+- Docker Engine / Docker Desktop с Docker Compose v2
+
+Клонируйте репозиторий и выполняйте команды из его корневой директории.
+
+### 1. Установить зависимости
+
+```bash
+bun install --frozen-lockfile
+```
+
+### 2. Настроить окружение
+
+Создайте `.env.local` на основе `.env.example` (`cp .env.example .env.local` в Bash или `Copy-Item .env.example .env.local` в PowerShell).
+
+Пример конфигурации для чистой локальной среды:
+
+```dotenv
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+BETTER_AUTH_URL=http://localhost:3000
+AUTH_SECRET=replace-with-a-generated-secret-at-least-32-characters
+ADMIN_EMAIL=admin@example.test
+
+POSTGRES_USER=pole_dev
+POSTGRES_PASSWORD=pole_dev_password
+POSTGRES_DB=studio_pole
+POSTGRES_PORT=5432
+DATABASE_URL=postgresql://pole_dev:pole_dev_password@127.0.0.1:5432/studio_pole
+
+S3_ENDPOINT=http://127.0.0.1:9000
+S3_REGION=us-east-1
+S3_ACCESS_KEY=pole-dev-storage
+S3_SECRET_KEY=pole-dev-storage-password
+S3_PUBLIC_BUCKET=pole-public
+S3_PRIVATE_BUCKET=pole-private
+S3_PUBLIC_BASE_URL=http://127.0.0.1:9000/pole-public
+
+SMTP_HOST=127.0.0.1
+SMTP_PORT=1025
+SMTP_SECURE=false
+SMTP_USER=
+SMTP_PASSWORD=
+SMTP_FROM="STUDIO POLE <studio@example.test>"
+LEAD_NOTIFICATION_EMAIL=studio@example.test
+```
+
+Замените `AUTH_SECRET` случайным значением. Его можно сгенерировать командой:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+Примерные пароли предназначены только для локального запуска. Файлы с реальными учётными данными не должны попадать в Git. При изменении портов и паролей синхронизируйте соответствующие URL и переменные окружения.
+
+### 3. Запустить инфраструктуру
+
+```bash
+docker compose --env-file .env.local up -d --wait postgres minio mailpit
+docker compose --env-file .env.local run --rm --no-deps minio-init
+```
+
+`minio-init` создаёт публичный и приватный бакеты, настраивает правила доступа и срок жизни временных объектов. Дождитесь успешного завершения инициализации.
+
+| Сервис         | Локальный адрес                                |
+| -------------- | ---------------------------------------------- |
+| PostgreSQL     | `127.0.0.1:5432`                               |
+| S3 API         | `http://127.0.0.1:9000`                        |
+| Silo Console   | [http://127.0.0.1:9001](http://127.0.0.1:9001) |
+| Mailpit SMTP   | `127.0.0.1:1025`                               |
+| Mailpit Web UI | [http://127.0.0.1:8025](http://127.0.0.1:8025) |
+
+### 4. Подготовить базу данных
+
+```bash
+bunx --bun prisma migrate deploy
+bun run db:generate
+```
+
+Миграции создают схему и первоначальные справочники услуг и тарифов. Тарифы по умолчанию не опубликованы. Демо-проекты и реальные заявки не импортируются.
+
+### 5. Создать первого администратора
+
+Скрипт `scripts/create-admin.ts` использует `ADMIN_EMAIL` из окружения и читает пароль из stdin (12–128 символов). Запускается один раз для чистой базы данных.
+
+Bash:
+
+```bash
+read -rsp 'Admin password: ' admin_password; echo
+printf '%s' "$admin_password" | bun scripts/create-admin.ts
+unset admin_password
+```
+
+PowerShell 7.2+:
+
+```powershell
+$adminPassword = Read-Host 'Admin password' -MaskInput
+$adminPassword | bun scripts/create-admin.ts
+Remove-Variable adminPassword
+```
+
+### 6. Запустить приложение
+
+```bash
+bun run dev
+```
+
+- Сайт: [http://localhost:3000](http://localhost:3000)
+- Панель управления: [http://localhost:3000/dashboard](http://localhost:3000/dashboard)
+- Вход: [http://localhost:3000/dashboard/login](http://localhost:3000/dashboard/login)
+- Проверка доступности БД: [http://localhost:3000/api/health](http://localhost:3000/api/health)
+
+В Dashboard можно создать черновик проекта, загрузить изображения, выбрать обложку и опубликовать проект. Тестовые письма доступны в Mailpit.
+
+### Медиафайлы
+
+Изображения и документы публичных страниц хранятся в S3, а не в исходном коде. Инициализация инфраструктуры создаёт пустые бакеты и не загружает содержимое production-хранилища.
+
+Для полноценного отображения страниц необходимо заполнить `pole-public` файлами с ключами, указанными в компонентах и конфигурации контента. Например:
+
+```text
+pole-public/
+  site/
+    home/hero/day.jpg
+    home/before-after/before.jpg
+    home/before-after/after.jpg
+    individual/albums/sample-design-project.pdf
+    passport/examples/pole-passport-example.pdf
+    materials/catalog/repair-budget-sample.xlsx
+  portfolio/                # Заполняется через Dashboard
+  products/                 # Публичные ресурсы продуктов
+pole-private/
+  tmp/portfolio/            # Временные загрузки, создаются приложением
+```
+
+Это примеры ключей, не полный набор файлов. Для локального знакомства с проектом можно использовать собственные изображения и документы с соответствующими именами. Без них приложение запускается, но часть визуального контента и ссылки на скачивание будут недоступны. Публичные URL строятся из `S3_PUBLIC_BASE_URL`.
+
+### Команды разработки
+
+| Команда                             | Назначение                                          |
+| ----------------------------------- | --------------------------------------------------- |
+| `bun run lint`                      | ESLint                                              |
+| `bun run typecheck`                 | Генерация типов маршрутов и проверка TypeScript     |
+| `bun run build`                     | Генерация Prisma Client и production-сборка Next.js |
+| `bun run start`                     | Запуск собранного приложения                        |
+| `bun run format`                    | Форматирование исходников                           |
+| `bun run db:migrate`                | Создание и применение миграций в DEV                |
+| `bun run db:generate`               | Генерация Prisma Client                             |
+| `bun run db:studio`                 | Интерфейс просмотра базы данных                     |
+| `bun scripts/retry-contact-mail.ts` | Повторная отправка уведомлений                      |
+| `bun scripts/cleanup-media.ts`      | Очистка временных загрузок и очереди удаления       |
+
+Для проверки интерфейса с локальным HTTP-хранилищем используйте `bun run dev`: доступ Next Image к loopback-адресам разрешён только в development. Для полноценного запуска production-сборки требуется HTTPS-адрес медиа, доступный оптимизатору изображений.
+
+Остановить локальную инфраструктуру без удаления данных:
+
+```bash
+docker compose --env-file .env.local down
+```
+
+Данные PostgreSQL и S3 сохраняются в именованных Docker volumes.
+
+## Production
+
+Приложение развёртывается на VPS через отдельный `docker-compose.production.yml`. Caddy обслуживает HTTPS и reverse proxy; PostgreSQL и S3 API находятся во внутренних Docker-сетях. Для публичных файлов используется отдельный домен с ограничением допустимых методов и путей. Контейнер приложения собирается многостадийным Dockerfile и запускается от непривилегированного пользователя. Секреты передаются в runtime, а не в слои образа.
+
+В репозитории находятся шаблон `.env.production.example`, конфигурация Caddy, скрипты инициализации БД и хранилища, healthcheck приложения и расписание фоновых задач (`deploy/cron/studio-pole`). Реальные DNS, сертификаты, SMTP-учётные данные и хранилище настраиваются в целевой среде.
+
+Обновление кода без изменений схемы БД:
+
+```bash
+git pull --ff-only
+bash deploy/prod.sh up -d --build --no-deps --wait app
+```
+
+При изменении схемы необходимо отдельно создать резервную копию БД, применить `prisma migrate deploy` из нового образа и запустить совместимую версию приложения. PostgreSQL и S3 требуют независимого резервного копирования.
+
+## Дальнейшее развитие
+
+- Яндекс Метрика: SPA-просмотры, события каталога и конверсии в обращения (интеграция проходит проверку в DEV).
+- Передача контекста выбранного продукта или услуги в заявку.
+- Онлайн-оплата через YooKassa и выдача приобретённых цифровых материалов.
+
+На текущем этапе платные продукты заказываются через форму обратной связи; checkout и обработка платежей ещё не реализованы.
