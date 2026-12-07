@@ -193,16 +193,16 @@ async function PublishedProject({ params }: Props) {
                 "sm:flex-row sm:flex-wrap sm:items-center",
               )}
             >
-              {hasDescription && (
+              {hasTags && (
                 <SiteReveal delayMs={450}>
                   <Button
                     nativeButton={false}
                     render={
                       <a
-                        href="#project-description"
+                        href="#project-tags"
                         className="flex items-center gap-2"
                       >
-                        Описание
+                        Особенности
                         <ArrowDown size={16} aria-hidden="true" />
                       </a>
                     }
@@ -214,16 +214,16 @@ async function PublishedProject({ params }: Props) {
                   />
                 </SiteReveal>
               )}
-              {hasTags && (
+              {hasDescription && (
                 <SiteReveal delayMs={500}>
                   <Button
                     nativeButton={false}
                     render={
                       <a
-                        href="#project-tags"
+                        href="#project-description"
                         className="flex items-center gap-2"
                       >
-                        Особенности
+                        Описание
                         <ArrowDown size={16} aria-hidden="true" />
                       </a>
                     }
