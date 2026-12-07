@@ -61,7 +61,7 @@ export function SolutionsSection() {
 
                   {/* Описание */}
                   <SiteReveal>
-                    <p className={cn("text-xl", "lg:text-2xl")}>
+                    <p className={cn("text-lg", "md:text-xl", "lg:text-2xl")}>
                       {solution.description}
                     </p>
                   </SiteReveal>
@@ -102,7 +102,7 @@ export function SolutionsSection() {
                       <SiteReveal delayMs={(index + 1) * 50} key={image.alt}>
                         <div
                           className={cn(
-                            "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl",
+                            "relative aspect-video w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl",
                             "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none",
                           )}
                         >
@@ -110,7 +110,7 @@ export function SolutionsSection() {
                             src={image.src}
                             alt={image.alt}
                             fill
-                            sizes="(max-width: 767px) 78vw, 25vw"
+                            sizes="(max-width: 1023px) 78vw, 25vw"
                             className="object-cover"
                           />
                         </div>
@@ -121,25 +121,25 @@ export function SolutionsSection() {
                       <SiteReveal delayMs={index * 150} key={cover.title}>
                         <div
                           className={cn(
-                            "relative h-[clamp(24rem,45dvh,28rem)] w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl bg-[#EAE4DF] p-5",
-                            "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none",
+                            "relative aspect-video w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl bg-[#EAE4DF] p-3",
+                            "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none lg:p-5",
                           )}
                         >
                           <div
                             className={cn(
-                              "bg-brand-milk flex h-full w-full flex-col p-6",
+                              "bg-brand-milk flex h-full w-full flex-col p-3 lg:p-6",
                               "group-odd:-rotate-4",
                               "group-even:rotate-4",
                               "transition-transform duration-300 group-hover:rotate-0",
                             )}
                           >
-                            <span className="font-display text-brand-terracota text-xl font-medium">
+                            <span className="font-display text-brand-terracota text-base font-medium lg:text-xl">
                               POLE
                             </span>
-                            <span className="text-brand-charcoal font-display mt-4 mb-auto text-lg leading-tight">
+                            <span className="text-brand-charcoal font-display mt-2 mb-auto text-sm leading-tight lg:mt-4 lg:text-lg">
                               {cover.title}
                             </span>
-                            <div className="mb-[45%] flex flex-col gap-5">
+                            <div className="hidden lg:mb-[45%] lg:flex lg:flex-col lg:gap-5">
                               <i className="border-brand-charcoal/30 h-1 border-b"></i>
                               <i className="border-brand-charcoal/30 h-1 border-b"></i>
                               <i className="border-brand-charcoal/30 h-1 border-b"></i>
