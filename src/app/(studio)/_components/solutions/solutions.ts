@@ -11,6 +11,7 @@ type SolutionAction = {
 type SolutionImage = {
   src: string;
   alt: string;
+  srcMobile?: string;
 };
 
 type SolutionCover = {
@@ -41,6 +42,7 @@ export const solutions = [
     images: [
       {
         src: getPublicImageUrl("site/home/solutions/individual-1.jpg"),
+
         alt: "Индивидуальный дизайн кухни",
       },
       {
@@ -71,14 +73,23 @@ export const solutions = [
     images: [
       {
         src: getPublicImageUrl("site/home/solutions/passport-1.png"),
+        srcMobile: getPublicImageUrl(
+          "site/home/solutions/passport-1-mobile.png",
+        ),
         alt: "Индивидуальный дизайн кухни",
       },
       {
         src: getPublicImageUrl("site/home/solutions/passport-2.png"),
+        srcMobile: getPublicImageUrl(
+          "site/home/solutions/passport-2-mobile.png",
+        ),
         alt: "Индивидуальный дизайн гостиной",
       },
       {
         src: getPublicImageUrl("site/home/solutions/passport-3.png"),
+        srcMobile: getPublicImageUrl(
+          "site/home/solutions/passport-3-mobile.png",
+        ),
         alt: "Индивидуальный дизайн спальни",
       },
       {

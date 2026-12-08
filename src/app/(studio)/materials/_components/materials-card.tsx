@@ -46,7 +46,7 @@ export function MaterialsCard({ material }: Props) {
           <span className="font-display text-brand-terracota text-xl font-medium">
             POLE
           </span>
-          <span className="text-brand-charcoal font-display mt-4 mb-auto text-lg leading-tight">
+          <span className="text-brand-charcoal font-display mt-4 mb-auto leading-tight">
             {material.title}
           </span>
           <div className="flex flex-col gap-5">
@@ -105,7 +105,9 @@ export function MaterialsCard({ material }: Props) {
           <MaterialsDetailsDialog material={material} />
           {material.price !== null && (
             <Link
-              data-metrika-goal={material.price === 0 ? "material_download" : "material_order"}
+              data-metrika-goal={
+                material.price === 0 ? "material_download" : "material_order"
+              }
               data-metrika-item={material.id}
               href={
                 material.id === "renovation-budget"

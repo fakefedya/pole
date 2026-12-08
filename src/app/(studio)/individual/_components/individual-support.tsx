@@ -75,14 +75,16 @@ export function IndividualSupport({ prices }: Props) {
                         strokeWidth={1.4}
                         className="text-brand-neutral ml-4 shrink-0"
                       />
-                      <p
-                        className={cn(
-                          "text-brand-neutral text-sm",
-                          "lg:text-base",
+                      <div className="flex flex-col gap-y-2 text-sm">
+                        {service.note.title && (
+                          <span className="text-brand-milk font-bold">
+                            {service.note.title}
+                          </span>
                         )}
-                      >
-                        {service.note}
-                      </p>
+                        <p className={cn("text-brand-neutral text-sm")}>
+                          {service.note.text}
+                        </p>
+                      </div>
                     </div>
                   </article>
                 </SiteReveal>
