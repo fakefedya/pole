@@ -130,7 +130,7 @@ export function SolutionsSection() {
                     "-mx-5 flex min-w-0 shrink-0 items-start gap-3 overflow-x-auto overflow-y-hidden px-5 pb-16",
                     "snap-x snap-mandatory scroll-px-5 overscroll-x-contain overscroll-y-auto",
                     "scrollbar-none [&::-webkit-scrollbar]:hidden",
-                    "lg:mx-0 lg:grid lg:w-full lg:snap-none lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0",
+                    "lg:mx-0 lg:grid lg:w-full lg:snap-none lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0",
                   )}
                 >
                   {solution.images &&
