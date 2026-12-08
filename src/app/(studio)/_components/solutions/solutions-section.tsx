@@ -3,10 +3,46 @@ import { SiteSection } from "@/components/layout/site-section";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { solutions, solutionThemes } from "./solutions";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { Fragment } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SiteReveal } from "@/components/layout/site-reveal";
+
+type SolutionCardImageProps = {
+  src: string;
+  alt: string;
+  srcMobile?: string;
+};
+
+const cardImageSizes = "(width < 64rem) min(78vw, 22rem), 25vw";
+
+function SolutionCardImage({ src, alt, srcMobile }: SolutionCardImageProps) {
+  const common = {
+    alt,
+    fill: true,
+    sizes: cardImageSizes,
+    className: "object-cover",
+    draggable: false,
+  };
+
+  if (!srcMobile) {
+    return <Image {...common} src={src} alt={alt} />;
+  }
+
+  const { props: desktop } = getImageProps({ ...common, src });
+  const { props: mobile } = getImageProps({ ...common, src: srcMobile });
+
+  return (
+    <picture>
+      <source
+        media="(width < 64rem)"
+        srcSet={mobile.srcSet ?? mobile.src}
+        sizes={mobile.sizes}
+      />
+      <img {...desktop} />
+    </picture>
+  );
+}
 
 export function SolutionsSection() {
   return (
@@ -91,59 +127,55 @@ export function SolutionsSection() {
                   aria-label={`Примеры интерьеров: ${solution.title}`}
                   tabIndex={0}
                   className={cn(
-                    "-mx-5 flex shrink-0 gap-3 overflow-x-auto px-5",
-                    "snap-x snap-mandatory scroll-px-5 overscroll-x-contain",
+                    "-mx-5 flex min-w-0 shrink-0 items-start gap-3 overflow-x-auto overflow-y-hidden px-5 pb-16",
+                    "snap-x snap-mandatory scroll-px-5 overscroll-x-contain overscroll-y-auto",
                     "scrollbar-none [&::-webkit-scrollbar]:hidden",
                     "lg:mx-0 lg:grid lg:w-full lg:snap-none lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0",
                   )}
                 >
                   {solution.images &&
                     solution.images.map((image, index) => (
-                      <SiteReveal delayMs={(index + 1) * 50} key={image.alt}>
-                        <div
-                          className={cn(
-                            "relative aspect-video w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl",
-                            "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none",
-                          )}
-                        >
-                          <Image
-                            src={image.src}
-                            alt={image.alt}
-                            fill
-                            sizes="(max-width: 1023px) 78vw, 25vw"
-                            className="object-cover"
-                          />
-                        </div>
+                      <SiteReveal
+                        key={image.alt}
+                        delayMs={(index + 1) * 50}
+                        variant="fade"
+                        className={cn(
+                          "relative aspect-3/2 w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl",
+                          "lg:aspect-4/5 lg:w-full lg:max-w-none",
+                        )}
+                      >
+                        <SolutionCardImage {...image} />
                       </SiteReveal>
                     ))}
                   {solution.covers &&
                     solution.covers.map((cover, index) => (
-                      <SiteReveal delayMs={index * 150} key={cover.title}>
+                      <SiteReveal
+                        key={cover.title}
+                        delayMs={index * 150}
+                        variant="fade"
+                        className={cn(
+                          "relative aspect-3/2 w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl bg-[#EAE4DF] p-3",
+                          "lg:aspect-4/5 lg:w-full lg:max-w-none lg:p-5",
+                        )}
+                      >
                         <div
                           className={cn(
-                            "relative aspect-video w-[78vw] max-w-88 shrink-0 snap-start overflow-hidden rounded-2xl bg-[#EAE4DF] p-3",
-                            "lg:aspect-4/5 lg:h-auto lg:w-auto lg:max-w-none lg:p-5",
+                            "bg-brand-milk flex h-full w-full flex-col p-3 lg:p-6",
+                            "group-odd:-rotate-4",
+                            "group-even:rotate-4",
+                            "transition-transform duration-300 group-hover:rotate-0",
                           )}
                         >
-                          <div
-                            className={cn(
-                              "bg-brand-milk flex h-full w-full flex-col p-3 lg:p-6",
-                              "group-odd:-rotate-4",
-                              "group-even:rotate-4",
-                              "transition-transform duration-300 group-hover:rotate-0",
-                            )}
-                          >
-                            <span className="font-display text-brand-terracota text-base font-medium lg:text-xl">
-                              POLE
-                            </span>
-                            <span className="text-brand-charcoal font-display mt-2 mb-auto text-sm leading-tight lg:mt-4 lg:text-lg">
-                              {cover.title}
-                            </span>
-                            <div className="hidden lg:mb-[45%] lg:flex lg:flex-col lg:gap-5">
-                              <i className="border-brand-charcoal/30 h-1 border-b"></i>
-                              <i className="border-brand-charcoal/30 h-1 border-b"></i>
-                              <i className="border-brand-charcoal/30 h-1 border-b"></i>
-                            </div>
+                          <span className="font-display text-brand-terracota text-base font-medium lg:text-xl">
+                            POLE
+                          </span>
+                          <span className="text-brand-charcoal font-display mt-2 mb-auto text-sm leading-tight lg:mt-4 lg:text-lg">
+                            {cover.title}
+                          </span>
+                          <div className="hidden lg:mb-[45%] lg:flex lg:flex-col lg:gap-5">
+                            <i className="border-brand-charcoal/30 h-1 border-b"></i>
+                            <i className="border-brand-charcoal/30 h-1 border-b"></i>
+                            <i className="border-brand-charcoal/30 h-1 border-b"></i>
                           </div>
                         </div>
                       </SiteReveal>
