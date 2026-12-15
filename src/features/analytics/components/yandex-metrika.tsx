@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Cookie } from "lucide-react";
 
 import {
   getConsent,
@@ -109,21 +110,43 @@ export function YandexMetrika() {
   );
 }
 
-export function AnalyticsPreferences() {
+type AnalyticsPreferencesProps = {
+  iconOnly?: boolean;
+  className?: string;
+};
+
+export function AnalyticsPreferences({
+  iconOnly = false,
+  className,
+}: AnalyticsPreferencesProps) {
   const consent = useSyncExternalStore(
     subscribeConsent,
     getConsent,
     getServerConsent,
   );
+
   if (consent === "unavailable") return null;
 
   return (
     <button
       type="button"
-      className="ym-disable-clickmap text-brand-milk/80 text-left text-sm underline underline-offset-4"
+      aria-label="Настройки аналитики"
+      title="Настройки аналитики"
+      className={cn(
+        "ym-disable-clickmap cursor-pointer",
+        "transition-colors duration-300",
+        iconOnly
+          ? "text-brand-milk/80 hover:text-brand-milk flex size-11 shrink-0 items-center justify-center rounded-full bg-neutral-600/60 backdrop-blur-lg hover:bg-neutral-500/65"
+          : "text-brand-milk/80 text-left text-sm underline underline-offset-4",
+        className,
+      )}
       onClick={() => window.dispatchEvent(new Event(preferencesEvent))}
     >
-      Настройки аналитики
+      {iconOnly ? (
+        <Cookie size={20} aria-hidden="true" />
+      ) : (
+        "Настройки аналитики"
+      )}
     </button>
   );
 }

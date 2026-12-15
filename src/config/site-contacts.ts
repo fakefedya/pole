@@ -5,6 +5,7 @@ type Link = {
 
 type ContactsInfo = {
   type: "contact" | "social";
+  id?: string;
   header: string;
   link: Link;
   isVisible?: boolean;
@@ -46,6 +47,7 @@ export const contacts = [
   },
   {
     type: "social",
+    id: "instagram",
     header: "Instagram",
     link: {
       label: "Процесс работы",
@@ -55,6 +57,7 @@ export const contacts = [
   },
   {
     type: "social",
+    id: "vk",
     header: "VK",
     link: {
       label: "Новости студии",
@@ -64,6 +67,7 @@ export const contacts = [
   },
   {
     type: "social",
+    id: "telegram",
     header: "Telegram",
     link: {
       label: "Полезная информация",
@@ -73,6 +77,7 @@ export const contacts = [
   },
   {
     type: "social",
+    id: "pinterest",
     header: "Pinterest",
     link: {
       label: "Проекты студии",

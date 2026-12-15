@@ -28,6 +28,7 @@ type Goal =
   | "contact_cta"
   | "contact_click"
   | "social_click"
+  | "links_click"
   | "sample_open"
   | "ready_format"
   | "lead_success";
@@ -47,7 +48,7 @@ const isProductionSite = () =>
   window.location.origin === SITE_URL;
 
 const isPublicPath = (path: string) =>
-  /^\/(?:$|projects(?:\/[^/]+)?\/?$|(?:individual|passport|ready|materials|prices|about|contacts)\/?$|policies\/(?:privacy|consent|requisites)\/?$)/.test(
+  /^\/(?:$|projects(?:\/[^/]+)?\/?$|(?:individual|passport|ready|materials|prices|about|contacts|links)\/?$|policies\/(?:privacy|consent|requisites)\/?$)/.test(
     path,
   );
 
@@ -262,6 +263,7 @@ const clickParams = {
   contact_cta: "placement",
   contact_click: "channel",
   social_click: "channel",
+  links_click: "link_id",
   sample_open: "sample_id",
 } as const;
 

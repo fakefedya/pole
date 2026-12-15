@@ -5,7 +5,7 @@ import { SiteSection } from "@/components/layout/site-section";
 import { listPublicContactCategories } from "@/features/contacts/server/queries";
 import { cn } from "@/lib/utils";
 import { ContactsForm } from "./contacts-form";
-import { contacts } from "./contacts";
+import { contacts } from "@/config/site-contacts";
 import { SiteReveal } from "@/components/layout/site-reveal";
 
 export async function ContactsInfoSection() {
@@ -41,8 +41,11 @@ export async function ContactsInfoSection() {
                         className="text-brand-milk group relative w-fit text-lg font-medium"
                         data-metrika-goal="contact_click"
                         data-metrika-item={
-                          item.link.href.startsWith("tel:") ? "phone" :
-                          item.link.href.startsWith("mailto:") ? "email" : "telegram"
+                          item.link.href.startsWith("tel:")
+                            ? "phone"
+                            : item.link.href.startsWith("mailto:")
+                              ? "email"
+                              : "telegram"
                         }
                         href={item.link.href}
                       >

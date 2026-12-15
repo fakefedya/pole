@@ -1,0 +1,43 @@
+.backgroundImage {
+  transform-origin: center;
+  animation: interior-reveal 4.8s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+
+.light {
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(
+    ellipse at 42% 32%,
+    rgb(255 227 188 / 0.22),
+    transparent 58%
+  );
+  opacity: 0.45;
+  animation: daylight-reveal 4.8s ease-out both;
+}
+
+@keyframes interior-reveal {
+  from {
+    transform: scale(1.055);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes daylight-reveal {
+  from {
+    transform: translate3d(-7%, -3%, 0);
+    opacity: 0.15;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backgroundImage,
+  .light {
+    animation: none;
+  }
+}

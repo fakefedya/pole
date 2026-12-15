@@ -2,12 +2,14 @@ export type InternalHref = `/${string}`;
 
 type NavigationLink = {
   type: "link";
+  id?: string;
   label: string;
   href: InternalHref;
   isVisible?: boolean;
 };
 
 type NavigationDropdownItem = {
+  id?: string;
   label: string;
   description?: string;
   href: InternalHref;
@@ -31,6 +33,7 @@ export function isCurrentPath(href: string, pathname: string): boolean {
 export const siteNavigation = [
   {
     type: "link",
+    id: "home",
     label: "Главная",
     href: "/",
   },
@@ -54,6 +57,7 @@ export const siteNavigation = [
         href: "/ready",
       },
       {
+        id: "materials",
         label: "Полезные материалы",
         description: "Чек-листы, таблицы и инструкции для дома.",
         href: "/materials",
@@ -62,6 +66,7 @@ export const siteNavigation = [
   },
   {
     type: "link",
+    id: "projects",
     label: "Проекты",
     href: "/projects",
   },
@@ -72,6 +77,7 @@ export const siteNavigation = [
   },
   {
     type: "link",
+    id: "prices",
     label: "Цены",
     href: "/prices",
   },
