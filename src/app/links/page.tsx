@@ -88,13 +88,13 @@ export function LinksPage() {
                     {item.external ? (
                       <SiteReveal
                         delayMs={50 * index + 1}
-                        className="rounded-full bg-neutral-600/60 p-4 px-5 py-4 backdrop-blur-lg"
+                        className="overflow-hidden rounded-full bg-neutral-600/60 backdrop-blur-lg"
                       >
                         <a
                           href={item.href}
                           {...attributes}
                           className={cn(
-                            "grid w-full grid-cols-[1.25rem_minmax(0,1fr)_1rem] items-center gap-x-4",
+                            "grid w-full grid-cols-[1.25rem_minmax(0,1fr)_1rem] items-center gap-x-4 p-4",
                             "transition-colors duration-200 hover:bg-neutral-500/65",
                           )}
                         >
@@ -104,14 +104,14 @@ export function LinksPage() {
                     ) : (
                       <SiteReveal
                         delayMs={50 * index + 1}
-                        className="rounded-full bg-neutral-600/60 p-4 px-5 py-4 backdrop-blur-lg"
+                        className="overflow-hidden rounded-full bg-neutral-600/60 backdrop-blur-lg"
                       >
                         <Link
                           href={item.href}
                           prefetch={false}
                           {...attributes}
                           className={cn(
-                            "grid w-full grid-cols-[1.25rem_minmax(0,1fr)_1rem] items-center gap-x-4",
+                            "grid w-full grid-cols-[1.25rem_minmax(0,1fr)_1rem] items-center gap-x-4 p-4",
                             "transition-colors duration-200 hover:bg-neutral-500/65",
                           )}
                         >
