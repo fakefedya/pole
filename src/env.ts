@@ -90,4 +90,6 @@ export const env = createEnv({
     NEXT_PUBLIC_AGGREGATE_ANALYTICS_ENABLED:
       process.env.NEXT_PUBLIC_AGGREGATE_ANALYTICS_ENABLED,
   },
+
+  emptyStringAsUndefined: true,
 });
