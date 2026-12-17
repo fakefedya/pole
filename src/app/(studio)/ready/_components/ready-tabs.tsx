@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { readyInformation } from "./ready-description";
 import { cn } from "@/lib/utils";
 import { trackGoal } from "@/features/analytics/lib/metrika";
+import { trackAggregateAction } from "@/features/analytics/lib/aggregate-client";
 
 type Props = {
   interiors: ReactNode;
@@ -26,6 +27,7 @@ export function ReadyTabs({ interiors, capsules }: Props) {
           defaultValue="interiors"
           onValueChange={(value) => {
             if (value === "interiors" || value === "capsules") {
+              trackAggregateAction("ready_format", value);
               trackGoal("ready_format", { format: value });
             }
           }}

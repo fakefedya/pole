@@ -11,11 +11,13 @@ COPY . .
 # Public URLs are build inputs. All other values below are deliberately fake,
 # never production credentials; cached DB access is deferred until a request.
 ARG NEXT_PUBLIC_APP_URL=https://studiopole.ru
+ARG NEXT_PUBLIC_AGGREGATE_ANALYTICS_ENABLED=false
 ARG S3_PUBLIC_BASE_URL=https://s3.studiopole.ru/pole-public
 RUN test -d public && test -f public/brand/logo-icon.png
 RUN NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 \
     NODE_OPTIONS=--max-old-space-size=2560 \
     NEXT_PUBLIC_APP_URL="$NEXT_PUBLIC_APP_URL" \
+    NEXT_PUBLIC_AGGREGATE_ANALYTICS_ENABLED="$NEXT_PUBLIC_AGGREGATE_ANALYTICS_ENABLED" \
     BETTER_AUTH_URL="$NEXT_PUBLIC_APP_URL" \
     S3_PUBLIC_BASE_URL="$S3_PUBLIC_BASE_URL" \
     DATABASE_URL=postgresql://build:build@127.0.0.1:5432/build \

@@ -11,6 +11,7 @@ import {
 
 import { DashboardPageSkeleton } from '@/features/dashboard/components/dashboard-page-skeleton'
 import { requireDashboardSession } from '@/features/auth/server/access'
+import { AggregateDashboard, AggregateDashboardSkeleton } from '@/features/analytics/components/aggregate-dashboard'
 
 async function Overview() {
 	const session = await requireDashboardSession()
@@ -64,6 +65,12 @@ async function Overview() {
 					))}
 				</div>
 			) : null}
+
+			{hasPermission(session.user.role, PERMISSION.ANALYTICS_READ) && (
+				<Suspense fallback={<AggregateDashboardSkeleton />}>
+					<AggregateDashboard />
+				</Suspense>
+			)}
 		</main>
 	)
 }

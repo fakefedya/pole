@@ -75,6 +75,19 @@ export const env = createEnv({
     LEAD_NOTIFICATION_EMAIL: z.email(),
   },
 
-  experimental__runtimeEnv: process.env,
-  emptyStringAsUndefined: true,
+  client: {
+    NEXT_PUBLIC_AGGREGATE_ANALYTICS_ENABLED: z
+      .enum(["true", "false"])
+      .optional()
+      .transform((value) =>
+        value === undefined
+          ? process.env.NODE_ENV === "development"
+          : value === "true",
+      ),
+  },
+
+  experimental__runtimeEnv: {
+    NEXT_PUBLIC_AGGREGATE_ANALYTICS_ENABLED:
+      process.env.NEXT_PUBLIC_AGGREGATE_ANALYTICS_ENABLED,
+  },
 });

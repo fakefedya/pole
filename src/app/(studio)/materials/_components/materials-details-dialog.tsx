@@ -17,6 +17,7 @@ import {
 import type { MaterialProduct } from "./materials-description";
 import { cn } from "@/lib/utils";
 import { trackGoal } from "@/features/analytics/lib/metrika";
+import { trackAggregateAction } from "@/features/analytics/lib/aggregate-client";
 
 type Props = {
   material: Pick<MaterialProduct, "id" | "title" | "description" | "contents">;
@@ -40,6 +41,7 @@ export function MaterialsDetailsDialog({ material }: Props) {
       open={open}
       onOpenChange={(nextOpen) => {
         if (nextOpen && !open) {
+          trackAggregateAction("material_details", material.id);
           trackGoal("material_details", { material_id: material.id });
         }
         setOpen(nextOpen);

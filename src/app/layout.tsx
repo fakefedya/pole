@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { AggregateTracker } from "@/features/analytics/components/aggregate-tracker";
+import { aggregateAnalyticsEnabled } from "@/features/analytics/lib/aggregate-enabled";
 import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -36,7 +39,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "font-sans",
       )}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {aggregateAnalyticsEnabled && (
+          <Suspense fallback={null}><AggregateTracker /></Suspense>
+        )}
+        {children}
+      </body>
     </html>
   );
 }

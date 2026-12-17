@@ -69,7 +69,7 @@ export function YandexMetrika() {
       aria-label="Настройки аналитики"
       className="ym-disable-clickmap text-brand-milk fixed inset-x-4 top-[calc(1rem+env(safe-area-inset-top))] z-60 max-w-lg space-y-3 rounded-2xl border border-white/15 bg-neutral-900/70 p-4 shadow-xl backdrop-blur-lg sm:right-5 sm:left-auto"
     >
-      <p className="font-display font-semibold">Аналитика сайта</p>
+      <p className="font-display font-semibold">Яндекс Метрика</p>
       <p className="text-brand-neutral text-sm leading-relaxed font-medium">
         Мы используем Яндекс Метрику, включая Вебвизор, чтобы понять, какие
         проекты и услуги вам интересны.{" "}

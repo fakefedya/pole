@@ -1,0 +1,10 @@
+/// Daily counters only; no visitor, session, raw URL or network identifiers.
+model AnalyticsDailyCounter {
+  day     DateTime @db.Date
+  event   String   @db.VarChar(32)
+  subject String   @db.VarChar(180)
+  source  String   @db.VarChar(24)
+  count   Int      @default(0)
+
+  @@id([day, event, subject, source])
+}

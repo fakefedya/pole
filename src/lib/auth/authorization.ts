@@ -15,6 +15,7 @@ export const ROLE_LABEL: Record<Role, string> = {
 
 export const PERMISSION = {
   DASHBOARD_VIEW: "dashboard.view",
+  ANALYTICS_READ: "analytics.read",
   PROJECT_READ: "project.read",
   PROJECT_CREATE: "project.create",
   PROJECT_UPDATE: "project.update",
