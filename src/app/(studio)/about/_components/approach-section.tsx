@@ -19,7 +19,6 @@ const sectionTitle = "Что для нас важно в интерьере";
 const desktopQuery = "(min-width: 64rem)";
 
 const sectionId = (id: string) => `approach-${id}`;
-const sectionNumber = (index: number) => String(index + 1).padStart(2, "0");
 
 const getScrollOffset = (element: HTMLElement | null) => {
   if (!element) return 32;
@@ -184,7 +183,7 @@ function ApproachDesktop() {
           "col-span-6 flex min-w-0 flex-col gap-y-20 lg:col-start-8",
         )}
       >
-        {approachDescription.map((item, index) => (
+        {approachDescription.map((item) => (
           <article
             key={item.id}
             id={sectionId(item.id)}

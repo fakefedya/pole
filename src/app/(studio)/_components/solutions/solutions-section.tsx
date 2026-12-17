@@ -39,7 +39,7 @@ function SolutionCardImage({ src, alt, srcMobile }: SolutionCardImageProps) {
         srcSet={mobile.srcSet ?? mobile.src}
         sizes={mobile.sizes}
       />
-      <img {...desktop} />
+      <img {...desktop} alt="Изображение секции" />
     </picture>
   );
 }
