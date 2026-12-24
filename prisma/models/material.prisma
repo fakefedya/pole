@@ -1,0 +1,44 @@
+model Material {
+  slug              String   @id @db.VarChar(120)
+  title             String   @db.VarChar(180)
+  description       String
+  type              String   @db.VarChar(100)
+  contents          String[]
+  coverColor        String   @db.VarChar(32)
+  priceMinor        Int?
+  previousPriceMinor Int?
+  isPublished       Boolean  @default(false)
+  isAvailable       Boolean  @default(false)
+  sortOrder         Int      @default(0)
+  publicDocumentKey String?  @db.VarChar(240)
+  privateObjectKey  String?  @db.VarChar(240)
+  documentFileName   String?  @db.VarChar(200)
+  documentFileBytes  Int?
+  revision          Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now()) @updatedAt
+
+  images       MaterialImage[] @relation("MaterialGallery")
+  coverImageId String?         @unique
+  coverImage   MaterialImage?  @relation("MaterialCover", fields: [coverImageId], references: [id], onDelete: SetNull)
+
+  @@index([publicDocumentKey])
+  @@index([privateObjectKey])
+  @@index([isPublished, sortOrder, slug])
+}
+
+
+model MaterialImage {
+  id           String   @id @default(cuid())
+  materialSlug String   @db.VarChar(120)
+  material     Material @relation("MaterialGallery", fields: [materialSlug], references: [slug], onDelete: Cascade)
+  coverFor     Material? @relation("MaterialCover")
+  objectKey    String   @unique @db.VarChar(240)
+  alt          String   @db.VarChar(240)
+  width        Int
+  height       Int
+  sortOrder    Int
+  createdAt    DateTime @default(now())
+
+  @@index([materialSlug, sortOrder, id])
+}

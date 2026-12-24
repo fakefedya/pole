@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { createPublicPageMetadata } from "@/lib/seo/metadata";
 import { MaterialsHero } from "./_components/materials-hero";
 import { MaterialsCatalog } from "./_components/materials-catalog";
@@ -13,7 +14,9 @@ export function MaterialsPage() {
   return (
     <>
       <MaterialsHero />
-      <MaterialsCatalog />
+      <Suspense fallback={<p className="text-brand-neutral p-10" role="status">Загружаем материалы…</p>}>
+        <MaterialsCatalog />
+      </Suspense>
       <MaterialsHow />
     </>
   );

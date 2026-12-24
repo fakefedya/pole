@@ -12,7 +12,6 @@ type ErrorProps = {
   reset: () => void;
 };
 
-/** Catches errors in nested layouts not covered by their own segment boundaries. */
 export default function RootError({ error, reset }: ErrorProps) {
   useEffect(() => {
     console.error("STUDIO POLE route error", error);

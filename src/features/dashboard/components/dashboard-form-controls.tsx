@@ -20,7 +20,7 @@ import {
 import { cn } from '@/lib/utils'
 
 const controlClass =
-	'rounded-sm border-dashboard-input-border bg-dashboard-input text-brand-milk aria-invalid:border-destructive aria-invalid:ring-destructive/20'
+	'rounded-sm border-dashboard-input-border bg-dashboard-input text-brand-milk dark:border-brand-muted aria-invalid:border-destructive dark:aria-invalid:border-destructive aria-invalid:ring-destructive/20'
 
 type Common = {
 	id: string
@@ -51,7 +51,7 @@ export function DashboardInputField({
 				aria-describedby={
 					error ? `${id}-error` : description ? `${id}-description` : undefined
 				}
-				className={cn(controlClass, className)}
+				className={cn(controlClass, "file:text-brand-milk", className)}
 				{...props}
 			/>
 			{error ? (
@@ -147,9 +147,9 @@ export function DashboardSelectField({
 				>
 					<SelectValue />
 				</SelectTrigger>
-				<SelectContent>
+				<SelectContent className="dark border border-dashboard-input-border bg-dashboard-input text-brand-milk">
 					{options.map((option) => (
-						<SelectItem key={option.value} value={option.value}>
+						<SelectItem key={option.value} value={option.value} className="focus:bg-brand-charcoal focus:text-brand-milk data-highlighted:bg-brand-charcoal data-highlighted:text-brand-milk">
 							{option.label}
 						</SelectItem>
 					))}
@@ -192,6 +192,7 @@ export function DashboardCheckboxField({
 				onCheckedChange={onCheckedChange}
 				disabled={disabled}
 				aria-invalid={Boolean(error)}
+				className="border-brand-muted bg-dashboard-background data-checked:border-brand-terracota data-checked:bg-brand-terracota data-checked:text-brand-milk dark:data-checked:bg-brand-terracota"
 			/>
 			<div className='grid gap-1.5'>
 				<FieldLabel htmlFor={id} className='text-brand-milk'>

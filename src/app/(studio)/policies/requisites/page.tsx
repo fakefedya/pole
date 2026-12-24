@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { getSalesDetails } from "@/config/sales-details";
 
 import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
@@ -66,7 +68,8 @@ function DetailsGroup({
   );
 }
 
-export function RequisitesPage() {
+async function RequisitesContent() {
+  const sales = await getSalesDetails();
   const identity = [
     { label: "Наименование ИП", value: legalDetails.registeredName },
     { label: "ИНН", value: legalDetails.inn },
@@ -76,6 +79,8 @@ export function RequisitesPage() {
   const contact = [
     { label: "Электронная почта", value: legalDetails.contactEmail },
     { label: "Телефон", value: legalDetails.contactPhone },
+    { label: "Почта по заказам", value: sales.email },
+    { label: "Почтовый адрес", value: sales.postalAddress },
   ] satisfies readonly Detail[];
 
   const banking = [
@@ -135,4 +140,6 @@ export function RequisitesPage() {
   );
 }
 
-export default RequisitesPage;
+export default function RequisitesPage() {
+  return <Suspense fallback={<p role="status" className="p-10">Загрузка…</p>}><RequisitesContent /></Suspense>;
+}

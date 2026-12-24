@@ -6,6 +6,7 @@ import { ArrowUpRight, Eye, Link2, Mail, RefreshCw, BookOpen, MousePointer2 } fr
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { materialPath } from "@/features/materials/lib/material-config";
 import type { AggregatePeriod, AggregateReport, RankingItem } from "../lib/aggregate-report";
 
 const number = (value: number) => new Intl.NumberFormat("ru-RU").format(value);
@@ -16,7 +17,7 @@ const bucketLabel = (day: string, granularity: "day" | "month" | "year") =>
 const periods: { value: AggregatePeriod; label: string }[] = [
   { value: 7, label: "7 дней" }, { value: 30, label: "30 дней" }, { value: "all", label: "За всё время" },
 ];
-const labelFor = (labels: Record<string, string>, key: string) => labels[key] ?? key;
+const labelFor = (labels: Record<string, string>, key: string) => Object.hasOwn(labels, key) ? labels[key] : key;
 const pageLabels: Record<string, string> = {
   "/": "Главная", "/links": "Страница ссылок", "/projects": "Проекты",
   "/prices": "Цены", "/materials": "Материалы", "/contacts": "Контакты",
@@ -25,7 +26,6 @@ const pageLabels: Record<string, string> = {
 };
 const linkLabels: Record<string, string> = { projects: "Портфолио", prices: "Цены", materials: "Материалы", home: "Сайт", vk: "VK", telegram: "Telegram", pinterest: "Pinterest" };
 const sourceLabels: Record<string, string> = { instagram: "Instagram", vk: "VK", telegram: "Telegram", pinterest: "Pinterest", yandex: "Яндекс", google: "Google", internal: "Внутренний переход", direct: "Без реферера", other: "Другие" };
-const materialLabels: Record<string, string> = { "renovation-budget": "Бюджет ремонта", "repair-planer": "Планер ремонта", "ergonomic-full": "Эргономика — комплект", "ergonomic-room": "Эргономика — комнаты", "ergonomic-kitchen": "Эргономика — кухня и санузел", "shopping-plan": "План покупок", "digital-planner": "Цифровой планер", "arrangement-instruction": "Инструкция по обустройству", "repair-and-finishing-details": "Узлы ремонта" };
 const serviceLabels: Record<string, string> = { "full-design": "Полный дизайн-проект", "layout-plan": "Планировочное решение", "author-supervision": "Авторское сопровождение", procurement: "Комплектация", "style-passport": "Паспорт стиля", "ready-interior": "Готовые интерьеры", "ready-adaptation": "Адаптация интерьера", "shopping-capsule": "Шопинг-капсула" };
 const cardClass = "min-w-0 border border-dashboard-input-border bg-brand-charcoal text-brand-milk";
 
@@ -58,6 +58,8 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
   const [period, setPeriod] = useState<AggregatePeriod>(30);
   const router = useRouter();
   const data = report.periods[period];
+  const materialLabels = report.materialLabels;
+  const publicPageLabels = { ...pageLabels, ...Object.fromEntries(Object.entries(materialLabels).map(([slug, title]) => [materialPath(slug), title])) };
   const max = Math.max(1, ...data.trend.map((item) => item.views));
   const leads = report.leads?.[period] ?? null;
   const trendLabel = data.granularity === "year" ? "По годам" : data.granularity === "month" ? "По месяцам" : "По дням";
@@ -66,7 +68,7 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
     { label: "Просмотры /links", value: data.linksViews, icon: Link2, hint: "Страница ссылок" },
     { label: "Клики /links", value: data.linksClicks, icon: MousePointer2, hint: "Все семь ссылок" },
     { label: "Заявки", value: leads, icon: Mail, hint: "Сохранены в базе данных" },
-    { label: "Открытия состава", value: data.materialDetails, icon: BookOpen, hint: "Полезные материалы" },
+    { label: "Открытия описания", value: data.materialDetails, icon: BookOpen, hint: "Полезные материалы" },
     { label: "Клики заказа услуг", value: data.serviceOrders, icon: ArrowUpRight, hint: "Не оплаченные заказы" },
   ];
   return (
@@ -119,19 +121,19 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
         </CardContent>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Ranking title="Популярные страницы" description="Просмотры разделов сайта без отдельных карточек проектов" items={data.pages} labels={pageLabels} limit={10} />
+        <Ranking title="Популярные страницы" description="Просмотры разделов сайта без отдельных карточек проектов" items={data.pages} labels={publicPageLabels} limit={10} />
         <Ranking title="Популярные проекты" description="Просмотры отдельных страниц портфолио, включая повторные" items={data.projects} labels={report.projectLabels} limit={data.projects.length} />
         <Ranking title="Ссылки профиля" description="Клики на /links" items={data.links} labels={linkLabels} />
         <Ranking title="Источники просмотров" description="Категории источников, не атрибуция визитов" items={data.sources} labels={sourceLabels} limit={9} />
         <Ranking title="Источники /links" description="Просмотры страницы ссылок по источникам" items={data.linksSources} labels={sourceLabels} limit={9} />
-        <Ranking title="Интерес к материалам" description="Открытия состава" items={data.materials} labels={materialLabels} />
+        <Ranking title="Интерес к материалам" description="Клики «Подробнее» (ранее — открытие состава)" items={data.materials} labels={materialLabels} />
         <Ranking title="Интерес к услугам" description="Клики заказа" items={data.services} labels={serviceLabels} />
         <Ranking title="Контакты" description="Клики по способам связи" items={data.contactChannels} labels={{ phone: "Телефон", email: "Почта", telegram: "Telegram" }} />
       </div>
       <details className="rounded-xl border border-dashboard-input-border bg-brand-charcoal p-4 text-brand-milk">
         <summary className="cursor-pointer text-sm font-semibold">Другие события · заказы материалов, загрузки, образцы и соцсети</summary>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          <Ranking title="Заказы материалов" description={`Клики: ${number(data.materialOrders)}`} items={data.orderItems} labels={materialLabels} />
+          <Ranking title="Заказы материалов" description={`Клики, не покупки: ${number(data.materialOrders)}`} items={data.orderItems} labels={materialLabels} />
           <Ranking title="Загрузки" description={`Клики: ${number(data.downloads)} · не подтверждённые скачивания`} items={data.downloadItems} labels={materialLabels} />
           <Ranking title="Образцы" description={`Клики: ${number(data.samples)}`} items={data.sampleItems} labels={serviceLabels} />
           <Ranking title="Соцсети" description="Клики на странице контактов" items={data.socials} labels={{}} />

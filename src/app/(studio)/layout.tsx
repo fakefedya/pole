@@ -1,5 +1,7 @@
 import { Suspense } from "react";
-import { YandexMetrika } from "@/features/analytics/components/yandex-metrika";
+import { PublicAnalytics } from "@/features/analytics/components/public-analytics";
+import { RootDocument, rootMetadata } from "../_components/root-document";
+
 import { SiteHeaderSkeleton } from "./_components/studio-page-skeletons";
 import "lenis/dist/lenis.css";
 
@@ -15,14 +17,14 @@ import {
   websiteStructuredData,
 } from "@/lib/seo/structured-data";
 
+export const metadata = rootMetadata;
+
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <RootDocument>
       <JsonLd data={organizationStructuredData} />
       <JsonLd data={websiteStructuredData} />
-      <Suspense fallback={null}>
-        <YandexMetrika />
-      </Suspense>
+      <PublicAnalytics />
       <SiteSmoothScroll>
         <Suspense fallback={<SiteHeaderSkeleton />}>
           <SiteHeader />
@@ -35,9 +37,9 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             <SiteFooter />
           </SiteFooterVisibility>
         </Suspense>
-        <NoiseEffect />
+        {/* <NoiseEffect /> */}
       </SiteSmoothScroll>
-    </>
+    </RootDocument>
   );
 }
 

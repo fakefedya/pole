@@ -1,0 +1,55 @@
+.swiper {
+  --swiper-navigation-size: 20px;
+  --swiper-navigation-color: var(--color-brand-milk);
+  --swiper-navigation-sides-offset: 16px;
+  --swiper-pagination-bottom: 16px;
+
+  --swiper-pagination-color: var(--color-brand-terracota-accent);
+  --swiper-pagination-bullet-inactive-color: var(--color-brand-milk);
+  --swiper-pagination-bullet-inactive-opacity: 0.4;
+  --swiper-pagination-bullet-size: 8px;
+  --swiper-pagination-bullet-horizontal-gap: 4px;
+}
+
+.swiper :global(.swiper-button-prev),
+.swiper :global(.swiper-button-next) {
+  width: 48px;
+  height: 48px;
+  margin-top: 0;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--color-brand-charcoal);
+  color: var(--color-brand-milk);
+  transition: background-color 300ms;
+}
+
+.swiper :global(.swiper-button-prev):hover,
+.swiper :global(.swiper-button-next):hover {
+  background: var(--color-brand-terracota);
+}
+
+.swiper :global(.swiper-button-prev svg),
+.swiper :global(.swiper-button-next svg) {
+  width: 20px;
+  height: 20px;
+}
+
+.swiper :global(.swiper-button-disabled) {
+  opacity: 0.3;
+}
+
+.swiper :global(.swiper-pagination.swiper-pagination-horizontal) {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  transform: none;
+}
+
+.swiper :global(.swiper-pagination-bullet) {
+  margin: 0;
+  transition: background-color 300ms;
+}

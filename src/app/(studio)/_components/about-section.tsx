@@ -52,14 +52,18 @@ export function AboutSection() {
                   "hover:bg-brand-terracota transition-colors duration-300",
                 )}
                 render={
-                  <a className="flex items-center gap-2" href={"#solutions"}>
-                    Выбрать направление
+                  <a
+                    className="flex items-center gap-2"
+                    href={"#featured-projects"}
+                  >
+                    Последние проекты
                     <ArrowDown size={16} />
                   </a>
                 }
                 nativeButton={false}
               />
             </SiteReveal>
+
             <SiteReveal delayMs={150}>
               <Button
                 className={cn(
@@ -67,11 +71,8 @@ export function AboutSection() {
                   "hover:bg-brand-terracota transition-colors duration-300",
                 )}
                 render={
-                  <a
-                    className="flex items-center gap-2"
-                    href={"#featured-projects"}
-                  >
-                    Последние проекты
+                  <a className="flex items-center gap-2" href={"#solutions"}>
+                    Выбрать направление
                     <ArrowDown size={16} />
                   </a>
                 }

@@ -101,6 +101,8 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:?set SMTP_PASSWORD}
       SMTP_FROM: ${SMTP_FROM:?set SMTP_FROM}
       LEAD_NOTIFICATION_EMAIL: ${LEAD_NOTIFICATION_EMAIL:?set LEAD_NOTIFICATION_EMAIL}
+      SALES_EMAIL: ${SALES_EMAIL:-}
+      BUSINESS_POSTAL_ADDRESS: ${BUSINESS_POSTAL_ADDRESS:-}
     depends_on:
       postgres:
         condition: service_healthy

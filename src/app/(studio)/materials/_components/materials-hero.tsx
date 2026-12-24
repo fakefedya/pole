@@ -1,12 +1,15 @@
 import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
 
-import { materialsInformation } from "./materials-description";
 import { cn } from "@/lib/utils";
 import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function MaterialsHero() {
-  const { hero } = materialsInformation;
+  const hero = {
+    titleLines: ["Меньше хаоса,", "Больше ясности"],
+    description:
+      "Полезные материалы для самостоятельной работы с интерьером: чтобы упорядочить задачи, спланировать бюджет и собрать покупки.",
+  };
 
   return (
     <SiteSection aria-labelledby="materials-page-title">

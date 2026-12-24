@@ -6,6 +6,7 @@
 import { loadEnvConfig } from "@next/env";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { isStorageObjectReferenced } from "../src/lib/storage/deletion-guard";
 import { DeleteObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
 loadEnvConfig(process.cwd());
@@ -64,23 +65,9 @@ async function main() {
   });
   for (const row of pending) {
     try {
-      if (row.bucket === required("S3_PUBLIC_BUCKET")) {
-        const promoting = await prisma.stagedProjectUpload.findFirst({
-          where: { finalKey: row.objectKey, status: "PROMOTING" },
-          select: { id: true },
-        });
-        if (promoting) continue;
-        const live = await prisma.projectImage.findUnique({
-          where: { objectKey: row.objectKey },
-          select: { id: true },
-        });
-        if (live) {
-          console.error(
-            "Skipping deletion still referenced by live image",
-            row.objectKey,
-          );
-          continue;
-        }
+      if (await isStorageObjectReferenced(prisma, row.bucket, row.objectKey, required("S3_PUBLIC_BUCKET"), privateBucket)) {
+        if (row.bucket === privateBucket) await prisma.storageDeletionJob.deleteMany({ where: { id: row.id } });
+        continue;
       }
       await s3.send(
         new DeleteObjectCommand({ Bucket: row.bucket, Key: row.objectKey }),

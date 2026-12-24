@@ -2,11 +2,10 @@ import "server-only";
 
 import { getPublicMediaBaseUrl } from "@/lib/storage/public-media-config";
 
-const publicDocumentKeyPattern =
-  /^(?:site|portfolio|products)\/(?:[a-z0-9-]+\/)*[a-zA-Z0-9-]+\.(?:pdf|xlsx|xls|zip)$/;
+import { isPublicDocumentKey } from "./document-config";
 
 export const getPublicDocumentUrl = (objectKey: string): string => {
-  if (objectKey.length > 240 || !publicDocumentKeyPattern.test(objectKey)) {
+  if (!isPublicDocumentKey(objectKey)) {
     throw new Error("Invalid public document object key");
   }
 

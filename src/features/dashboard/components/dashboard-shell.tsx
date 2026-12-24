@@ -6,6 +6,7 @@ import {
   UsersRound,
   Tags,
   Inbox,
+  BookOpen,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { LogoutButton } from "@/features/auth/components/logout-button";
@@ -41,6 +42,12 @@ export function DashboardShell({ name, role, children }: Props) {
       label: "Цены",
       icon: Tags,
       allowed: hasPermission(role, PERMISSION.PRICES_READ),
+    },
+    {
+      href: "/dashboard/materials",
+      label: "Материалы",
+      icon: BookOpen,
+      allowed: hasPermission(role, PERMISSION.MATERIALS_MANAGE),
     },
     {
       href: "/dashboard/leads",

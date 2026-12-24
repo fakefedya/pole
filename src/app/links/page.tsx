@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -6,7 +5,6 @@ import { BioLinkIcon } from "./_components/links-icons";
 
 import {
   AnalyticsPreferences,
-  YandexMetrika,
 } from "@/features/analytics/components/yandex-metrika";
 import { createPublicPageMetadata } from "@/lib/seo/metadata";
 import { LinksBackground } from "./_components/links-background";
@@ -23,9 +21,6 @@ export const metadata = createPublicPageMetadata(
 export function LinksPage() {
   return (
     <>
-      <Suspense fallback={null}>
-        <YandexMetrika />
-      </Suspense>
       <main className="bg-brand-charcoal text-brand-milk relative isolate flex min-h-dvh flex-1 flex-col items-center justify-between px-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 sm:py-12">
         <LinksBackground />
         <div className="relative z-10 flex w-full max-w-104 flex-1 flex-col items-center gap-4">

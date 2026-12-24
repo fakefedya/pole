@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { AggregateTracker } from "@/features/analytics/components/aggregate-tracker";
-import { aggregateAnalyticsEnabled } from "@/features/analytics/lib/aggregate-enabled";
 import localFont from "next/font/local";
-import "./globals.css";
+import "../globals.css";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/lib/seo/site-url";
 
 const boundedSans = localFont({
-  src: "./fonts/bounded-variable.ttf",
+  src: "../fonts/bounded-variable.ttf",
   variable: "--font-bounded-sans",
   display: "swap",
 });
 
 const velaSans = localFont({
-  src: "./fonts/velaSans-variable.ttf",
+  src: "../fonts/velaSans-variable.ttf",
   variable: "--font-vela-sans",
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "STUDIO POLE",
   description:
@@ -27,7 +24,7 @@ export const metadata: Metadata = {
   applicationName: "STUDIO POLE",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="ru"
@@ -40,9 +37,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="flex min-h-full flex-col">
-        {aggregateAnalyticsEnabled && (
-          <Suspense fallback={null}><AggregateTracker /></Suspense>
-        )}
         {children}
       </body>
     </html>

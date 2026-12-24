@@ -98,6 +98,8 @@ export const siteNavigation = [
         label: "Согласие на обработку персональных данных",
         href: "/policies/consent",
       },
+      { label: "Публичная оферта", href: "/policies/offer" },
+      { label: "Оплата и получение материалов", href: "/policies/payment-and-delivery" },
       {
         label: "Реквизиты",
         href: "/policies/requisites",

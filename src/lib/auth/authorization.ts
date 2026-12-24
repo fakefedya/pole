@@ -25,6 +25,7 @@ export const PERMISSION = {
   PRICES_UPDATE: "prices.update",
   LEADS_UPDATE: "leads.update",
   LEADS_READ: "leads.read",
+  MATERIALS_MANAGE: "materials.manage",
 } as const;
 export type Permission = (typeof PERMISSION)[keyof typeof PERMISSION];
 

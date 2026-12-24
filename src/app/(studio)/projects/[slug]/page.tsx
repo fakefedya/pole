@@ -3,7 +3,7 @@ import { ProjectDetailSkeleton } from "../../_components/studio-page-skeletons";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowLeft } from "lucide-react";
 
 import { SiteContainer } from "@/components/layout/site-container";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { CTASection } from "@/components/layout/site-cta";
 import { SiteReveal } from "@/components/layout/site-reveal";
 import { SITE_URL } from "@/lib/seo/site-url";
 import { JsonLd } from "@/components/seo/json-ld";
+import Link from "next/link";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -116,6 +117,16 @@ async function PublishedProject({ params }: Props) {
       <SiteContainer className={cn("mx-auto gap-12", "lg:gap-20", "xl:gap-24")}>
         <header className={cn("flex flex-col gap-8")}>
           <SiteReveal className={cn("flex min-w-0 flex-col gap-3", "sm:gap-4")}>
+            <Link
+              href="/projects"
+              className={cn(
+                "text-brand-muted flex w-fit items-center gap-x-2 pb-2 text-sm",
+                "hover:text-brand-neutral transition-colors duration-300",
+              )}
+            >
+              <ArrowLeft size={14} />
+              Все проекты
+            </Link>
             <h1
               className={cn(
                 "font-display text-3xl leading-[1.15] font-bold wrap-break-word whitespace-pre-line uppercase",

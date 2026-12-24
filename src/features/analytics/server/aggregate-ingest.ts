@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/db/prisma";
+import { MATERIAL_PATH_PREFIX } from "@/features/materials/lib/material-config";
 import { analyticsDay, dayKey, type AggregateEvent } from "../lib/aggregate-contract";
 
 export const incrementAggregate = async (event: AggregateEvent) => {
@@ -13,6 +14,16 @@ export const incrementAggregate = async (event: AggregateEvent) => {
         select: { slug: true },
       });
       if (!project) return;
+    }
+    const materialSlug = event.event === "page_view" && event.subject.startsWith(MATERIAL_PATH_PREFIX)
+      ? event.subject.slice(MATERIAL_PATH_PREFIX.length)
+      : event.event.startsWith("material_") ? event.subject : null;
+    if (materialSlug) {
+      const material = await tx.material.findFirst({
+        where: { slug: materialSlug, isPublished: true },
+        select: { slug: true },
+      });
+      if (!material) return;
     }
     await tx.$executeRaw`
       INSERT INTO "AnalyticsDailyCounter" ("day", "event", "subject", "source", "count")
