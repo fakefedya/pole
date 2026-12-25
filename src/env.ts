@@ -73,6 +73,8 @@ export const env = createEnv({
     SMTP_PASSWORD: z.string().optional(),
     SMTP_FROM: z.string().trim().min(3),
     LEAD_NOTIFICATION_EMAIL: z.email(),
+    SALES_EMAIL: z.email().optional(),
+    BUSINESS_POSTAL_ADDRESS: z.string().trim().min(5).optional(),
   },
 
   client: {

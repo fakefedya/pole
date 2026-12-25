@@ -2,12 +2,12 @@ import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
 
 import { MaterialsCard } from "./materials-card";
-import { materialsInformation } from "./materials-description";
+import { listPublishedMaterials } from "@/features/materials/server/queries";
 import { cn } from "@/lib/utils";
 import { SiteReveal } from "@/components/layout/site-reveal";
 
-export function MaterialsCatalog() {
-  const { catalog } = materialsInformation;
+export async function MaterialsCatalog() {
+  const materials = await listPublishedMaterials();
 
   return (
     <SiteSection aria-labelledby="materials-catalog-title">
@@ -22,9 +22,9 @@ export function MaterialsCatalog() {
                 "text-brand-milk font-display text-2xl font-medium",
                 "lg:text-3xl",
               )}
-              id="individual-process-title"
+              id="materials-catalog-title"
             >
-              {catalog.title}
+              Выберите помощника под задачу
             </h2>
           </SiteReveal>
 
@@ -32,8 +32,9 @@ export function MaterialsCatalog() {
             delayMs={250}
             className={cn("grid grid-cols-12 gap-x-4 gap-y-8")}
           >
-            {catalog.items.map((material) => (
-              <MaterialsCard key={material.id} material={material} />
+            {materials.length === 0 && <p className="text-brand-neutral col-span-12">Материалы пока не опубликованы.</p>}
+            {materials.map((material) => (
+              <MaterialsCard key={material.slug} material={material} />
             ))}
           </SiteReveal>
         </div>

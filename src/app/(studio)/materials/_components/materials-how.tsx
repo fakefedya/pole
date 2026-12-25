@@ -3,14 +3,20 @@ import Link from "next/link";
 import { SiteContainer } from "@/components/layout/site-container";
 import { SiteSection } from "@/components/layout/site-section";
 
-import { materialsInformation } from "./materials-description";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 import { SiteReveal } from "@/components/layout/site-reveal";
 
 export function MaterialsHow() {
-  const { how } = materialsInformation;
+  const how = {
+    title: "Инструменты для ваших собственных решений",
+    paragraphs: [
+      "Материалы помогают организовать работу с интерьером: держать под рукой задачи, цифры и выбранные товары.",
+      "Если нужна уже собранная подборка мебели или готовый проект квартиры, посмотрите «Готовые решения».",
+    ],
+    action: { label: "К готовым решениям", href: "/ready" },
+  };
 
   return (
     <SiteSection aria-labelledby="materials-how-title">
@@ -50,6 +56,9 @@ export function MaterialsHow() {
                 >
                   {how.action.label}
                   <ArrowUpRight size={16} />
+                </Link>
+                <Link href="/policies/payment-and-delivery" className="text-brand-neutral mt-4 block w-fit text-sm underline underline-offset-4">
+                  Оплата и получение цифровых материалов
                 </Link>
               </SiteReveal>
             </div>

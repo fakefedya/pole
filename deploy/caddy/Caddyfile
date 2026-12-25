@@ -13,7 +13,16 @@ studiopole.ru {
 	encode zstd gzip
 	@health path /api/health /api/health/*
 	respond @health 404
-	request_body {
+	@commerce path /checkout /checkout/* /orders /orders/* /downloads /downloads/*
+	header @commerce {
+		>Cache-Control "private, no-store"
+	}
+	@materialUpload path /api/dashboard/materials/upload
+	@otherRequests not path /api/dashboard/materials/upload
+	request_body @materialUpload {
+		max_size 64MiB
+	}
+	request_body @otherRequests {
 		max_size 14MB
 	}
 	reverse_proxy app:3000 {
@@ -27,10 +36,12 @@ s3.studiopole.ru {
 		X-Robots-Tag noindex
 		Strict-Transport-Security "max-age=31536000"
 	}
+	@materialPreview path_regexp materialPreview ^/pole-public/products/materials/[a-z0-9-]+/previews/[a-zA-Z0-9-]+[.]webp$
+	header @materialPreview -X-Robots-Tag
 	# Only actual public objects, no S3 API writes, listings, console or private bucket.
 	@publicObjects {
 		method GET HEAD
-		path_regexp publicKey ^/pole-public/(site|portfolio|products)/([a-z0-9-]+/)*[a-zA-Z0-9-]+[.](avif|webp|jpg|jpeg|png|pdf|xlsx|xls)$
+		path_regexp publicKey ^/pole-public/(site|portfolio|products)/([a-z0-9-]+/)*[a-zA-Z0-9-]+[.](avif|webp|jpg|jpeg|png|pdf|xlsx|xls|zip)$
 	}
 	handle @publicObjects {
 		reverse_proxy minio:9000

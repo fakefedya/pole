@@ -1,7 +1,9 @@
+import { isMaterialSlug, MATERIAL_PATH_PREFIX } from "../../materials/lib/material-config";
+
 export const PAGE_PATHS = [
   "/", "/projects", "/individual", "/passport", "/ready", "/materials",
   "/prices", "/about", "/contacts", "/links", "/policies/privacy",
-  "/policies/consent", "/policies/requisites",
+  "/policies/consent", "/policies/requisites", "/policies/offer", "/policies/payment-and-delivery",
 ] as const;
 
 export const SOURCES = [
@@ -10,15 +12,13 @@ export const SOURCES = [
 ] as const;
 export type AggregateSource = (typeof SOURCES)[number];
 
-const MATERIAL_IDS = ["renovation-budget", "repair-planer", "ergonomic-full", "ergonomic-room", "ergonomic-kitchen", "shopping-plan", "digital-planner", "arrangement-instruction", "repair-and-finishing-details"] as const;
 const SERVICE_IDS = ["full-design", "layout-plan", "author-supervision", "procurement", "style-passport", "ready-interior", "ready-adaptation", "shopping-capsule"] as const;
 
-// Only explicit categories; never accept arbitrary campaign names or URLs.
+// Категории фиксированы, идентификаторы материалов проверяются по опубликованному каталогу на сервере.
 export const ACTIONS = {
   links_click: ["projects", "prices", "materials", "home", "vk", "telegram", "pinterest"],
-  material_details: MATERIAL_IDS,
-  material_order: MATERIAL_IDS,
-  material_download: MATERIAL_IDS,
+  material_order: null,
+  material_download: null,
   service_order: SERVICE_IDS,
   sample_open: SERVICE_IDS,
   contact_cta: ["section"],
@@ -39,7 +39,8 @@ export const MARKED_ACTIONS = [
 export const normalizePublicPath = (path: string): string | null => {
   const normalized = path === "/" ? path : path.replace(/\/$/, "");
   if ((PAGE_PATHS as readonly string[]).includes(normalized)) return normalized;
-  return /^\/projects\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(normalized) &&
+  if (normalized.startsWith(MATERIAL_PATH_PREFIX) && isMaterialSlug(normalized.slice(MATERIAL_PATH_PREFIX.length))) return normalized;
+  return normalized.match(/^\/projects\/[a-z0-9]+(?:-[a-z0-9]+)*$/)?.[0] === normalized &&
     normalized.length <= 170 ? normalized : null;
 };
 
@@ -56,7 +57,8 @@ export const parseAggregateEvent = (input: unknown): AggregateEvent | null => {
   }
   if (!Object.hasOwn(ACTIONS, event) || source !== "none") return null;
   const action = event as AggregateAction;
-  if (!(ACTIONS[action] as readonly string[]).includes(subject)) return null;
+  const allowed = ACTIONS[action];
+  if (allowed === null ? !isMaterialSlug(subject) : !(allowed as readonly string[]).includes(subject)) return null;
   return { event: action, subject, source: "none" };
 };
 

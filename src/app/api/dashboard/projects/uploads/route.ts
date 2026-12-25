@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { NextResponse, type NextRequest } from "next/server";
-import sharp from "sharp";
+import { IMAGE_UPLOAD_LIMIT, IMAGE_MIMES } from "@/lib/storage/image-config";
+import { processUploadImage } from "@/lib/storage/image-processing";
 import { z } from "zod";
 import { env } from "@/env";
 import { PERMISSION } from "@/lib/auth/authorization";
@@ -10,15 +11,8 @@ import { prisma } from "@/lib/db/prisma";
 import { s3, mediaBuckets } from "@/lib/storage/s3";
 import { serializable, lockProject } from "@/lib/db/transaction-guards";
 
-const MAX_FILE_BYTES = 12 * 1024 * 1024;
-const IMAGE_MIMES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/avif",
-]);
 const projectIdSchema = z.string().min(1).max(128);
-const MAX_REQUEST_BYTES = MAX_FILE_BYTES + 128 * 1024;
+const MAX_REQUEST_BYTES = IMAGE_UPLOAD_LIMIT + 128 * 1024;
 
 /** A Content-Length header can be absent or forged: stop receiving bytes ourselves. */
 async function boundedFormData(request: Request): Promise<FormData> {
@@ -92,7 +86,7 @@ export async function POST(request: NextRequest) {
     const file = body.get("file");
     if (!parsedId.success || !(file instanceof File))
       return fail("Некорректный запрос.", 400);
-    if (file.size === 0 || file.size > MAX_FILE_BYTES)
+    if (file.size === 0 || file.size > IMAGE_UPLOAD_LIMIT)
       return fail("Максимум 12 МБ на файл.", 413);
     if (!IMAGE_MIMES.has(file.type))
       return fail("Поддерживаются JPG, PNG, WebP и AVIF.", 415);
@@ -133,23 +127,8 @@ export async function POST(request: NextRequest) {
 
     // Decode and re-encode rather than trusting filename or Content-Type.
     const input = Buffer.from(await file.arrayBuffer());
-    const processed = await sharp(input, {
-      limitInputPixels: 32_000_000,
-      animated: false,
-    })
-      .rotate()
-      .resize({
-        width: 2600,
-        height: 2600,
-        fit: "inside",
-        withoutEnlargement: true,
-      })
-      .webp({ quality: 84, effort: 4 })
-      .toBuffer({ resolveWithObject: true });
+    const processed = await processUploadImage(input);
     const { width, height } = processed.info;
-    if (!width || !height || width < 100 || height < 100) {
-      throw new Error("DIMENSIONS");
-    }
 
     // A process crash leaves an UPLOADING reservation which TTL cleanup removes.
     await s3.send(

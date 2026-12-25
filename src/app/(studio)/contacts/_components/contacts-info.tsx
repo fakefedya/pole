@@ -6,10 +6,13 @@ import { listPublicContactCategories } from "@/features/contacts/server/queries"
 import { cn } from "@/lib/utils";
 import { ContactsForm } from "./contacts-form";
 import { contacts } from "@/config/site-contacts";
+import { getSalesDetails } from "@/config/sales-details";
 import { SiteReveal } from "@/components/layout/site-reveal";
 
 export async function ContactsInfoSection() {
-  const categories = await listPublicContactCategories();
+  const [categories, sales] = await Promise.all([listPublicContactCategories(), getSalesDetails()]);
+  const contactItems = sales.email === contacts.find((item) => item.header === "Почта студии")?.link.label
+    ? contacts : [...contacts, { type: "contact", header: "По вопросам заказов материалов", link: { label: sales.email, href: `mailto:${sales.email}` } } as const];
 
   return (
     <SiteSection>
@@ -32,7 +35,7 @@ export async function ContactsInfoSection() {
                 Напишите нам
               </h2>
               <div className="flex flex-col gap-y-8">
-                {contacts
+                {contactItems
                   .filter((item) => item.type === "contact")
                   .map((item) => (
                     <div key={item.header} className="flex flex-col gap-y-2">
@@ -60,6 +63,7 @@ export async function ContactsInfoSection() {
                     </div>
                   ))}
               </div>
+              {sales.postalAddress && <p className="text-brand-neutral text-sm">Почтовый адрес: {sales.postalAddress}</p>}
               <div className="mt-16 flex flex-col gap-y-4">
                 <h3 className="text-brand-milk font-medium">
                   Следить за студией

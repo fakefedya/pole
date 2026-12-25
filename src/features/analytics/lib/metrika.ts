@@ -1,3 +1,4 @@
+import { normalizePublicPath } from "./aggregate-contract";
 import { SITE_URL } from "@/lib/seo/site-url";
 
 export const METRIKA_ID = 114919367;
@@ -21,7 +22,6 @@ type MetrikaWindow = Window & {
 type Params = Record<string, string>;
 
 type Goal =
-  | "material_details"
   | "material_order"
   | "material_download"
   | "service_order"
@@ -46,11 +46,6 @@ const isProductionSite = () =>
   typeof window !== "undefined" &&
   process.env.NODE_ENV === "production" &&
   window.location.origin === SITE_URL;
-
-const isPublicPath = (path: string) =>
-  /^\/(?:$|projects(?:\/[^/]+)?\/?$|(?:individual|passport|ready|materials|prices|about|contacts|links)\/?$|policies\/(?:privacy|consent|requisites)\/?$)/.test(
-    path,
-  );
 
 export const getConsent = (): Consent => {
   if (typeof window === "undefined") return "unavailable";
@@ -98,7 +93,7 @@ export const setConsent = (value: "granted" | "denied") => {
 const canTrack = () =>
   isProductionSite() &&
   getConsent() === "granted" &&
-  isPublicPath(window.location.pathname);
+  normalizePublicPath(window.location.pathname) !== null;
 
 const call = (...args: unknown[]) => {
   const ym = browser().ym;
@@ -193,7 +188,7 @@ const startMetrika = () => {
     clickmap: true,
     ecommerce: "dataLayer",
     accurateTrackBounce: true,
-    trackLinks: true,
+    trackLinks: false,
     triggerEvent: true,
   });
 };
@@ -239,7 +234,16 @@ export const trackPage = (pathname: string) => {
   if (!active) return;
 
   const url = pageUrl();
-  const referer = lastUrl ?? document.referrer;
+  const rawReferrer = lastUrl ?? document.referrer;
+  let referer = "";
+  try {
+    const referrer = new URL(rawReferrer);
+    if (referrer.origin !== window.location.origin || normalizePublicPath(referrer.pathname)) {
+      referrer.search = "";
+      referrer.hash = "";
+      referer = referrer.href;
+    }
+  } catch {}
 
   lastPath = pathname;
   lastUrl = url;
