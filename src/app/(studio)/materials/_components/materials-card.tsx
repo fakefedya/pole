@@ -31,8 +31,6 @@ export function MaterialsCard({ material }: { material: PublicMaterial }) {
         <div className="flex flex-wrap gap-2">
           <Link
             href={materialPath(material.slug)}
-            data-metrika-goal="material_details"
-            data-metrika-item={material.slug}
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
               "bg-brand-milk h-12 px-5",

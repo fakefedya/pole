@@ -6,7 +6,6 @@ import { ArrowUpRight, Eye, Link2, Mail, RefreshCw, BookOpen, MousePointer2 } fr
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { materialPath } from "@/features/materials/lib/material-config";
 import type { AggregatePeriod, AggregateReport, RankingItem } from "../lib/aggregate-report";
 
 const number = (value: number) => new Intl.NumberFormat("ru-RU").format(value);
@@ -59,7 +58,6 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
   const router = useRouter();
   const data = report.periods[period];
   const materialLabels = report.materialLabels;
-  const publicPageLabels = { ...pageLabels, ...Object.fromEntries(Object.entries(materialLabels).map(([slug, title]) => [materialPath(slug), title])) };
   const max = Math.max(1, ...data.trend.map((item) => item.views));
   const leads = report.leads?.[period] ?? null;
   const trendLabel = data.granularity === "year" ? "По годам" : data.granularity === "month" ? "По месяцам" : "По дням";
@@ -68,7 +66,7 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
     { label: "Просмотры /links", value: data.linksViews, icon: Link2, hint: "Страница ссылок" },
     { label: "Клики /links", value: data.linksClicks, icon: MousePointer2, hint: "Все семь ссылок" },
     { label: "Заявки", value: leads, icon: Mail, hint: "Сохранены в базе данных" },
-    { label: "Открытия описания", value: data.materialDetails, icon: BookOpen, hint: "Полезные материалы" },
+    { label: "Просмотры материалов", value: data.materialViews, icon: BookOpen, hint: "Отдельные страницы, не каталог" },
     { label: "Клики заказа услуг", value: data.serviceOrders, icon: ArrowUpRight, hint: "Не оплаченные заказы" },
   ];
   return (
@@ -121,12 +119,12 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
         </CardContent>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Ranking title="Популярные страницы" description="Просмотры разделов сайта без отдельных карточек проектов" items={data.pages} labels={publicPageLabels} limit={10} />
+        <Ranking title="Популярные страницы" description="Просмотры разделов сайта без отдельных страниц проектов и материалов" items={data.pages} labels={pageLabels} limit={10} />
         <Ranking title="Популярные проекты" description="Просмотры отдельных страниц портфолио, включая повторные" items={data.projects} labels={report.projectLabels} limit={data.projects.length} />
         <Ranking title="Ссылки профиля" description="Клики на /links" items={data.links} labels={linkLabels} />
         <Ranking title="Источники просмотров" description="Категории источников, не атрибуция визитов" items={data.sources} labels={sourceLabels} limit={9} />
         <Ranking title="Источники /links" description="Просмотры страницы ссылок по источникам" items={data.linksSources} labels={sourceLabels} limit={9} />
-        <Ranking title="Интерес к материалам" description="Клики «Подробнее» (ранее — открытие состава)" items={data.materials} labels={materialLabels} />
+        <Ranking title="Популярные материалы" description="Просмотры отдельных страниц материалов, включая повторные" items={data.materials} labels={materialLabels} limit={data.materials.length} />
         <Ranking title="Интерес к услугам" description="Клики заказа" items={data.services} labels={serviceLabels} />
         <Ranking title="Контакты" description="Клики по способам связи" items={data.contactChannels} labels={{ phone: "Телефон", email: "Почта", telegram: "Telegram" }} />
       </div>
@@ -141,7 +139,7 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
           <Card className={cardClass}><CardHeader><CardDescription>CTA связи</CardDescription><CardTitle className="text-3xl tabular-nums">{number(data.contactCta)}</CardTitle></CardHeader></Card>
         </div>
       </details>
-      <p className="text-xs leading-relaxed text-muted-foreground">Счётчики не идентифицируют посетителей. Повторные просмотры и клики учитываются; боты, блокировщики и ошибки сети могут искажать данные. Заявки — фактические записи в БД, включая заявки до включения статистики. Текущий день неполный. Новые источники определяются только по рефереру; исторические категории могли учитывать UTM. Для удалённых проектов или изменённых адресов показывается сохранённый путь.</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">Счётчики не идентифицируют посетителей. Повторные просмотры и клики учитываются; боты, блокировщики и ошибки сети могут искажать данные. Заявки — фактические записи в БД, включая заявки до включения статистики. Текущий день неполный. Новые источники определяются только по рефереру; исторические категории могли учитывать UTM. Исторические клики «Подробнее» не включены в просмотры материалов. Для удалённых проектов и материалов показывается сохранённый путь или идентификатор.</p>
     </section>
   );
 }

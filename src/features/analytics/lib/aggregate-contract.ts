@@ -17,7 +17,6 @@ const SERVICE_IDS = ["full-design", "layout-plan", "author-supervision", "procur
 // Категории фиксированы, идентификаторы материалов проверяются по опубликованному каталогу на сервере.
 export const ACTIONS = {
   links_click: ["projects", "prices", "materials", "home", "vk", "telegram", "pinterest"],
-  material_details: null,
   material_order: null,
   material_download: null,
   service_order: SERVICE_IDS,
@@ -33,7 +32,7 @@ export type AggregateEvent =
   | { event: AggregateAction; subject: string; source: "none" };
 
 export const MARKED_ACTIONS = [
-  "links_click", "material_details", "material_order", "material_download", "service_order",
+  "links_click", "material_order", "material_download", "service_order",
   "sample_open", "contact_cta", "contact_click", "social_click",
 ] as const;
 

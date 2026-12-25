@@ -22,7 +22,6 @@ type MetrikaWindow = Window & {
 type Params = Record<string, string>;
 
 type Goal =
-  | "material_details"
   | "material_order"
   | "material_download"
   | "service_order"
@@ -262,7 +261,6 @@ export const trackGoal = (goal: Goal, params: Params = {}) => {
 };
 
 const clickParams = {
-  material_details: "material_id",
   material_order: "material_id",
   material_download: "material_id",
   service_order: "service_code",

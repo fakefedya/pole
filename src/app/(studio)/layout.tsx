@@ -37,7 +37,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             <SiteFooter />
           </SiteFooterVisibility>
         </Suspense>
-        {/* <NoiseEffect /> */}
+        <NoiseEffect />
       </SiteSmoothScroll>
     </RootDocument>
   );

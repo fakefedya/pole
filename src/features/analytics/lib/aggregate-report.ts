@@ -1,4 +1,5 @@
 import { analyticsDay, dayKey } from "./aggregate-contract";
+import { MATERIAL_PATH_PREFIX } from "../../materials/lib/material-config";
 
 export type DailyCounter = {
   day: string;
@@ -79,13 +80,16 @@ export const summarizeAggregateReport = (
   };
 
   const pageRanking = rank("page_view");
+  const materials = pageRanking
+    .filter(({ key }) => key.startsWith(MATERIAL_PATH_PREFIX))
+    .map(({ key, count }) => ({ key: key.slice(MATERIAL_PATH_PREFIX.length), count }));
   return {
     first,
     granularity,
     views: total("page_view"),
     linksViews: total("page_view", "/links"),
     linksClicks: total("links_click"),
-    materialDetails: total("material_details"),
+    materialViews: materials.reduce((sum, item) => sum + item.count, 0),
     materialOrders: total("material_order"),
     downloads: total("material_download"),
     serviceOrders: total("service_order"),
@@ -94,7 +98,7 @@ export const summarizeAggregateReport = (
     contactCta: total("contact_cta"),
     trend,
     pages: pageRanking.filter(
-      (item) => !item.key.startsWith(PROJECT_PATH_PREFIX),
+      ({ key }) => !key.startsWith(PROJECT_PATH_PREFIX) && !key.startsWith(MATERIAL_PATH_PREFIX),
     ),
     projects: pageRanking.filter((item) =>
       item.key.startsWith(PROJECT_PATH_PREFIX),
@@ -102,7 +106,7 @@ export const summarizeAggregateReport = (
     sources: rank("page_view", "source"),
     links: rank("links_click"),
     linksSources: rank("page_view", "source", "/links"),
-    materials: rank("material_details"),
+    materials,
     services: rank("service_order"),
     contactChannels: rank("contact_click"),
     socials: rank("social_click"),

@@ -5,7 +5,6 @@ import {
   PROJECT_PATH_PREFIX, type AggregateReport,
   reportFromSummaryRows, type SummaryRow,
 } from "../lib/aggregate-report";
-import { MATERIAL_PATH_PREFIX } from "@/features/materials/lib/material-config";
 
 export const getAggregateReport = async (): Promise<AggregateReport> => {
   const now = new Date();
@@ -37,6 +36,7 @@ export const getAggregateReport = async (): Promise<AggregateReport> => {
         FROM periods p
         JOIN "AnalyticsDailyCounter" c
           ON c."day" >= p.first AND c."day" < ${dayKey(next)}::date
+        WHERE c."event" <> 'material_details'
       )
       SELECT period, first, bucket, event, subject, source,
         CASE WHEN GROUPING(bucket) = 0 THEN SUM(count) FILTER (WHERE event = 'page_view')
@@ -59,10 +59,9 @@ export const getAggregateReport = async (): Promise<AggregateReport> => {
   };
   const all = periods.all;
   const projectSlugs = all.projects.map(({ key }) => key.slice(PROJECT_PATH_PREFIX.length));
-  const materialSlugs = [...new Set([
-    ...all.pages.filter(({ key }) => key.startsWith(MATERIAL_PATH_PREFIX)).map(({ key }) => key.slice(MATERIAL_PATH_PREFIX.length)),
-    ...[...all.materials, ...all.orderItems, ...all.downloadItems].map(({ key }) => key),
-  ])];
+  const materialSlugs = [...new Set(
+    [...all.materials, ...all.orderItems, ...all.downloadItems].map(({ key }) => key),
+  )];
 
   const [projects, materials] = await Promise.all([
     projectSlugs.length ? prisma.project.findMany({

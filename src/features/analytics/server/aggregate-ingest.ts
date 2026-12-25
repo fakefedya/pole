@@ -20,7 +20,15 @@ export const incrementAggregate = async (event: AggregateEvent) => {
       : event.event.startsWith("material_") ? event.subject : null;
     if (materialSlug) {
       const material = await tx.material.findFirst({
-        where: { slug: materialSlug, isPublished: true },
+        where: {
+          slug: materialSlug,
+          isPublished: true,
+          ...(event.event === "material_order"
+            ? { isAvailable: true, priceMinor: { gt: 0 } }
+            : event.event === "material_download"
+              ? { isAvailable: true, priceMinor: 0, publicDocumentKey: { not: null } }
+              : {}),
+        },
         select: { slug: true },
       });
       if (!material) return;

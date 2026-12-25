@@ -337,13 +337,20 @@ test("dynamic catalog paths and actions, no commerce URLs or sensitive identifie
     normalizePublicPath("/materials/new-guide"),
     "/materials/new-guide",
   );
-  assert.ok(
+  assert.equal(
     parseAggregateEvent({
       event: "material_details",
       subject: "new-guide",
       source: "none",
     }),
+    null,
   );
+  for (const event of ["material_order", "material_download"]) {
+    assert.ok(parseAggregateEvent({ event, subject: "new-guide", source: "none" }));
+  }
+  assert.ok(parseAggregateEvent({
+    event: "page_view", subject: "/materials/new-guide", source: "telegram",
+  }));
   for (const path of [
     "/checkout",
     "/checkout?email=a@b.com",
@@ -431,9 +438,44 @@ test("SQL-shaped report rows preserve old totals, buckets and ranking", async ()
     "2026-12-17",
     "all",
   );
-  assert.deepEqual(reportFromSummaryRows(rows, "all", "2026-12-17"), expected);
+  const actual = reportFromSummaryRows(rows, "all", "2026-12-17");
+  assert.deepEqual(actual, expected);
+  assert.equal(actual.materialViews, 3);
+  assert.deepEqual(actual.materials, [{ key: "new-guide", count: 3 }]);
+  assert.deepEqual(actual.pages, []);
+  assert.equal(actual.views, 10);
   assert.deepEqual(
     reportFromSummaryRows([], 7, "2026-12-17"),
     buildAggregateReport([], "2026-12-17", 7),
   );
+});
+
+test("material rankings count page views across sources and periods, not legacy clicks", () => {
+  const day = "2026-12-25";
+  const rows = [
+    { day, event: "page_view", subject: "/materials", source: "direct", count: 6 },
+    { day, event: "page_view", subject: "/materials/guide", source: "internal", count: 3 },
+    { day, event: "page_view", subject: "/materials/guide", source: "telegram", count: 4 },
+    { day, event: "page_view", subject: "/materials/planner", source: "direct", count: 2 },
+    { day: "2026-11-01", event: "page_view", subject: "/materials/guide", source: "direct", count: 5 },
+    { day, event: "page_view", subject: "/projects/alpha", source: "direct", count: 1 },
+    { day, event: "material_details", subject: "planner", source: "none", count: 100 },
+    { day, event: "material_order", subject: "planner", source: "none", count: 8 },
+    { day, event: "material_download", subject: "guide", source: "none", count: 2 },
+  ];
+  for (const period of [7, 30, "all"] as const) {
+    const report = buildAggregateReport(rows, day, period);
+    const extra = period === "all" ? 5 : 0;
+    assert.equal(report.views, 16 + extra);
+    assert.equal(report.materialViews, 9 + extra);
+    assert.deepEqual(report.materials, [
+      { key: "guide", count: 7 + extra },
+      { key: "planner", count: 2 },
+    ]);
+    assert.deepEqual(report.pages, [{ key: "/materials", count: 6 }]);
+    assert.deepEqual(report.projects, [{ key: "/projects/alpha", count: 1 }]);
+    assert.deepEqual(report.orderItems, [{ key: "planner", count: 8 }]);
+    assert.deepEqual(report.downloadItems, [{ key: "guide", count: 2 }]);
+    assert.equal(report.trend.reduce((sum, item) => sum + item.views, 0), report.views);
+  }
 });

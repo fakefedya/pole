@@ -1,0 +1,293 @@
+diff --git a/scripts/test-aggregate-analytics.ts b/scripts/test-aggregate-analytics.ts
+index 15d821a..b501243 100644
+--- a/scripts/test-aggregate-analytics.ts
++++ b/scripts/test-aggregate-analytics.ts
+@@ -337,13 +337,20 @@ test("dynamic catalog paths and actions, no commerce URLs or sensitive identifie
+     normalizePublicPath("/materials/new-guide"),
+     "/materials/new-guide",
+   );
+-  assert.ok(
++  assert.equal(
+     parseAggregateEvent({
+       event: "material_details",
+       subject: "new-guide",
+       source: "none",
+     }),
++    null,
+   );
++  for (const event of ["material_order", "material_download"]) {
++    assert.ok(parseAggregateEvent({ event, subject: "new-guide", source: "none" }));
++  }
++  assert.ok(parseAggregateEvent({
++    event: "page_view", subject: "/materials/new-guide", source: "telegram",
++  }));
+   for (const path of [
+     "/checkout",
+     "/checkout?email=a@b.com",
+@@ -431,9 +438,44 @@ test("SQL-shaped report rows preserve old totals, buckets and ranking", async ()
+     "2026-12-17",
+     "all",
+   );
+-  assert.deepEqual(reportFromSummaryRows(rows, "all", "2026-12-17"), expected);
++  const actual = reportFromSummaryRows(rows, "all", "2026-12-17");
++  assert.deepEqual(actual, expected);
++  assert.equal(actual.materialViews, 3);
++  assert.deepEqual(actual.materials, [{ key: "new-guide", count: 3 }]);
++  assert.deepEqual(actual.pages, []);
++  assert.equal(actual.views, 10);
+   assert.deepEqual(
+     reportFromSummaryRows([], 7, "2026-12-17"),
+     buildAggregateReport([], "2026-12-17", 7),
+   );
+ });
++
++test("material rankings count page views across sources and periods, not legacy clicks", () => {
++  const day = "2026-12-25";
++  const rows = [
++    { day, event: "page_view", subject: "/materials", source: "direct", count: 6 },
++    { day, event: "page_view", subject: "/materials/guide", source: "internal", count: 3 },
++    { day, event: "page_view", subject: "/materials/guide", source: "telegram", count: 4 },
++    { day, event: "page_view", subject: "/materials/planner", source: "direct", count: 2 },
++    { day: "2026-11-01", event: "page_view", subject: "/materials/guide", source: "direct", count: 5 },
++    { day, event: "page_view", subject: "/projects/alpha", source: "direct", count: 1 },
++    { day, event: "material_details", subject: "planner", source: "none", count: 100 },
++    { day, event: "material_order", subject: "planner", source: "none", count: 8 },
++    { day, event: "material_download", subject: "guide", source: "none", count: 2 },
++  ];
++  for (const period of [7, 30, "all"] as const) {
++    const report = buildAggregateReport(rows, day, period);
++    const extra = period === "all" ? 5 : 0;
++    assert.equal(report.views, 16 + extra);
++    assert.equal(report.materialViews, 9 + extra);
++    assert.deepEqual(report.materials, [
++      { key: "guide", count: 7 + extra },
++      { key: "planner", count: 2 },
++    ]);
++    assert.deepEqual(report.pages, [{ key: "/materials", count: 6 }]);
++    assert.deepEqual(report.projects, [{ key: "/projects/alpha", count: 1 }]);
++    assert.deepEqual(report.orderItems, [{ key: "planner", count: 8 }]);
++    assert.deepEqual(report.downloadItems, [{ key: "guide", count: 2 }]);
++    assert.equal(report.trend.reduce((sum, item) => sum + item.views, 0), report.views);
++  }
++});
+diff --git a/src/app/(studio)/materials/_components/materials-card.tsx b/src/app/(studio)/materials/_components/materials-card.tsx
+index 6375006..b054e3d 100644
+--- a/src/app/(studio)/materials/_components/materials-card.tsx
++++ b/src/app/(studio)/materials/_components/materials-card.tsx
+@@ -31,8 +31,6 @@ export function MaterialsCard({ material }: { material: PublicMaterial }) {
+         <div className="flex flex-wrap gap-2">
+           <Link
+             href={materialPath(material.slug)}
+-            data-metrika-goal="material_details"
+-            data-metrika-item={material.slug}
+             className={cn(
+               buttonVariants({ variant: "outline", size: "lg" }),
+               "bg-brand-milk h-12 px-5",
+diff --git a/src/app/(studio)/policies/offer/page.tsx b/src/app/(studio)/policies/offer/page.tsx
+index 73b7b57..98c61ad 100644
+--- a/src/app/(studio)/policies/offer/page.tsx
++++ b/src/app/(studio)/policies/offer/page.tsx
+@@ -29,7 +29,7 @@ async function OfferContent() {
+           paragraphs: [
+             "До подключения онлайн-оплаты условия заказа согласовываются через форму обращения. Отправка обращения сама по себе не означает оплату или заключение договора.",
+             "При подключении онлайн-оплаты покупатель до её совершения знакомится с условиями оферты, выбирает материал, указывает адрес электронной почты и подтверждает согласие с условиями. Акцептом является оплата согласованного заказа. Цена в российских рублях фиксируется при его оформлении.",
+-            "Платёж проводится через платёжный сервис ЮKassa. Исполнитель не получает данные банковской карты. Электронный чек предоставляется согласно применимому законодательству.",
++            "После подключения онлайн-оплаты платёж будет проводиться через платёжный сервис ЮKassa. Исполнитель не будет получать данные банковской карты. Электронный чек предоставляется согласно применимому законодательству.",
+           ],
+         },
+         {
+diff --git a/src/features/analytics/components/aggregate-overview.tsx b/src/features/analytics/components/aggregate-overview.tsx
+index fad8088..8cefcb8 100644
+--- a/src/features/analytics/components/aggregate-overview.tsx
++++ b/src/features/analytics/components/aggregate-overview.tsx
+@@ -6,7 +6,6 @@ import { ArrowUpRight, Eye, Link2, Mail, RefreshCw, BookOpen, MousePointer2 } fr
+ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+ import { Badge } from "@/components/ui/badge";
+ import { cn } from "@/lib/utils";
+-import { materialPath } from "@/features/materials/lib/material-config";
+ import type { AggregatePeriod, AggregateReport, RankingItem } from "../lib/aggregate-report";
+ 
+ const number = (value: number) => new Intl.NumberFormat("ru-RU").format(value);
+@@ -59,7 +58,6 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
+   const router = useRouter();
+   const data = report.periods[period];
+   const materialLabels = report.materialLabels;
+-  const publicPageLabels = { ...pageLabels, ...Object.fromEntries(Object.entries(materialLabels).map(([slug, title]) => [materialPath(slug), title])) };
+   const max = Math.max(1, ...data.trend.map((item) => item.views));
+   const leads = report.leads?.[period] ?? null;
+   const trendLabel = data.granularity === "year" ? "По годам" : data.granularity === "month" ? "По месяцам" : "По дням";
+@@ -68,7 +66,7 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
+     { label: "Просмотры /links", value: data.linksViews, icon: Link2, hint: "Страница ссылок" },
+     { label: "Клики /links", value: data.linksClicks, icon: MousePointer2, hint: "Все семь ссылок" },
+     { label: "Заявки", value: leads, icon: Mail, hint: "Сохранены в базе данных" },
+-    { label: "Открытия описания", value: data.materialDetails, icon: BookOpen, hint: "Полезные материалы" },
++    { label: "Просмотры материалов", value: data.materialViews, icon: BookOpen, hint: "Отдельные страницы, не каталог" },
+     { label: "Клики заказа услуг", value: data.serviceOrders, icon: ArrowUpRight, hint: "Не оплаченные заказы" },
+   ];
+   return (
+@@ -121,12 +119,12 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
+         </CardContent>
+       </Card>
+       <div className="grid gap-4 lg:grid-cols-2">
+-        <Ranking title="Популярные страницы" description="Просмотры разделов сайта без отдельных карточек проектов" items={data.pages} labels={publicPageLabels} limit={10} />
++        <Ranking title="Популярные страницы" description="Просмотры разделов сайта без отдельных страниц проектов и материалов" items={data.pages} labels={pageLabels} limit={10} />
+         <Ranking title="Популярные проекты" description="Просмотры отдельных страниц портфолио, включая повторные" items={data.projects} labels={report.projectLabels} limit={data.projects.length} />
+         <Ranking title="Ссылки профиля" description="Клики на /links" items={data.links} labels={linkLabels} />
+         <Ranking title="Источники просмотров" description="Категории источников, не атрибуция визитов" items={data.sources} labels={sourceLabels} limit={9} />
+         <Ranking title="Источники /links" description="Просмотры страницы ссылок по источникам" items={data.linksSources} labels={sourceLabels} limit={9} />
+-        <Ranking title="Интерес к материалам" description="Клики «Подробнее» (ранее — открытие состава)" items={data.materials} labels={materialLabels} />
++        <Ranking title="Популярные материалы" description="Просмотры отдельных страниц материалов, включая повторные" items={data.materials} labels={materialLabels} limit={data.materials.length} />
+         <Ranking title="Интерес к услугам" description="Клики заказа" items={data.services} labels={serviceLabels} />
+         <Ranking title="Контакты" description="Клики по способам связи" items={data.contactChannels} labels={{ phone: "Телефон", email: "Почта", telegram: "Telegram" }} />
+       </div>
+@@ -141,7 +139,7 @@ export function AggregateOverview({ report, enabled }: { report: AggregateReport
+           <Card className={cardClass}><CardHeader><CardDescription>CTA связи</CardDescription><CardTitle className="text-3xl tabular-nums">{number(data.contactCta)}</CardTitle></CardHeader></Card>
+         </div>
+       </details>
+-      <p className="text-xs leading-relaxed text-muted-foreground">Счётчики не идентифицируют посетителей. Повторные просмотры и клики учитываются; боты, блокировщики и ошибки сети могут искажать данные. Заявки — фактические записи в БД, включая заявки до включения статистики. Текущий день неполный. Новые источники определяются только по рефереру; исторические категории могли учитывать UTM. Для удалённых проектов или изменённых адресов показывается сохранённый путь.</p>
++      <p className="text-xs leading-relaxed text-muted-foreground">Счётчики не идентифицируют посетителей. Повторные просмотры и клики учитываются; боты, блокировщики и ошибки сети могут искажать данные. Заявки — фактические записи в БД, включая заявки до включения статистики. Текущий день неполный. Новые источники определяются только по рефереру; исторические категории могли учитывать UTM. Исторические клики «Подробнее» не включены в просмотры материалов. Для удалённых проектов и материалов показывается сохранённый путь или идентификатор.</p>
+     </section>
+   );
+ }
+diff --git a/src/features/analytics/lib/aggregate-contract.ts b/src/features/analytics/lib/aggregate-contract.ts
+index 8d22c8c..5aaac8c 100644
+--- a/src/features/analytics/lib/aggregate-contract.ts
++++ b/src/features/analytics/lib/aggregate-contract.ts
+@@ -17,7 +17,6 @@ const SERVICE_IDS = ["full-design", "layout-plan", "author-supervision", "procur
+ // Категории фиксированы, идентификаторы материалов проверяются по опубликованному каталогу на сервере.
+ export const ACTIONS = {
+   links_click: ["projects", "prices", "materials", "home", "vk", "telegram", "pinterest"],
+-  material_details: null,
+   material_order: null,
+   material_download: null,
+   service_order: SERVICE_IDS,
+@@ -33,7 +32,7 @@ export type AggregateEvent =
+   | { event: AggregateAction; subject: string; source: "none" };
+ 
+ export const MARKED_ACTIONS = [
+-  "links_click", "material_details", "material_order", "material_download", "service_order",
++  "links_click", "material_order", "material_download", "service_order",
+   "sample_open", "contact_cta", "contact_click", "social_click",
+ ] as const;
+ 
+diff --git a/src/features/analytics/lib/aggregate-report.ts b/src/features/analytics/lib/aggregate-report.ts
+index 99439f3..5a0a527 100644
+--- a/src/features/analytics/lib/aggregate-report.ts
++++ b/src/features/analytics/lib/aggregate-report.ts
+@@ -1,4 +1,5 @@
+ import { analyticsDay, dayKey } from "./aggregate-contract";
++import { MATERIAL_PATH_PREFIX } from "../../materials/lib/material-config";
+ 
+ export type DailyCounter = {
+   day: string;
+@@ -79,13 +80,16 @@ export const summarizeAggregateReport = (
+   };
+ 
+   const pageRanking = rank("page_view");
++  const materials = pageRanking
++    .filter(({ key }) => key.startsWith(MATERIAL_PATH_PREFIX))
++    .map(({ key, count }) => ({ key: key.slice(MATERIAL_PATH_PREFIX.length), count }));
+   return {
+     first,
+     granularity,
+     views: total("page_view"),
+     linksViews: total("page_view", "/links"),
+     linksClicks: total("links_click"),
+-    materialDetails: total("material_details"),
++    materialViews: materials.reduce((sum, item) => sum + item.count, 0),
+     materialOrders: total("material_order"),
+     downloads: total("material_download"),
+     serviceOrders: total("service_order"),
+@@ -94,7 +98,7 @@ export const summarizeAggregateReport = (
+     contactCta: total("contact_cta"),
+     trend,
+     pages: pageRanking.filter(
+-      (item) => !item.key.startsWith(PROJECT_PATH_PREFIX),
++      ({ key }) => !key.startsWith(PROJECT_PATH_PREFIX) && !key.startsWith(MATERIAL_PATH_PREFIX),
+     ),
+     projects: pageRanking.filter((item) =>
+       item.key.startsWith(PROJECT_PATH_PREFIX),
+@@ -102,7 +106,7 @@ export const summarizeAggregateReport = (
+     sources: rank("page_view", "source"),
+     links: rank("links_click"),
+     linksSources: rank("page_view", "source", "/links"),
+-    materials: rank("material_details"),
++    materials,
+     services: rank("service_order"),
+     contactChannels: rank("contact_click"),
+     socials: rank("social_click"),
+diff --git a/src/features/analytics/lib/metrika.ts b/src/features/analytics/lib/metrika.ts
+index 666c2c5..7b50bd0 100644
+--- a/src/features/analytics/lib/metrika.ts
++++ b/src/features/analytics/lib/metrika.ts
+@@ -22,7 +22,6 @@ type MetrikaWindow = Window & {
+ type Params = Record<string, string>;
+ 
+ type Goal =
+-  | "material_details"
+   | "material_order"
+   | "material_download"
+   | "service_order"
+@@ -262,7 +261,6 @@ export const trackGoal = (goal: Goal, params: Params = {}) => {
+ };
+ 
+ const clickParams = {
+-  material_details: "material_id",
+   material_order: "material_id",
+   material_download: "material_id",
+   service_order: "service_code",
+diff --git a/src/features/analytics/server/aggregate-ingest.ts b/src/features/analytics/server/aggregate-ingest.ts
+index ac383a7..737f63d 100644
+--- a/src/features/analytics/server/aggregate-ingest.ts
++++ b/src/features/analytics/server/aggregate-ingest.ts
+@@ -20,7 +20,15 @@ export const incrementAggregate = async (event: AggregateEvent) => {
+       : event.event.startsWith("material_") ? event.subject : null;
+     if (materialSlug) {
+       const material = await tx.material.findFirst({
+-        where: { slug: materialSlug, isPublished: true },
++        where: {
++          slug: materialSlug,
++          isPublished: true,
++          ...(event.event === "material_order"
++            ? { isAvailable: true, priceMinor: { gt: 0 } }
++            : event.event === "material_download"
++              ? { isAvailable: true, priceMinor: 0, publicDocumentKey: { not: null } }
++              : {}),
++        },
+         select: { slug: true },
+       });
+       if (!material) return;
+diff --git a/src/features/analytics/server/aggregate-queries.ts b/src/features/analytics/server/aggregate-queries.ts
+index 28bb7cb..1a8b0b5 100644
+--- a/src/features/analytics/server/aggregate-queries.ts
++++ b/src/features/analytics/server/aggregate-queries.ts
+@@ -5,7 +5,6 @@ import {
+   PROJECT_PATH_PREFIX, type AggregateReport,
+   reportFromSummaryRows, type SummaryRow,
+ } from "../lib/aggregate-report";
+-import { MATERIAL_PATH_PREFIX } from "@/features/materials/lib/material-config";
+ 
+ export const getAggregateReport = async (): Promise<AggregateReport> => {
+   const now = new Date();
+@@ -37,6 +36,7 @@ export const getAggregateReport = async (): Promise<AggregateReport> => {
+         FROM periods p
+         JOIN "AnalyticsDailyCounter" c
+           ON c."day" >= p.first AND c."day" < ${dayKey(next)}::date
++        WHERE c."event" <> 'material_details'
+       )
+       SELECT period, first, bucket, event, subject, source,
+         CASE WHEN GROUPING(bucket) = 0 THEN SUM(count) FILTER (WHERE event = 'page_view')
+@@ -59,10 +59,9 @@ export const getAggregateReport = async (): Promise<AggregateReport> => {
+   };
+   const all = periods.all;
+   const projectSlugs = all.projects.map(({ key }) => key.slice(PROJECT_PATH_PREFIX.length));
+-  const materialSlugs = [...new Set([
+-    ...all.pages.filter(({ key }) => key.startsWith(MATERIAL_PATH_PREFIX)).map(({ key }) => key.slice(MATERIAL_PATH_PREFIX.length)),
+-    ...[...all.materials, ...all.orderItems, ...all.downloadItems].map(({ key }) => key),
+-  ])];
++  const materialSlugs = [...new Set(
++    [...all.materials, ...all.orderItems, ...all.downloadItems].map(({ key }) => key),
++  )];
+ 
+   const [projects, materials] = await Promise.all([
+     projectSlugs.length ? prisma.project.findMany({
