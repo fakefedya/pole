@@ -28,7 +28,7 @@ export function MaterialsHow() {
             <h2
               id="materials-how-title"
               className={cn(
-                "text-brand-milk font-display text-2xl font-semibold",
+                "text-site-text font-display text-2xl font-semibold",
                 "lg:text-3xl",
               )}
             >
@@ -39,7 +39,7 @@ export function MaterialsHow() {
             <div className="flex flex-col gap-y-4">
               {how.paragraphs.map((paragraph, index) => (
                 <SiteReveal key={paragraph} delayMs={50 * (index + 1)}>
-                  <p className="text-brand-neutral text-lg leading-relaxed">
+                  <p className="text-site-muted text-lg leading-relaxed">
                     {paragraph}
                   </p>
                 </SiteReveal>
@@ -56,9 +56,6 @@ export function MaterialsHow() {
                 >
                   {how.action.label}
                   <ArrowUpRight size={16} />
-                </Link>
-                <Link href="/policies/payment-and-delivery" className="text-brand-neutral mt-4 block w-fit text-sm underline underline-offset-4">
-                  Оплата и получение цифровых материалов
                 </Link>
               </SiteReveal>
             </div>

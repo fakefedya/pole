@@ -19,14 +19,14 @@ export function IndividualProcess() {
           >
             <h2
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                 "lg:text-4xl",
               )}
               id="individual-process-title"
             >
               {process.title}
             </h2>
-            <p className="text-brand-neutral text-lg leading-relaxed">
+            <p className="text-site-muted text-lg leading-relaxed">
               {process.description}
             </p>
           </SiteReveal>
@@ -54,14 +54,14 @@ export function IndividualProcess() {
                     >
                       <span
                         className={cn(
-                          "font-display text-brand-terracota-accent text-2xl leading-[1.2] font-semibold",
+                          "font-display text-site-accent text-2xl leading-[1.2] font-semibold",
                           "lg:text-4xl",
                         )}
                       >
                         {step.number}
                       </span>
                     </div>
-                    <div className="flex h-full flex-col gap-y-8 rounded-2xl bg-neutral-900">
+                    <div className="flex h-full flex-col gap-y-8 rounded-2xl bg-site-surface">
                       {step.image && (
                         <div className="relative m-2 aspect-square items-center overflow-hidden rounded-xl">
                           <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
@@ -75,10 +75,10 @@ export function IndividualProcess() {
                         </div>
                       )}
                       <div className="flex flex-col gap-y-4 px-5 pt-0 pb-5">
-                        <h3 className="text-brand-milk text-xl font-semibold">
+                        <h3 className="text-site-text text-xl font-semibold">
                           {step.title}
                         </h3>
-                        <p className="text-brand-neutral text-base">
+                        <p className="text-site-muted text-base">
                           {step.description}
                         </p>
                       </div>

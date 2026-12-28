@@ -24,7 +24,7 @@ export function PassportAlbum() {
             <h2
               id="passport-album-title"
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                 "lg:text-4xl",
               )}
             >
@@ -38,7 +38,7 @@ export function PassportAlbum() {
             )}
           >
             <SiteReveal delayMs={150}>
-              <p className="text-brand-neutral text-lg leading-relaxed">
+              <p className="text-site-muted text-lg leading-relaxed">
                 {album.description}
               </p>
             </SiteReveal>
@@ -63,7 +63,7 @@ export function PassportAlbum() {
                   </div>
                 </PassportImageDialog>
               </figure>
-              <span className="text-brand-muted text-sm font-medium">
+              <span className="text-site-subtle text-sm font-medium">
                 {album.caption}
               </span>
             </SiteReveal>
@@ -74,17 +74,15 @@ export function PassportAlbum() {
                   key={point.title}
                   delayMs={50 * (index + 1)}
                   className={cn(
-                    "border-brand-milk/15 flex flex-col gap-y-2",
+                    "border-site-border flex flex-col gap-y-2",
                     "not-last:border-b not-last:pb-8",
                   )}
                 >
                   <li className="flex flex-col gap-y-4">
-                    <strong className="text-brand-milk font-display text-lg font-medium">
+                    <strong className="text-site-text font-display text-lg font-medium">
                       {point.title}
                     </strong>
-                    <p className={cn("text-brand-neutral")}>
-                      {point.description}
-                    </p>
+                    <p className={cn("text-site-muted")}>{point.description}</p>
                   </li>
                 </SiteReveal>
               ))}
@@ -94,15 +92,16 @@ export function PassportAlbum() {
               <SiteReveal delayMs={50 * (album.points.length + 1)}>
                 <div
                   className={cn(
-                    "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
+                    "bg-site-surface flex w-full items-center gap-5 rounded-lg p-1 py-3 pr-5",
+                    "site-light:bg-[#e8e6e1]",
                   )}
                 >
                   <Paintbrush
                     size={20}
-                    className="text-brand-milk ml-4 shrink-0"
+                    className="text-site-text ml-4 shrink-0"
                   />
                   <div className="flex flex-col gap-y-2 text-sm">
-                    <span className="text-brand-muted font-medium">
+                    <span className="text-site-subtle font-medium">
                       {album.lead}
                     </span>
                   </div>
@@ -111,12 +110,13 @@ export function PassportAlbum() {
               <SiteReveal delayMs={50 * (album.points.length + 2)}>
                 <div
                   className={cn(
-                    "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
+                    "bg-site-surface flex w-full items-center gap-5 rounded-lg p-1 py-3 pr-5",
+                    "site-light:bg-[#e8e6e1]",
                   )}
                 >
-                  <Wand size={20} className="text-brand-milk ml-4 shrink-0" />
+                  <Wand size={20} className="text-site-text ml-4 shrink-0" />
                   <div className="flex flex-col gap-y-2 text-sm">
-                    <span className="text-brand-muted font-medium">
+                    <span className="text-site-subtle font-medium">
                       {album.conclusion}
                     </span>
                   </div>

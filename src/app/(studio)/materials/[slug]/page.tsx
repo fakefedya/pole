@@ -60,8 +60,8 @@ async function MaterialContent({ params }: Props) {
               <Link
                 href="/materials"
                 className={cn(
-                  "text-brand-muted flex w-fit items-center gap-x-2 pb-2 text-sm",
-                  "hover:text-brand-neutral transition-colors duration-300",
+                  "text-site-subtle flex w-fit items-center gap-x-2 pb-2 text-sm",
+                  "hover:text-site-muted transition-colors duration-300",
                 )}
               >
                 <ArrowLeft size={14} />
@@ -70,14 +70,14 @@ async function MaterialContent({ params }: Props) {
               <h1
                 id="material-title"
                 className={cn(
-                  "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                  "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                   "lg:text-3xl",
                   "xl:text-5xl",
                 )}
               >
                 {material.title}
               </h1>
-              <p className="text-brand-neutral text-lg leading-relaxed">
+              <p className="text-site-muted text-lg leading-relaxed">
                 {material.description}
               </p>
             </SiteReveal>
@@ -86,20 +86,29 @@ async function MaterialContent({ params }: Props) {
               delayMs={150}
               className={cn("col-span-12", "lg:col-span-4 lg:col-start-10")}
             >
-              <div className="border-brand-terracota-accent bg-brand-terracota/30 flex flex-col gap-y-4 rounded-2xl border p-5">
-                <p className="text-brand-terracota-accent text-sm font-semibold uppercase">
+              <div
+                className={cn(
+                  "border-brand-terracota-accent bg-brand-terracota/30 flex flex-col gap-y-4 rounded-2xl border p-5",
+                  "site-light:bg-[#e8e6e1] site-light:border-brand-terracota/20",
+                )}
+              >
+                <p
+                  className={cn(
+                    "text-site-accent text-sm font-semibold uppercase",
+                  )}
+                >
                   {material.type}
                 </p>
                 <MaterialPrice
                   material={material}
-                  className="text-brand-milk py-0"
+                  className={cn("text-site-text py-0")}
                 />
                 <MaterialAction material={material} className="w-full" />
                 <Link
                   href="/policies/payment-and-delivery"
                   className={cn(
-                    "text-brand-milk/65 flex w-full items-center justify-center gap-x-2 text-sm",
-                    "hover:text-brand-milk transition-colors duration-300",
+                    "text-site-text/65 flex w-full items-center justify-center gap-x-2 text-sm",
+                    "hover:text-site-text transition-colors duration-300",
                   )}
                 >
                   Оплата и получение материалов
@@ -124,7 +133,7 @@ async function MaterialContent({ params }: Props) {
             >
               <h2
                 className={cn(
-                  "font-display text-brand-milk text-xl leading-[1.2] font-semibold uppercase",
+                  "font-display text-site-text text-xl leading-[1.2] font-semibold uppercase",
                   "lg:text-3xl",
                 )}
               >
@@ -138,7 +147,7 @@ async function MaterialContent({ params }: Props) {
                 {material.contents.map((item, index) => (
                   <li
                     key={index}
-                    className="text-brand-milk flex items-center gap-x-4 font-medium"
+                    className="text-site-text flex items-center gap-x-4 font-medium"
                   >
                     <ArrowRight size={20} />
                     {item}
@@ -157,7 +166,7 @@ export default function MaterialPage({ params }: Props) {
   return (
     <Suspense
       fallback={
-        <p role="status" className="text-brand-neutral p-10">
+        <p role="status" className="text-site-muted p-10">
           Загружаем материал…
         </p>
       }

@@ -19,6 +19,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
+import { SiteThemeToggle } from "./site-theme-toggle";
 
 type DesktopNavigationProps = {
   siteNavigation: readonly SiteNavigationItem[];
@@ -32,9 +33,9 @@ type PillPosition = {
 
 const navigationItemClassName = cn(
   "relative isolate h-full rounded-full px-5 py-0",
-  "text-base text-brand-milk",
+  "text-base text-site-text",
   "bg-transparent!",
-  "transition-colors duration-300 hover:text-brand-milk/70 data-popup-open:hover:text-brand-milk/70 data-popup-open:text-brand-milk/70 data-open:text-brand-milk/70",
+  "transition-colors duration-300 hover:text-site-text/70 data-popup-open:hover:text-site-text/70 data-popup-open:text-site-text/70 data-open:text-site-text/70",
   "[&_svg]:relative [&_svg]:size-3.5 [&_svg]:z-10",
 );
 
@@ -126,7 +127,10 @@ export function DesktopNavigation({
     <MotionConfig reducedMotion="user">
       <div
         ref={menuAnchorRef}
-        className="relative isolate flex w-fit rounded-full bg-neutral-900/70 p-1.5 backdrop-blur-lg"
+        className={cn(
+          "bg-site-surface/70 relative isolate flex w-fit rounded-full p-1.5 backdrop-blur-lg",
+          "site-light:bg-[#e8e6e1]/80",
+        )}
       >
         {pillPosition && (
           <motion.span
@@ -164,7 +168,8 @@ export function DesktopNavigation({
                       className={cn(
                         navigationMenuTriggerStyle(),
                         navigationItemClassName,
-                        isSelected && "hover:text-brand-milk",
+                        isSelected &&
+                          "hover:text-site-text site-light:text-brand-milk!",
                       )}
                     >
                       <span className="relative z-10">{item.label}</span>
@@ -185,7 +190,10 @@ export function DesktopNavigation({
                 >
                   <NavigationMenuTrigger
                     data-active={isSelected || undefined}
-                    className={navigationItemClassName}
+                    className={cn(
+                      navigationItemClassName,
+                      isSelected && "site-light:text-brand-milk!",
+                    )}
                   >
                     <span className="relative z-10">{item.label}</span>
                   </NavigationMenuTrigger>
@@ -203,16 +211,16 @@ export function DesktopNavigation({
                               aria-current={isCurrent ? "page" : undefined}
                               closeOnClick
                               className={cn(
-                                "bg-brand-milk/5 relative flex h-40 w-full flex-col items-start justify-between overflow-hidden p-8",
-                                "hover:bg-brand-milk/10 transition-colors duration-300",
-                                "focus:bg-brand-milk/10",
+                                "bg-site-text/5 relative flex h-40 w-full flex-col items-start justify-between overflow-hidden p-8",
+                                "hover:bg-site-text/10 transition-colors duration-300",
+                                "focus:bg-site-text/10",
                               )}
                             >
-                              <div className="text-brand-milk flex flex-col gap-4">
+                              <div className="text-site-text flex flex-col gap-4">
                                 <span className="text-base font-semibold">
                                   {child.label}
                                 </span>
-                                <p className="text-brand-neutral text-sm">
+                                <p className="text-site-muted text-sm">
                                   {child.description}
                                 </p>
                               </div>
@@ -227,6 +235,7 @@ export function DesktopNavigation({
             })}
           </NavigationMenuList>
         </NavigationMenu>
+        <SiteThemeToggle className="ml-2 self-center" />
       </div>
     </MotionConfig>
   );

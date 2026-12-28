@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, useWatch, type FieldPath, type UseFormRegister } from "react-hook-form";
+import {
+  useForm,
+  useWatch,
+  type FieldPath,
+  type UseFormRegister,
+} from "react-hook-form";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -21,10 +26,10 @@ const rowClass =
   "flex flex-col gap-2 md:flex-row md:flex-wrap md:items-baseline md:gap-x-4";
 
 const inputClass = cn(
-  "ym-disable-keys min-w-0 flex-1 caret-brand-green bg-transparent px-0 font-medium text-brand-green tracking-wide",
-  "placeholder:text-brand-muted placeholder:font-medium outline-none transition-colors focus:border-brand-milk placeholder:font-medium",
+  "ym-disable-keys min-w-0 flex-1 caret-site-field bg-transparent px-0 font-medium text-site-field tracking-wide",
+  "placeholder:text-site-subtle placeholder:font-medium outline-none transition-colors focus:border-site-text site-light:focus:border-site-field placeholder:font-medium",
   "aria-invalid:border-destructive focus-visible:outline-0",
-  "autofill:shadow-[inset_0_0_0px_1000px_#000000] autofill:[-webkit-text-fill-color:#40b873]",
+  "autofill:shadow-[inset_0_0_0px_1000px_var(--site-bg)] autofill:[-webkit-text-fill-color:var(--site-field)]",
 );
 
 const fieldLabels = {
@@ -64,7 +69,7 @@ function ContactRadioChips<T extends string>({
       <legend
         className={cn(
           "text-base font-medium sm:text-lg",
-          error ? "text-destructive" : "text-brand-milk",
+          error ? "text-destructive" : "text-site-text",
         )}
       >
         {label}{" "}
@@ -83,11 +88,14 @@ function ContactRadioChips<T extends string>({
             />
             <span
               className={cn(
-                "text-brand-milk flex min-h-11 items-center justify-center rounded-lg border border-none bg-neutral-900 px-5 py-2.5 text-center text-sm font-semibold tracking-wide",
-                "transition-colors duration-150 hover:bg-neutral-800",
-                "peer-checked:border-brand-milk peer-checked:bg-brand-milk peer-checked:text-brand-black",
-                "peer-focus-visible:outline-brand-milk peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3",
-                selected === item.value && "hover:bg-brand-milk/80 shadow-sm",
+                "text-site-text bg-site-surface flex min-h-11 items-center justify-center rounded-lg border border-none px-5 py-2.5 text-center text-sm font-semibold tracking-wide",
+                "hover:bg-site-raised transition-colors duration-150",
+                "peer-checked:border-site-text peer-checked:bg-site-text peer-checked:text-site-bg",
+                "peer-focus-visible:outline-site-text peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3",
+                selected === item.value && "hover:bg-site-text/80 shadow-sm",
+                selected === item.value &&
+                  "site-light:hover:bg-brand-black/80 site-light:hover:text-brand-milk",
+                "site-light:bg-white",
               )}
             >
               {item.label}
@@ -163,20 +171,18 @@ export function ContactsForm({ categories }: Props) {
     return (
       <div
         role="status"
-        className="ym-hide-content ym-disable-clickmap text-brand-milk space-y-5 rounded-xl border border-white/20 p-6"
+        className="ym-hide-content ym-disable-clickmap text-site-text site-light:border-site-border space-y-5 rounded-xl border border-white/20 p-6"
       >
         <h3 className="font-display text-xl font-semibold uppercase">
           Спасибо за обращение!
         </h3>
-        <p className="text-brand-neutral">
+        <p className="text-site-muted">
           Заявка получена. Мы свяжемся с вами выбранным способом.
         </p>
         {sentCode && (
-          <p className="text-brand-neutral text-sm">
+          <p className="text-site-muted text-sm">
             Номер вашей заявки:{" "}
-            <strong className="text-brand-milk font-semibold">
-              {sentCode}
-            </strong>
+            <strong className="text-site-text font-semibold">{sentCode}</strong>
           </p>
         )}
         <button
@@ -186,8 +192,8 @@ export function ContactsForm({ categories }: Props) {
             setSentCode(null);
           }}
           className={cn(
-            "bg-brand-milk text-brand-black flex h-12 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium",
-            "hover:bg-brand-milk/90 transition-colors duration-300",
+            "bg-site-text text-site-bg flex h-12 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium",
+            "hover:bg-site-text/90 transition-colors duration-300",
           )}
         >
           Отправить ещё одну заявку
@@ -199,7 +205,7 @@ export function ContactsForm({ categories }: Props) {
 
   return (
     <form
-      className="ym-hide-content ym-disable-submit ym-disable-clickmap text-brand-milk flex w-full max-w-2xl flex-col gap-y-8"
+      className="ym-hide-content ym-disable-submit ym-disable-clickmap text-site-text flex w-full max-w-2xl flex-col gap-y-8"
       onSubmit={submit}
       noValidate
     >
@@ -209,7 +215,7 @@ export function ContactsForm({ categories }: Props) {
             htmlFor="contact-name"
             className={cn(
               "text-base font-medium sm:text-lg",
-              errors.name ? "text-destructive" : "text-brand-milk",
+              errors.name ? "text-destructive" : "text-site-text",
             )}
           >
             {fieldLabels.name}
@@ -251,7 +257,7 @@ export function ContactsForm({ categories }: Props) {
           htmlFor="contact-message"
           className={cn(
             "block text-base font-medium sm:text-lg",
-            errors.message ? "text-destructive" : "text-brand-milk",
+            errors.message ? "text-destructive" : "text-site-text",
           )}
         >
           {fieldLabels.contact}
@@ -292,7 +298,7 @@ export function ContactsForm({ categories }: Props) {
             htmlFor="contact-email"
             className={cn(
               "text-base font-medium sm:text-lg",
-              errors.email ? "text-destructive" : "text-brand-milk",
+              errors.email ? "text-destructive" : "text-site-text",
             )}
           >
             {fieldLabels.mail}
@@ -323,7 +329,7 @@ export function ContactsForm({ categories }: Props) {
             htmlFor="contact-phone"
             className={cn(
               "text-base font-medium sm:text-lg",
-              errors.phone ? "text-destructive" : "text-brand-milk",
+              errors.phone ? "text-destructive" : "text-site-text",
             )}
           >
             {fieldLabels.phone}
@@ -368,7 +374,7 @@ export function ContactsForm({ categories }: Props) {
         <label
           className={cn(
             "flex items-start gap-3 text-sm leading-relaxed",
-            errors.consent ? "text-destructive" : "text-brand-neutral",
+            errors.consent ? "text-destructive" : "text-site-muted",
           )}
         >
           <input
@@ -376,21 +382,21 @@ export function ContactsForm({ categories }: Props) {
             {...register("consent")}
             className="ym-disable-keys accent-brand-terracota-accent mt-1 size-4 shrink-0"
           />
-          <span className="text-brand-muted leading-tight font-medium">
+          <span className="text-site-subtle leading-tight font-medium">
             Даю согласие на обработку персональных данных для ответа на
-            обращение. Ознакомиться с {" "}
+            обращение. Ознакомиться с{" "}
             <Link
               href="/policies/consent"
-              className="hover:text-brand-milk/80 text-brand-milk"
+              className="hover:text-site-text/80 text-site-text"
               target="_blank"
               rel="noopener noreferrer"
             >
               текстом согласия
-            </Link>
-            {" "}и{" "}
+            </Link>{" "}
+            и{" "}
             <Link
               href="/policies/privacy"
-              className="hover:text-brand-milk/80 text-brand-milk"
+              className="hover:text-site-text/80 text-site-text"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -412,8 +418,8 @@ export function ContactsForm({ categories }: Props) {
         disabled={isSubmitting || !categories.length}
         className={cn(
           "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-medium",
-          "bg-brand-milk text-brand-black transition-opacity hover:opacity-90",
-          "focus-visible:outline-brand-milk focus-visible:outline-2 focus-visible:outline-offset-4",
+          "bg-site-text text-site-bg transition-opacity hover:opacity-90",
+          "focus-visible:outline-site-text focus-visible:outline-2 focus-visible:outline-offset-4",
           "disabled:cursor-not-allowed disabled:opacity-50",
           "lg:w-fit",
         )}

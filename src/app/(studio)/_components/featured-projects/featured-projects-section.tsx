@@ -21,14 +21,14 @@ export async function FeaturedProjectsSection() {
             <h2
               id="featured-projects-title"
               className={cn(
-                "font-display text-brand-milk text-3xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
+                "font-display text-site-text text-3xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
                 "lg:text-4xl",
                 "xl:text-6xl",
               )}
             >
               Последние проекты
             </h2>
-            <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
+            <p className={cn("text-site-muted text-xl", "lg:text-2xl")}>
               Разрабатываем индивидуальные проекты, предлагаем готовые решения и
               создаём понятные инструменты для самостоятельной работы с
               интерьером.

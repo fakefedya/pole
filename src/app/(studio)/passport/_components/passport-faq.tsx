@@ -20,20 +20,20 @@ export function PassportFaq({ items }: Props) {
         <SiteReveal
           delayMs={50 * (index + 1)}
           key={item.question}
-          className="border-brand-milk/15! not-last:border-b"
+          className="border-site-border! not-last:border-b"
         >
           <AccordionItem key={item.question} value={`faq-${index}`}>
             <AccordionTrigger
               className={cn(
-                "text-brand-milk px-0 py-4 text-lg font-medium",
-                "hover:text-brand-neutral duration-300 hover:no-underline",
+                "text-site-text px-0 py-4 text-lg font-medium",
+                "hover:text-site-muted duration-300 hover:no-underline",
               )}
             >
               {item.question}
             </AccordionTrigger>
 
             <AccordionContent>
-              <p className="text-brand-muted pb-8 text-base">{item.answer}</p>
+              <p className="text-site-subtle pb-8 text-base">{item.answer}</p>
             </AccordionContent>
           </AccordionItem>
         </SiteReveal>

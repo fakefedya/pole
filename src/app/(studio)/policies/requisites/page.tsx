@@ -29,17 +29,17 @@ function DetailsGroup({
     <section>
       <div
         className={cn(
-          "border-brand-milk/15 grid grid-cols-12 gap-x-4 gap-y-8 py-8",
+          "border-site-border grid grid-cols-12 gap-x-4 gap-y-8 py-8",
           "lg:py-16",
         )}
       >
         <div className={cn("col-span-12 gap-x-4 gap-y-8", "lg:col-span-6")}>
           <h2
             className={cn(
-              "text-brand-milk font-display text-xl font-medium uppercase",
+              "text-site-text font-display text-xl font-medium uppercase",
             )}
           >
-            <span className="text-brand-terracota-accent">{index}.</span>{" "}
+            <span className="text-site-accent">{index}.</span>{" "}
             {title}
           </h2>
         </div>
@@ -54,10 +54,10 @@ function DetailsGroup({
               key={label}
               className={cn("flex flex-col gap-x-4", "sm:grid sm:grid-cols-5")}
             >
-              <dt className="text-brand-muted text-base font-medium sm:col-span-2">
+              <dt className="text-site-subtle text-base font-medium sm:col-span-2">
                 {label}
               </dt>
-              <dd className="text-brand-milk text-base font-medium wrap-break-word sm:col-span-3 lg:text-lg">
+              <dd className="text-site-text text-base font-medium wrap-break-word sm:col-span-3 lg:text-lg">
                 {value ?? "Уточняется"}
               </dd>
             </div>
@@ -107,14 +107,14 @@ async function RequisitesContent() {
             <h1
               id="requisites-page-title"
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
                 "lg:text-4xl",
                 "xl:text-6xl",
               )}
             >
               Реквизиты
             </h1>
-            <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
+            <p className={cn("text-site-muted text-xl", "lg:text-2xl")}>
               Информация об индивидуальном предпринимателе, от имени которого
               работает STUDIO POLE.
             </p>

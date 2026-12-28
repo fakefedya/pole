@@ -22,13 +22,13 @@ export function PassportCaseStudy() {
             <h2
               id="passport-case-title"
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                 "lg:text-4xl",
               )}
             >
               {caseStudy.title}
             </h2>
-            <p className="text-brand-neutral text-lg leading-relaxed">
+            <p className="text-site-muted text-lg leading-relaxed">
               {caseStudy.description}
             </p>
           </SiteReveal>
@@ -41,7 +41,7 @@ export function PassportCaseStudy() {
               )}
             >
               <SiteReveal>
-                <h3 className="text-brand-milk font-display text-xl font-medium">
+                <h3 className="text-site-text font-display text-xl font-medium">
                   {caseStudy.referencesTitle}
                 </h3>
               </SiteReveal>
@@ -51,7 +51,7 @@ export function PassportCaseStudy() {
                     key={reference.image.objectKey}
                     delayMs={50 * (index + 1)}
                     className={cn(
-                      "col-span-12 rounded-2xl bg-neutral-900",
+                      "bg-site-surface col-span-12 rounded-2xl",
                       "md:col-span-6",
                       "xl:col-span-4",
                     )}
@@ -69,10 +69,10 @@ export function PassportCaseStudy() {
                       </div>
 
                       <figcaption className="flex flex-col gap-y-4 p-5">
-                        <strong className="text-brand-milk font-display text-lg font-medium">
+                        <strong className="text-site-text font-display text-lg font-medium">
                           {reference.title}
                         </strong>
-                        <p className="text-brand-neutral text-base lg:text-sm">
+                        <p className="text-site-muted text-base lg:text-sm">
                           {reference.description}
                         </p>
                       </figcaption>
@@ -81,9 +81,19 @@ export function PassportCaseStudy() {
                 ))}
               </div>
               <SiteReveal delayMs={50 * caseStudy.references.length}>
-                <div className="text-brand-milk bg-brand-terracota/30 mt-4 flex items-center gap-5 rounded-2xl p-1 py-4 pr-5">
-                  <Heart size={20} className="ml-4 shrink-0" />
-                  <p className="text-sm">{caseStudy.conclusion}</p>
+                <div
+                  className={cn(
+                    "text-site-text bg-brand-terracota/30 mt-4 flex items-center gap-5 rounded-2xl p-1 py-4 pr-5",
+                    "site-light:bg-brand-terracota/90",
+                  )}
+                >
+                  <Heart
+                    size={20}
+                    className="site-light:text-brand-milk ml-4 shrink-0"
+                  />
+                  <p className="site-light:text-brand-milk text-sm">
+                    {caseStudy.conclusion}
+                  </p>
                 </div>
               </SiteReveal>
             </div>
@@ -108,7 +118,7 @@ export function PassportCaseStudy() {
               )}
             >
               <SiteReveal>
-                <h3 className="text-brand-milk font-display text-xl font-medium">
+                <h3 className="text-site-text font-display text-xl font-medium">
                   {caseStudy.resultTitle}
                 </h3>
               </SiteReveal>
@@ -116,7 +126,7 @@ export function PassportCaseStudy() {
                 delayMs={50 * (caseStudy.references.length + 1)}
                 className="col-span-4"
               >
-                <figure className="rounded-2xl bg-neutral-900">
+                <figure className="bg-site-surface rounded-2xl">
                   <div
                     className={cn(
                       "relative m-2 aspect-3/4 items-center overflow-hidden rounded-xl",
@@ -133,10 +143,10 @@ export function PassportCaseStudy() {
                     </div>
                   </div>
                   <figcaption className="flex flex-col gap-y-4 p-5">
-                    <strong className="text-brand-milk font-display text-lg">
+                    <strong className="text-site-text font-display text-lg">
                       {caseStudy.result.title}
                     </strong>
-                    <p className="text-brand-neutral">
+                    <p className="text-site-muted">
                       {caseStudy.result.description}
                     </p>
                   </figcaption>

@@ -32,14 +32,14 @@ export function LegalDocument({ title, lead, sections, related, extraAction }: P
             <h1
               id="legal-page-title"
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
                 "lg:text-4xl",
                 "xl:text-6xl",
               )}
             >
               {title}
             </h1>
-            <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
+            <p className={cn("text-site-muted text-xl", "lg:text-2xl")}>
               {lead}
             </p>
           </SiteReveal>
@@ -49,7 +49,7 @@ export function LegalDocument({ title, lead, sections, related, extraAction }: P
                 key={section.title}
                 aria-labelledby={`legal-section-${index}`}
                 className={cn(
-                  "border-brand-milk/15 grid grid-cols-12 gap-x-4 gap-y-8 border-b py-8",
+                  "border-site-border grid grid-cols-12 gap-x-4 gap-y-8 border-b py-8",
                   "lg:py-16",
                 )}
               >
@@ -60,10 +60,10 @@ export function LegalDocument({ title, lead, sections, related, extraAction }: P
                   <h2
                     id={`legal-section-${index}`}
                     className={cn(
-                      "text-brand-milk font-display text-xl font-medium uppercase",
+                      "text-site-text font-display text-xl font-medium uppercase",
                     )}
                   >
-                    <span className="text-brand-terracota-accent">
+                    <span className="text-site-accent">
                       {index + 1}.
                     </span>{" "}
                     {section.title}
@@ -72,13 +72,13 @@ export function LegalDocument({ title, lead, sections, related, extraAction }: P
 
                 <SiteReveal
                   delayMs={250}
-                  className="text-brand-neutral col-span-12 flex min-w-0 flex-col gap-x-4 gap-y-8 text-base leading-relaxed lg:col-span-6 lg:col-start-8 lg:text-lg"
+                  className="text-site-muted col-span-12 flex min-w-0 flex-col gap-x-4 gap-y-8 text-base leading-relaxed lg:col-span-6 lg:col-start-8 lg:text-lg"
                 >
                   {section.paragraphs?.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                   {section.items && (
-                    <ul className="marker:text-brand-terracota-accent list-disc space-y-3 pl-5">
+                    <ul className="marker:text-site-accent list-disc space-y-3 pl-5">
                       {section.items.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -98,7 +98,7 @@ export function LegalDocument({ title, lead, sections, related, extraAction }: P
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="border-brand-milk/20 text-brand-milk hover:border-brand-terracota-accent focus-visible:outline-brand-milk inline-flex min-h-11 items-center rounded-full border px-5 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="border-site-text/20 text-site-text hover:border-brand-terracota-accent focus-visible:outline-site-text inline-flex min-h-11 items-center rounded-full border px-5 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   {item.label}
                 </Link>

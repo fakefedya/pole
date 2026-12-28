@@ -14,13 +14,13 @@ export function MaterialPrice({
     <p
       className={cn(
         "mt-auto flex min-h-8 items-end gap-x-3 py-4 font-semibold",
-        unavailable ? "text-brand-muted" : "text-2xl text-orange-500",
+        unavailable ? "text-site-subtle" : "text-2xl text-site-price",
         className,
       )}
     >
       {materialPriceLabel(material)}
       {!unavailable && material.previousPriceMinor !== null && (
-        <span className="text-brand-terracota-accent/80 text-lg line-through">
+        <span className="text-site-accent/80 text-lg line-through">
           {formatMaterialPrice(material.previousPriceMinor)}
         </span>
       )}

@@ -53,3 +53,12 @@
   margin: 0;
   transition: background-color 300ms;
 }
+
+:global(html[data-site-theme][data-theme="light"]) .swiper {
+  --swiper-pagination-bullet-inactive-color: var(--site-text);
+  --swiper-pagination-bullet-inactive-opacity: 0.65;
+}
+
+:global(html[data-site-theme][data-theme="light"]) .swiper :global(.swiper-pagination-bullet) {
+  box-shadow: 0 0 0 1px var(--site-bg);
+}

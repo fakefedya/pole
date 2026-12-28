@@ -14,7 +14,7 @@ export function MaterialsPage() {
   return (
     <>
       <MaterialsHero />
-      <Suspense fallback={<p className="text-brand-neutral p-10" role="status">Загружаем материалы…</p>}>
+      <Suspense fallback={<p className="text-site-muted p-10" role="status">Загружаем материалы…</p>}>
         <MaterialsCatalog />
       </Suspense>
       <MaterialsHow />

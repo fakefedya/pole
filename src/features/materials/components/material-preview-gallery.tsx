@@ -13,7 +13,7 @@ import styles from "./material-preview-gallery.module.css";
 
 function PreviewImage({ image }: { image: MaterialPreview }) {
   return (
-    <div className="relative aspect-2/3 w-full overflow-hidden rounded-xl bg-neutral-900 sm:aspect-video">
+    <div className="relative aspect-2/3 w-full overflow-hidden rounded-xl bg-site-surface sm:aspect-video">
       <Image
         src={image.url}
         alt={image.alt}
@@ -41,7 +41,7 @@ export function MaterialPreviewGallery({
       <h2
         id="material-previews-title"
         className={cn(
-          "font-display text-brand-milk text-xl leading-[1.2] font-semibold uppercase",
+          "font-display text-site-text text-xl leading-[1.2] font-semibold uppercase",
           "lg:text-3xl",
         )}
       >

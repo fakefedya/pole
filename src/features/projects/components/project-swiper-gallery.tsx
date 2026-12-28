@@ -193,10 +193,10 @@ function ProjectSwiperInstance({
 
   if (total === 0) {
     return (
-      <section className="bg-brand-black text-brand-milk fixed inset-0 flex items-center justify-center px-6">
+      <section className="bg-site-bg text-site-text fixed inset-0 flex items-center justify-center px-6">
         <div className="text-center">
           <h1 className="font-display text-5xl uppercase">Проекты</h1>
-          <p className="text-brand-milk/70 mt-4">
+          <p className="text-site-text/70 mt-4">
             Опубликованных проектов пока нет.
           </p>
         </div>

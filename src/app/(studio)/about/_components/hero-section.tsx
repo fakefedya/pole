@@ -43,7 +43,7 @@ export function HeroSection() {
               <SiteReveal>
                 <h1
                   className={cn(
-                    "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                    "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                     "lg:text-4xl",
                     "xl:text-6xl",
                   )}
@@ -53,9 +53,7 @@ export function HeroSection() {
               </SiteReveal>
               {sectionDescription.subtitle.map((el, index) => (
                 <SiteReveal delayMs={index * 100} key={el}>
-                  <p
-                    className={cn("text-brand-neutral text-xl", "lg:text-2xl")}
-                  >
+                  <p className={cn("text-site-muted text-xl", "lg:text-2xl")}>
                     {el}
                   </p>
                 </SiteReveal>
@@ -64,17 +62,18 @@ export function HeroSection() {
                 <SiteReveal delayMs={400}>
                   <div
                     className={cn(
-                      "flex max-w-80 items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
+                      "bg-site-surface flex max-w-80 items-center gap-5 rounded-lg p-1 py-3 pr-5",
                       "lg:max-w-sm",
+                      "site-light:bg-[#e8e6e1]",
                     )}
                   >
                     <GraduationCap
                       size={20}
-                      className="text-brand-milk ml-4 shrink-0"
+                      className="text-site-text ml-4 shrink-0"
                     />
                     <div className="flex flex-col gap-y-2 text-sm">
-                      <span className="text-brand-milk font-bold">СПбГАСУ</span>
-                      <span className="text-brand-muted font-medium">
+                      <span className="text-site-text font-bold">СПбГАСУ</span>
+                      <span className="text-site-subtle font-medium">
                         Высшее образование
                       </span>
                     </div>
@@ -83,19 +82,20 @@ export function HeroSection() {
                 <SiteReveal delayMs={500}>
                   <div
                     className={cn(
-                      "flex max-w-80 items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
+                      "bg-site-surface flex max-w-80 items-center gap-5 rounded-lg p-1 py-3 pr-5",
                       "lg:max-w-sm",
+                      "site-light:bg-[#e8e6e1]",
                     )}
                   >
                     <Certificate
                       size={20}
-                      className="text-brand-milk ml-4 shrink-0"
+                      className="text-site-text ml-4 shrink-0"
                     />
                     <div className="flex flex-col gap-y-2 text-sm">
-                      <span className="text-brand-milk font-bold">
+                      <span className="text-site-text font-bold">
                         marso.academy
                       </span>
-                      <span className="text-brand-muted font-medium">
+                      <span className="text-site-subtle font-medium">
                         Курсы повышения квалификации
                       </span>
                     </div>

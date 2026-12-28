@@ -4,5 +4,5 @@ import { PublicAnalytics } from "@/features/analytics/components/public-analytic
 export const metadata = rootMetadata;
 
 export default function LinksLayout({ children }: { children: React.ReactNode }) {
-  return <RootDocument><PublicAnalytics />{children}</RootDocument>;
+  return <RootDocument siteTheme><PublicAnalytics />{children}</RootDocument>;
 }

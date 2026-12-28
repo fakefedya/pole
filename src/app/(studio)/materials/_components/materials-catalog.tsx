@@ -19,7 +19,7 @@ export async function MaterialsCatalog() {
           >
             <h2
               className={cn(
-                "text-brand-milk font-display text-2xl font-medium",
+                "text-site-text font-display text-2xl font-medium",
                 "lg:text-3xl",
               )}
               id="materials-catalog-title"
@@ -32,7 +32,7 @@ export async function MaterialsCatalog() {
             delayMs={250}
             className={cn("grid grid-cols-12 gap-x-4 gap-y-8")}
           >
-            {materials.length === 0 && <p className="text-brand-neutral col-span-12">Материалы пока не опубликованы.</p>}
+            {materials.length === 0 && <p className="text-site-muted col-span-12">Материалы пока не опубликованы.</p>}
             {materials.map((material) => (
               <MaterialsCard key={material.slug} material={material} />
             ))}
