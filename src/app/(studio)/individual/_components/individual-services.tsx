@@ -22,29 +22,29 @@ export function IndividualServices({ prices }: Props) {
       <SiteContainer>
         <SiteReveal
           delayMs={150}
-          className={cn("grid grid-cols-12 gap-4 rounded-2xl bg-neutral-900")}
+          className={cn("bg-site-surface grid grid-cols-12 gap-4 rounded-2xl")}
         >
           {individualInformation.services.map((service) => (
             <article
               className={cn(
-                "border-brand-milk/15 col-span-12 border-b p-5",
+                "border-site-border col-span-12 border-b p-5",
                 "even:pl-6",
-                "lg:odd:border-brand-milk/15 lg:col-span-6 lg:border-b-0 lg:p-10 lg:odd:border-r lg:odd:pr-10",
+                "lg:odd:border-site-border lg:col-span-6 lg:border-b-0 lg:p-10 lg:odd:border-r lg:odd:pr-10",
               )}
               id={service.id}
               key={service.code}
             >
               <div className={cn("flex flex-col gap-y-8")}>
-                <header className="border-brand-milk/15 flex flex-col gap-y-4 border-b pb-8">
+                <header className="border-site-border flex flex-col gap-y-4 border-b pb-8">
                   <h2
                     className={cn(
-                      "text-brand-milk font-display text-xl font-semibold",
+                      "text-site-text font-display text-xl font-semibold",
                       "lg:text-3xl",
                     )}
                   >
                     {getPriceDefinition(service.code).title}
                   </h2>
-                  <p className="text-brand-neutral min-h-22 text-lg leading-relaxed">
+                  <p className="text-site-muted min-h-22 text-lg leading-relaxed">
                     {service.description}
                   </p>
                   <div className={cn("text-2xl font-semibold", "sm:text-3xl")}>
@@ -69,7 +69,7 @@ export function IndividualServices({ prices }: Props) {
                 <div className="flex flex-col gap-y-8">
                   <h3
                     className={cn(
-                      "text-brand-milk text-lg font-semibold",
+                      "text-site-text text-lg font-semibold",
                       "lg:text-xl",
                     )}
                   >
@@ -80,7 +80,7 @@ export function IndividualServices({ prices }: Props) {
                     {service.contents.map((item) => (
                       <li
                         className={cn(
-                          "text-brand-neutral relative pl-4 text-base",
+                          "text-site-muted relative pl-4 text-base",
                           "before:bg-brand-terracota-accent before:absolute before:top-1/2 before:left-0 before:h-1.5 before:w-1.5 before:-translate-y-1/2 before:rounded-full",
                           "lg:text-lg",
                         )}
@@ -99,19 +99,26 @@ export function IndividualServices({ prices }: Props) {
                   )}
 
                   {service.album && (
-                    <div className="border-brand-terracota-accent bg-brand-terracota/30 flex flex-col gap-y-4 rounded-2xl border p-5">
+                    <div
+                      className={cn(
+                        "border-brand-terracota-accent bg-brand-terracota/30 flex flex-col gap-y-4 rounded-2xl border p-5",
+                        "site-light:bg-brand-terracota",
+                      )}
+                    >
                       <h3
                         className={cn(
-                          "text-brand-milk font-display text-lg font-semibold",
+                          "text-site-text font-display text-lg font-semibold",
                           "lg:text-2xl",
+                          "site-light:text-brand-milk",
                         )}
                       >
                         {service.album.title}
                       </h3>
                       <p
                         className={cn(
-                          "text-brand-neutral text-base leading-relaxed",
+                          "text-site-muted text-base leading-relaxed",
                           "lg:text-lg",
+                          "site-light:text-brand-milk/80",
                         )}
                       >
                         {service.album.description}
@@ -123,6 +130,7 @@ export function IndividualServices({ prices }: Props) {
                             "flex h-12 items-center gap-2 px-5 text-sm",
                             "bg-brand-terracota-accent text-brand-milk",
                             "hover:bg-brand-terracota transition-colors duration-300",
+                            "site-light:bg-brand-milk site-light:text-site-text site-light:hover:bg-brand-milk/80",
                           )}
                           data-metrika-goal="sample_open"
                           data-metrika-item={service.code}

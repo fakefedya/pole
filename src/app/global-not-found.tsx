@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function GlobalNotFound() {
-  return <RootDocument><NotFound /></RootDocument>;
+  return <RootDocument siteTheme><NotFound /></RootDocument>;
 }

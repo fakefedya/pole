@@ -18,7 +18,7 @@ export function AuthorSection() {
           >
             <h2
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
                 "lg:text-4xl",
                 "xl:text-6xl",
               )}
@@ -49,47 +49,54 @@ export function AuthorSection() {
                   "lg:col-span-6 lg:col-start-8",
                 )}
               >
-                <Quote
-                  size={48}
-                  className="text-brand-neutral fill-brand-neutral"
-                />
-                <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
+                <Quote size={48} className="text-site-muted fill-site-muted" />
+                <p className={cn("text-site-muted text-xl", "lg:text-2xl")}>
                   Соединяю архитектурный подход с вниманием к повседневной
                   жизни: как вы двигаетесь по дому, где храните вещи и какой
                   свет нужен вечером.
                 </p>
                 <div className="flex flex-col gap-1">
-                  <p className="font-base text-brand-milk text-xl">
+                  <p className="font-base text-site-text text-xl">
                     — Полина Полевая, основатель студии POLE
                   </p>
                 </div>
 
                 <div className="mt-4 flex flex-col gap-8">
                   <div className="flex w-full flex-col gap-4">
-                    <div className="flex w-full max-w-sm items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5">
+                    <div
+                      className={cn(
+                        "bg-site-surface flex w-full max-w-sm items-center gap-5 rounded-lg p-1 py-3 pr-5",
+                        "site-light:bg-[#e8e6e1]",
+                      )}
+                    >
                       <GraduationCap
                         size={20}
-                        className="text-brand-milk ml-4 shrink-0"
+                        className="text-site-text ml-4 shrink-0"
                       />
                       <div className="flex flex-col gap-y-2 text-sm">
-                        <span className="text-brand-milk font-bold">
+                        <span className="text-site-text font-bold">
                           СПбГАСУ
                         </span>
-                        <span className="text-brand-muted font-medium">
+                        <span className="text-site-subtle font-medium">
                           Высшее образование
                         </span>
                       </div>
                     </div>
-                    <div className="flex w-full max-w-sm items-center gap-5 rounded-lg bg-neutral-900 p-1 py-2 pr-5">
+                    <div
+                      className={cn(
+                        "bg-site-surface flex w-full max-w-sm items-center gap-5 rounded-lg p-1 py-3 pr-5",
+                        "site-light:bg-[#e8e6e1]",
+                      )}
+                    >
                       <Certificate
                         size={20}
-                        className="text-brand-milk ml-4 shrink-0"
+                        className="text-site-text ml-4 shrink-0"
                       />
                       <div className="flex flex-col gap-y-2 text-sm">
-                        <span className="text-brand-milk font-bold">
+                        <span className="text-site-text font-bold">
                           marso.academy
                         </span>
-                        <span className="text-brand-muted font-medium">
+                        <span className="text-site-subtle font-medium">
                           Курсы повышения квалификации
                         </span>
                       </div>

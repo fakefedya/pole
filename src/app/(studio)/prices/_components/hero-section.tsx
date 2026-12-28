@@ -16,7 +16,7 @@ export function HeroSection() {
           >
             <h1
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
                 "lg:text-4xl",
                 "xl:text-6xl",
               )}
@@ -25,7 +25,7 @@ export function HeroSection() {
               <br />
               Ваш формат
             </h1>
-            <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
+            <p className={cn("text-site-muted text-xl", "lg:text-2xl")}>
               Индивидуальный проект, готовое решение или помощь с выбором.{" "}
               Сравните состав и стоимость — и выберите то, что нужно вам.
             </p>
@@ -38,11 +38,18 @@ export function HeroSection() {
                 <SiteReveal delayMs={150 * (index + 1)} key={el.label}>
                   <Button
                     className={cn(
-                      "border-brand-milk/15 h-12 w-fit cursor-pointer border px-5 text-sm",
+                      "border-site-border h-12 w-fit cursor-pointer border px-5 text-sm",
                       "hover:border-brand-terracota-accent transition-colors duration-300",
+                      "site-light:bg-white site-light:border-transparent site-light:hover:border-brand-terracota/20 site-light:hover:bg-white",
                     )}
                     render={
-                      <a className="flex items-center gap-2" href={anchorLink}>
+                      <a
+                        className={cn(
+                          "flex items-center gap-2",
+                          "site-light:text-site-text",
+                        )}
+                        href={anchorLink}
+                      >
                         {el.label} <ArrowDown size={16} />
                       </a>
                     }
@@ -52,7 +59,7 @@ export function HeroSection() {
               );
             })}
           </div>
-          <div className="bg-brand-milk/15 mt-20 block h-px w-full"></div>
+          <div className="bg-site-text/15 mt-20 block h-px w-full"></div>
         </div>
       </SiteContainer>
     </SiteSection>

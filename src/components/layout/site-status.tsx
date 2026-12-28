@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const statusPrimaryActionClass =
-  "inline-flex min-h-12 items-center justify-center rounded-full bg-brand-milk px-7 py-3 text-sm font-semibold text-brand-charcoal transition-colors hover:bg-brand-neutral focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-milk";
+  "inline-flex min-h-12 items-center justify-center rounded-full bg-site-text px-7 py-3 text-sm font-semibold text-site-action-text transition-colors hover:bg-site-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-site-text";
 
 type SiteStatusProps = {
   code: "404" | "500";
@@ -23,16 +23,16 @@ export function SiteStatus({
   return (
     <section
       aria-labelledby="site-status-title"
-      className="bg-brand-black text-brand-milk relative isolate flex min-h-dvh flex-col justify-center overflow-hidden px-5 py-24 lg:px-10"
+      className="bg-site-bg text-site-text relative isolate flex min-h-dvh flex-col justify-center overflow-hidden px-5 py-24 lg:px-10"
     >
       <div
         aria-hidden="true"
-        className="bg-brand-milk/15 pointer-events-none absolute inset-x-0 top-0 h-px"
+        className="bg-site-text/15 pointer-events-none absolute inset-x-0 top-0 h-px"
       />
       <div className="max-w-site mx-auto flex w-full flex-col items-start">
         <p
           aria-hidden="true"
-          className="font-display text-brand-terracota-accent text-[clamp(7rem,26vw,22rem)] leading-[0.85] font-semibold select-none"
+          className="font-display text-site-accent text-[clamp(7rem,26vw,22rem)] leading-[0.85] font-semibold select-none"
         >
           {code}
         </p>
@@ -43,7 +43,7 @@ export function SiteStatus({
           >
             {title}
           </h1>
-          <p className="text-brand-muted mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
+          <p className="text-site-subtle mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
             {description}
           </p>
           {(primaryAction || showHomeLink) && (
@@ -52,7 +52,7 @@ export function SiteStatus({
               {showHomeLink && (
                 <Link
                   href="/"
-                  className="border-brand-milk/35 text-brand-milk hover:border-brand-milk hover:bg-brand-milk/10 focus-visible:outline-brand-milk inline-flex min-h-12 items-center justify-center rounded-full border px-7 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="border-site-text/35 text-site-text hover:border-site-text hover:bg-site-text/10 focus-visible:outline-site-text inline-flex min-h-12 items-center justify-center rounded-full border px-7 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   На главную
                 </Link>
@@ -61,7 +61,7 @@ export function SiteStatus({
           )}
         </div>
       </div>
-      <div className="text-brand-neutral/65 pointer-events-none absolute right-5 bottom-5 text-[0.7rem] tracking-[0.2em] uppercase lg:right-10 lg:bottom-10">
+      <div className="text-site-muted/65 pointer-events-none absolute right-5 bottom-5 text-[0.7rem] tracking-[0.2em] uppercase lg:right-10 lg:bottom-10">
         <Image
           src="/brand/logo-icon.png"
           alt="STUDIO POLE"

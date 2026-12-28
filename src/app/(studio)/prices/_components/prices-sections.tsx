@@ -34,7 +34,7 @@ export async function PricesSections() {
                 <SiteReveal>
                   <h2
                     className={cn(
-                      "text-brand-milk font-display text-2xl font-semibold",
+                      "text-site-text font-display text-2xl font-semibold",
                       "lg:text-3xl",
                     )}
                   >
@@ -42,13 +42,13 @@ export async function PricesSections() {
                   </h2>
                 </SiteReveal>
                 <SiteReveal>
-                  <p className="text-brand-neutral text-lg leading-relaxed">
+                  <p className="text-site-muted text-lg leading-relaxed">
                     {section.description}
                   </p>
                 </SiteReveal>
                 {"result" in section && section.result && (
                   <SiteReveal>
-                    <p className="border-brand-terracota-accent text-brand-neutral mt-4 border-l-2 pl-5 text-base">
+                    <p className="border-brand-terracota-accent text-site-muted mt-4 border-l-2 pl-5 text-base">
                       {section.result}
                     </p>
                   </SiteReveal>
@@ -77,22 +77,25 @@ export async function PricesSections() {
                   <SiteReveal delayMs={150}>
                     <div
                       className={cn(
-                        "flex flex-col gap-y-8 rounded-2xl bg-neutral-900 p-5",
+                        "bg-site-surface flex flex-col gap-y-8 rounded-2xl p-5",
                         "lg:p-10",
                       )}
                     >
-                      <p className="text-brand-milk text-xl font-medium">
+                      <p className="text-site-text text-xl font-medium">
                         Цена в карточке
                       </p>
-                      <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-3 pr-5">
+                      <div
+                        className={cn(
+                          "bg-site-raised mt-4 flex items-center gap-5 rounded-lg p-1 py-3 pr-5",
+                          "site-light:bg-neutral-100",
+                        )}
+                      >
                         <SquareText
                           size={20}
-                          className="text-brand-milk ml-4 shrink-0"
+                          className="text-site-text ml-4 shrink-0"
                         />
                         <p
-                          className={cn(
-                            "text-brand-neutral text-sm font-medium",
-                          )}
+                          className={cn("text-site-muted text-sm font-medium")}
                         >
                           Стоимость зависит от выбранного материала.
                           Ознакомиться с составом материалов можно в каталоге.
@@ -104,7 +107,7 @@ export async function PricesSections() {
                   <SiteReveal
                     delayMs={150}
                     className={cn(
-                      "flex flex-col gap-y-8 divide-y divide-white/15 rounded-2xl bg-neutral-900 p-5",
+                      "site-light:divide-site-border bg-site-surface flex flex-col gap-y-8 divide-y divide-white/15 rounded-2xl p-5",
                       "lg:p-10",
                     )}
                   >
@@ -124,7 +127,7 @@ export async function PricesSections() {
                             "last:pb-0",
                           )}
                         >
-                          <h3 className="text-brand-milk font-display text-xl font-medium">
+                          <h3 className="text-site-text font-display text-xl font-medium">
                             {"heading" in row && row.heading
                               ? row.heading
                               : definition.title}
@@ -134,8 +137,8 @@ export async function PricesSections() {
                               "text-2xl font-semibold",
                               "sm:text-3xl",
                               amount === undefined
-                                ? "text-brand-neutral"
-                                : "text-orange-500",
+                                ? "text-site-muted"
+                                : "text-site-price",
                             )}
                           >
                             {amount === undefined
@@ -143,15 +146,20 @@ export async function PricesSections() {
                               : formatPrice(amount, definition.unit)}
                           </p>
                           {"note" in row && row.note && (
-                            <div className="mt-4 flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-3 pr-5">
+                            <div
+                              className={cn(
+                                "bg-site-raised mt-4 flex items-center gap-5 rounded-lg p-1 py-3 pr-5",
+                                "site-light:bg-neutral-100",
+                              )}
+                            >
                               <SquareText
                                 size={20}
 
-                                className="text-brand-milk ml-4 shrink-0"
+                                className="text-site-text ml-4 shrink-0"
                               />
                               <p
                                 className={cn(
-                                  "text-brand-neutral text-sm font-medium",
+                                  "text-site-muted text-sm font-medium",
                                 )}
                               >
                                 {row.note}

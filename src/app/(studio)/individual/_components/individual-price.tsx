@@ -19,7 +19,7 @@ export function IndividualPrice({ code, prices }: Props) {
   return (
     <p
       className={cn(
-        amount === undefined ? "text-brand-muted" : "text-orange-500",
+        amount === undefined ? "text-site-subtle" : "text-site-price",
       )}
     >
       {amount === undefined

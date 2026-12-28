@@ -32,14 +32,14 @@ export function AboutSection() {
           >
             <h2
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold whitespace-pre-line uppercase",
                 "lg:text-4xl",
                 "xl:text-6xl",
               )}
             >
               {sectionDescription.title}
             </h2>
-            <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
+            <p className={cn("text-site-muted text-xl", "lg:text-2xl")}>
               {sectionDescription.subtitle}
             </p>
           </SiteReveal>

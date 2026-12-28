@@ -39,7 +39,7 @@ function ApproachContent({
     <div className={cn("flex flex-col gap-y-8")}>
       <Heading
         className={cn(
-          "text-brand-milk font-display text-lg font-medium lg:text-xl",
+          "text-site-text font-display text-lg font-medium lg:text-xl",
           !mobile && "text-xl",
         )}
       >
@@ -51,12 +51,12 @@ function ApproachContent({
           className={cn(
             "text-base leading-relaxed",
             mobile
-              ? "text-brand-muted"
-              : "text-brand-neutral text-lg xl:text-xl",
+              ? "text-site-subtle"
+              : "text-site-muted text-lg xl:text-xl",
           )}
         >
           {paragraph.title && (
-            <strong className="text-brand-milk mb-4 block font-medium">
+            <strong className="text-site-text mb-4 block font-medium">
               {paragraph.title}
             </strong>
           )}
@@ -148,7 +148,7 @@ function ApproachDesktop() {
           className="top-[clamp(1.5rem,10dvh,6rem)] flex flex-col gap-y-8 [@media(min-height:560px)]:sticky"
         >
           <SiteReveal>
-            <h2 className="text-brand-milk max-w-md text-lg leading-tight font-semibold lg:text-2xl">
+            <h2 className="text-site-text max-w-md text-lg leading-tight font-semibold lg:text-2xl">
               {sectionTitle}
             </h2>
           </SiteReveal>
@@ -164,11 +164,11 @@ function ApproachDesktop() {
                 aria-current={activeId === item.id ? "location" : undefined}
                 onClick={() => scrollToSection(item.id)}
                 className={cn(
-                  "font-display focus-visible:outline-brand-milk w-fit cursor-pointer rounded-sm text-left text-xl leading-tight font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none",
+                  "font-display focus-visible:outline-site-text w-fit cursor-pointer rounded-sm text-left text-xl leading-tight font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none",
                   "lg:text-2xl",
                   activeId === item.id
-                    ? "text-brand-milk"
-                    : "text-brand-muted hover:text-brand-milk",
+                    ? "text-site-text"
+                    : "text-site-subtle hover:text-site-text",
                 )}
               >
                 {item.label}
@@ -205,7 +205,7 @@ function ApproachMobile() {
   return (
     <div className="flex flex-col gap-y-8 lg:hidden">
       <SiteReveal>
-        <h2 className="font-display text-brand-milk text-2xl font-semibold">
+        <h2 className="font-display text-site-text text-2xl font-semibold">
           {sectionTitle}
         </h2>
       </SiteReveal>
@@ -214,13 +214,13 @@ function ApproachMobile() {
           <SiteReveal
             delayMs={50 * (index + 1)}
             key={item.id}
-            className="border-brand-milk/15! not-last:border-b"
+            className="border-site-border! not-last:border-b"
           >
             <AccordionItem key={item.id} value={item.id}>
               <AccordionTrigger
                 className={cn(
-                  "text-brand-milk px-0 py-4 text-lg font-medium",
-                  "hover:text-brand-neutral duration-300 hover:no-underline",
+                  "text-site-text px-0 py-4 text-lg font-medium",
+                  "hover:text-site-muted duration-300 hover:no-underline",
                 )}
               >
                 {item.label}

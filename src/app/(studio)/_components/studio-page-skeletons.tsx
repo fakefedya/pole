@@ -14,7 +14,7 @@ function Block({
     <Skeleton
       className={cn(
         "rounded-md motion-reduce:animate-none",
-        light ? "bg-brand-charcoal/15" : "bg-brand-milk/10",
+        light ? "bg-brand-charcoal/15" : "bg-site-text/10",
         className,
       )}
     />
@@ -45,15 +45,15 @@ function SectionHeading() {
 
 function PriceCard({ rows = 2 }: { rows?: number }) {
   return (
-    <div className="flex flex-col gap-8 rounded-lg bg-neutral-900 p-5 lg:p-10">
+    <div className="flex flex-col gap-8 rounded-lg bg-site-surface p-5 lg:p-10">
       {Array.from({ length: rows }, (_, index) => (
         <div
           key={index}
-          className="border-brand-milk/10 flex flex-col gap-4 border-b pb-6 last:border-0 last:pb-0"
+          className="border-site-text/10 flex flex-col gap-4 border-b pb-6 last:border-0 last:pb-0"
         >
           <Block className="h-6 w-3/5" />
           <Block className="h-9 w-2/5" />
-          <Block className="bg-brand-milk/5 h-16 w-full" />
+          <Block className="bg-site-text/5 h-16 w-full" />
         </div>
       ))}
     </div>
@@ -75,7 +75,7 @@ export function FeaturedProjectsSkeleton() {
             {[0, 1].map((index) => (
               <div
                 key={index}
-                className="overflow-hidden rounded-lg bg-neutral-900"
+                className="overflow-hidden rounded-lg bg-site-surface"
               >
                 <Block className="aspect-4/3 w-full rounded-none sm:aspect-3/2" />
                 <div className="flex flex-col gap-4 p-5 lg:p-8">
@@ -98,11 +98,11 @@ export function IndividualSectionsSkeleton() {
         <SiteContainer>
           <div
             aria-hidden="true"
-            className="grid grid-cols-1 gap-4 rounded-lg bg-neutral-900 lg:grid-cols-2"
+            className="grid grid-cols-1 gap-4 rounded-lg bg-site-surface lg:grid-cols-2"
           >
             {[0, 1].map((index) => (
               <div key={index} className="flex flex-col gap-8 p-5 lg:p-10">
-                <div className="border-brand-milk/10 flex flex-col gap-5 border-b pb-8">
+                <div className="border-site-text/10 flex flex-col gap-5 border-b pb-8">
                   <Block className="h-9 w-3/4" />
                   <Lines />
                   <Block className="h-9 w-2/5" />
@@ -125,7 +125,7 @@ export function IndividualSectionsSkeleton() {
               {[0, 1, 2, 3].map((index) => (
                 <div
                   key={index}
-                  className="overflow-hidden rounded-lg bg-neutral-900"
+                  className="overflow-hidden rounded-lg bg-site-surface"
                 >
                   <Block className="aspect-square w-full rounded-none" />
                   <div className="flex flex-col gap-4 p-5">
@@ -146,7 +146,7 @@ export function IndividualSectionsSkeleton() {
               {[0, 1].map((index) => (
                 <div
                   key={index}
-                  className="flex flex-col gap-5 rounded-lg bg-neutral-900 p-5 lg:p-10"
+                  className="flex flex-col gap-5 rounded-lg bg-site-surface p-5 lg:p-10"
                 >
                   <Block className="h-8 w-2/3" />
                   <Lines count={4} />
@@ -192,7 +192,7 @@ export function ReadySectionsSkeleton() {
     <SiteSection role="status" aria-label="Загружаем готовые решения">
       <SiteContainer className="pt-5 pb-32 lg:pt-10 lg:pb-48">
         <div aria-hidden="true" className="flex flex-col gap-12 lg:gap-24">
-          <div className="flex w-fit gap-2 rounded-full bg-neutral-900 p-1">
+          <div className="flex w-fit gap-2 rounded-full bg-site-surface p-1">
             <Block className="h-12 w-40 rounded-full lg:h-16 lg:w-56" />
             <Block className="h-12 w-40 rounded-full lg:h-16 lg:w-56" />
           </div>
@@ -205,7 +205,7 @@ export function ReadySectionsSkeleton() {
               {[0, 1].map((index) => (
                 <div
                   key={index}
-                  className="overflow-hidden rounded-md bg-neutral-900"
+                  className="overflow-hidden rounded-md bg-site-surface"
                 >
                   <Block className="aspect-3/2 w-full rounded-none" />
                   <div className="flex flex-col gap-4 p-5 lg:p-10">
@@ -230,7 +230,7 @@ export function ContactsInfoSkeleton() {
           aria-hidden="true"
           className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0"
         >
-          <div className="border-brand-milk/15 flex flex-col gap-8 border-b pb-10 lg:col-span-5 lg:border-r lg:border-b-0 lg:pr-20 lg:pb-0">
+          <div className="border-site-border flex flex-col gap-8 border-b pb-10 lg:col-span-5 lg:border-r lg:border-b-0 lg:pr-20 lg:pb-0">
             <Block className="h-9 w-48" />
             {[0, 1].map((index) => (
               <div key={index} className="flex flex-col gap-3">
@@ -277,7 +277,7 @@ export function ProjectsIndexSkeleton() {
       <div aria-hidden="true" className="relative min-h-dvh w-full">
         <Block className="bg-brand-milk/5 absolute inset-0 h-full w-full rounded-none" />
         <div className="absolute inset-x-0 top-0 px-5 pt-12 sm:px-9 lg:px-12">
-          <Block className="h-12 w-3/5 max-w-xl lg:h-20" />
+          <Block className="bg-brand-milk/10 h-12 w-3/5 max-w-xl lg:h-20" />
         </div>
         <Block className="bg-brand-milk/15 absolute top-1/2 left-5 h-7 w-24 -translate-y-1/2 sm:left-10" />
         <div className="absolute top-1/2 right-5 flex -translate-y-1/2 flex-col items-center gap-3 sm:right-8">
@@ -397,12 +397,12 @@ export function SiteHeaderSkeleton() {
       aria-hidden="true"
       className="pointer-events-none fixed bottom-0 left-1/2 z-50 w-fit -translate-x-1/2 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:pb-7.5"
     >
-      <div className="bg-brand-charcoal hidden items-center gap-2 rounded-full p-2 lg:flex">
+      <div className="bg-site-panel hidden items-center gap-2 rounded-full p-2 lg:flex">
         {[0, 1, 2, 3, 4].map((index) => (
           <Block key={index} className="h-10 w-24 rounded-full" />
         ))}
       </div>
-      <div className="bg-brand-charcoal rounded-full p-2 lg:hidden">
+      <div className="bg-site-panel rounded-full p-2 lg:hidden">
         <Block className="h-12 w-44 rounded-full" />
       </div>
     </div>

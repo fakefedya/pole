@@ -18,14 +18,14 @@ export function PassportProblems() {
           >
             <h2
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                 "lg:text-4xl",
               )}
               id="passport-problems-title"
             >
               {problems.title}
             </h2>
-            <p className="text-brand-neutral text-lg leading-relaxed">
+            <p className="text-site-muted text-lg leading-relaxed">
               {problems.description}
             </p>
           </SiteReveal>
@@ -39,18 +39,18 @@ export function PassportProblems() {
               <SiteReveal
                 delayMs={50 * (index + 1)}
                 key={item.title}
-                className={cn("border-brand-milk/15", "not-last:border-b")}
+                className={cn("border-site-border", "not-last:border-b")}
               >
                 <article className={cn("flex flex-col gap-4 pb-8")}>
                   <h3
                     className={cn(
-                      "text-brand-milk font-display text-lg font-medium",
+                      "text-site-text font-display text-lg font-medium",
                       "lg:text-xl",
                     )}
                   >
                     {item.title}
                   </h3>
-                  <p className="text-brand-neutral text-base">
+                  <p className="text-site-muted text-base">
                     {item.description}
                   </p>
                 </article>
@@ -60,12 +60,13 @@ export function PassportProblems() {
             <SiteReveal
               delayMs={problems.items.length * 50}
               className={cn(
-                "flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
+                "bg-site-surface flex w-full items-center gap-5 rounded-lg p-1 py-3 pr-5",
+                "site-light:bg-[#e8e6e1]",
               )}
             >
-              <HouseHeart size={20} className="text-brand-milk ml-4 shrink-0" />
+              <HouseHeart size={20} className="text-site-text ml-4 shrink-0" />
               <div className="flex flex-col gap-y-2 text-sm">
-                <span className="text-brand-neutral font-medium">
+                <span className="text-site-muted font-medium">
                   {problems.conclusion}
                 </span>
               </div>

@@ -10,6 +10,7 @@ export function ReadyComingSoon() {
         className={cn(
           "pointer-events-none absolute inset-0",
           "via-brand-black/80 to-brand-black bg-linear-to-b from-transparent",
+          "site-light:to-brand-milk site-light:via-brand-milk/80",
         )}
       />
       <div className="relative flex min-h-60 items-end justify-center pb-8">

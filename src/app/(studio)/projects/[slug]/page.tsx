@@ -23,7 +23,7 @@ const ctaInformation = {
     "Покажите, какие проекты вам близки, и расскажите о своём пространстве.",
   buttonText: "Обсудить проект",
   ctaBg: "bg-brand-charcoal",
-  sectionBg: "bg-brand-milk",
+  sectionBg: "bg-brand-milk site-light:bg-site-bg",
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -111,7 +111,7 @@ async function PublishedProject({ params }: Props) {
   };
 
   return (
-    <article className={cn("bg-brand-milk text-brand-charcoal")}>
+    <article className={cn("bg-brand-milk text-brand-charcoal site-light:bg-site-bg site-light:text-site-text")}>
       <JsonLd data={breadcrumbs} />
       <JsonLd data={projectStructuredData} />
       <SiteContainer className={cn("mx-auto gap-12", "lg:gap-20", "xl:gap-24")}>
@@ -120,7 +120,7 @@ async function PublishedProject({ params }: Props) {
             <Link
               href="/projects"
               className={cn(
-                "text-brand-muted flex w-fit items-center gap-x-2 pb-2 text-sm",
+                "text-brand-muted site-light:text-site-muted flex w-fit items-center gap-x-2 pb-2 text-sm",
                 "hover:text-brand-neutral transition-colors duration-300",
               )}
             >
@@ -141,7 +141,7 @@ async function PublishedProject({ params }: Props) {
             {project.summary && (
               <p
                 className={cn(
-                  "text-brand-muted max-w-full text-xl",
+                  "text-brand-muted site-light:text-site-muted max-w-full text-xl",
                   "lg:max-w-2/3 lg:text-2xl",
                 )}
               >
@@ -358,7 +358,7 @@ async function PublishedProject({ params }: Props) {
                     <SiteReveal key={block.id} delayMs={index * 100}>
                       <h3
                         className={cn(
-                          "font-display text-brand-muted pt-4 text-xl leading-snug first:pt-0",
+                          "font-display text-brand-muted site-light:text-site-muted pt-4 text-xl leading-snug first:pt-0",
                           "sm:text-2xl",
                           "lg:pt-6 lg:text-3xl",
                         )}
@@ -370,7 +370,7 @@ async function PublishedProject({ params }: Props) {
                     <SiteReveal key={block.id} delayMs={index * 100}>
                       <p
                         className={cn(
-                          "text-brand-muted text-lg leading-relaxed wrap-break-word whitespace-pre-line",
+                          "text-brand-muted site-light:text-site-muted text-lg leading-relaxed wrap-break-word whitespace-pre-line",
                           "lg:text-xl",
                         )}
                       >

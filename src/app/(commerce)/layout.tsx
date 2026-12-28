@@ -7,5 +7,5 @@ export const metadata = {
 };
 
 export default function CommerceLayout({ children }: { children: React.ReactNode }) {
-  return <RootDocument>{children}</RootDocument>;
+  return <RootDocument siteTheme>{children}</RootDocument>;
 }

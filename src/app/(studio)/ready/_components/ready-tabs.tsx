@@ -33,15 +33,15 @@ export function ReadyTabs({ interiors, capsules }: Props) {
           }}
         >
           <TabsList
-            className="min-h-fit bg-neutral-900"
+            className="min-h-fit bg-site-surface"
             aria-label="Формат готового решения"
           >
             <TabsTrigger
               className={cn(
-                "text-brand-milk/60 cursor-pointer p-3 text-base font-medium",
-                "data-active:bg-brand-terracota-accent data-active:text-brand-milk",
+                "text-site-text/60 site-light:text-site-muted cursor-pointer p-3 text-base font-medium",
+                "data-active:bg-brand-terracota-accent data-active:text-brand-milk site-light:data-active:text-brand-milk!",
                 "hover:data-active:text-brand-milk transition-colors duration-300",
-                "hover:text-brand-milk",
+                "hover:text-site-text",
                 "lg:px-10 lg:py-5 lg:text-xl",
               )}
               value="interiors"
@@ -50,10 +50,10 @@ export function ReadyTabs({ interiors, capsules }: Props) {
             </TabsTrigger>
             <TabsTrigger
               className={cn(
-                "text-brand-milk/60 cursor-pointer p-3 text-base font-medium",
-                "data-active:bg-brand-terracota-accent data-active:text-brand-milk",
+                "text-site-text/60 site-light:text-site-muted cursor-pointer p-3 text-base font-medium",
+                "data-active:bg-brand-terracota-accent data-active:text-brand-milk site-light:data-active:text-brand-milk!",
                 "hover:data-active:text-brand-milk transition-colors duration-300",
-                "hover:text-brand-milk",
+                "hover:text-site-text",
                 "lg:px-10 lg:py-5 lg:text-xl",
               )}
               value="capsules"

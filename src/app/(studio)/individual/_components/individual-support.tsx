@@ -23,14 +23,14 @@ export function IndividualSupport({ prices }: Props) {
           >
             <h2
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                 "lg:text-4xl",
               )}
               id="individual-support-title"
             >
               {support.title}
             </h2>
-            <p className="text-brand-neutral text-lg leading-relaxed">
+            <p className="text-site-muted text-lg leading-relaxed">
               {support.description}
             </p>
           </SiteReveal>
@@ -44,13 +44,13 @@ export function IndividualSupport({ prices }: Props) {
                 >
                   <article
                     className={cn(
-                      "flex h-full flex-col gap-y-4 rounded-2xl bg-neutral-900 p-5",
+                      "bg-site-surface flex h-full flex-col gap-y-4 rounded-2xl p-5",
                       "lg:p-10",
                     )}
                   >
                     <h3
                       className={cn(
-                        "text-brand-milk font-display text-xl font-semibold",
+                        "text-site-text font-display text-xl font-semibold",
                         "lg:text-3xl",
                       )}
                     >
@@ -63,25 +63,30 @@ export function IndividualSupport({ prices }: Props) {
                     </div>
                     {service.paragraphs.map((paragraph) => (
                       <p
-                        className="text-brand-neutral text-lg leading-relaxed"
+                        className="text-site-muted text-lg leading-relaxed"
                         key={paragraph}
                       >
                         {paragraph}
                       </p>
                     ))}
-                    <div className="mt-auto flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
+                    <div
+                      className={cn(
+                        "bg-site-raised mt-auto flex items-center gap-5 rounded-lg p-1 py-4 pr-5",
+                        "site-light:bg-neutral-100",
+                      )}
+                    >
                       <SquareText
                         size={24}
                         strokeWidth={1.4}
-                        className="text-brand-neutral ml-4 shrink-0"
+                        className="text-site-muted ml-4 shrink-0"
                       />
                       <div className="flex flex-col gap-y-2 text-sm">
                         {service.note.title && (
-                          <span className="text-brand-milk font-bold">
+                          <span className="text-site-text font-bold">
                             {service.note.title}
                           </span>
                         )}
-                        <p className={cn("text-brand-neutral text-sm")}>
+                        <p className={cn("text-site-muted text-sm")}>
                           {service.note.text}
                         </p>
                       </div>

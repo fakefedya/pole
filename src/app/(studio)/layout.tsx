@@ -21,7 +21,7 @@ export const metadata = rootMetadata;
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <RootDocument>
+    <RootDocument siteTheme>
       <JsonLd data={organizationStructuredData} />
       <JsonLd data={websiteStructuredData} />
       <PublicAnalytics />

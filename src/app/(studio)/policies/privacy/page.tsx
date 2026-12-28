@@ -92,7 +92,7 @@ export function PrivacyPolicyPage() {
       title="Политика обработки персональных данных"
       lead="Какие сведения мы получаем, для чего используем и как вы можете обратиться по вопросам обработки данных."
       sections={sections}
-      extraAction={<AnalyticsPreferences />}
+      extraAction={<AnalyticsPreferences className="site-light:text-site-text" />}
       related={[
         { label: "Согласие на обработку данных", href: "/policies/consent" },
         { label: "Реквизиты оператора", href: "/policies/requisites" },

@@ -3,8 +3,17 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant site-light (&:where(html[data-site-theme][data-theme="light"], html[data-site-theme][data-theme="light"] *));
 
-@theme inline {
+@theme static {
+  --color-brand-neutral-100: #f8f6f3;
+  --color-brand-neutral-300: #d7d1cb;
+  --color-brand-neutral-500: #615d58;
+  --color-brand-neutral-800: #232323;
+}
+
+
+@theme inline static {
   --color-brand-terracota: #954520;
   --color-brand-terracota-accent: #b1562a;
   --color-brand-charcoal: #232323;
@@ -28,6 +37,20 @@
   --color-dashboard-border: #222222;
   --color-dashboard-input: #181818;
   --color-dashboard-input-border: #373737;
+
+  --color-site-bg: var(--site-bg);
+  --color-site-text: var(--site-text);
+  --color-site-muted: var(--site-muted);
+  --color-site-subtle: var(--site-subtle);
+  --color-site-surface: var(--site-surface);
+  --color-site-raised: var(--site-raised);
+  --color-site-panel: var(--site-panel);
+  --color-site-border: var(--site-border);
+  --color-site-focus: var(--site-focus);
+  --color-site-field: var(--site-field);
+  --color-site-accent: var(--site-accent);
+  --color-site-price: var(--site-price);
+  --color-site-action-text: var(--site-action-text);
 
   --container-site: 100rem;
 
@@ -79,6 +102,21 @@ body {
 }
 
 :root {
+  /* Исходные цвета публичного сайта в тёмном режиме. */
+  --site-bg: var(--color-brand-black);
+  --site-text: var(--color-brand-milk);
+  --site-muted: var(--color-brand-neutral);
+  --site-subtle: var(--color-brand-muted);
+  --site-surface: var(--color-neutral-900);
+  --site-raised: var(--color-neutral-800);
+  --site-panel: var(--color-brand-charcoal);
+  --site-border: color-mix(in oklab, var(--color-brand-milk) 15%, transparent);
+  --site-focus: var(--color-brand-terracota-accent);
+  --site-field: var(--color-brand-green);
+  --site-accent: var(--color-brand-terracota-accent);
+  --site-price: var(--color-orange-500);
+  --site-action-text: var(--color-brand-charcoal);
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -145,6 +183,40 @@ body {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Светлая палитра применяется только в публичном документе. */
+html[data-site-theme][data-theme="light"] {
+  --site-bg: var(--color-brand-neutral-100);
+  --site-text: var(--color-brand-neutral-800);
+  --site-muted: var(--color-brand-neutral-500);
+  --site-subtle: var(--color-brand-neutral-500);
+  --site-surface: #ede9e4;
+  --site-raised: #e4dfd9;
+  --site-panel: #ffffff;
+  --site-border: var(--color-brand-neutral-300);
+  --site-focus: var(--color-brand-green);
+  --site-field: #216d41;
+  --site-accent: var(--color-brand-terracota);
+  --site-price: var(--color-brand-terracota);
+  --site-action-text: var(--color-brand-neutral-100);
+
+  --background: var(--site-bg);
+  --foreground: var(--site-text);
+  --card: var(--site-panel);
+  --card-foreground: var(--site-text);
+  --popover: var(--site-panel);
+  --popover-foreground: var(--site-text);
+  --muted: var(--site-surface);
+  --muted-foreground: var(--site-muted);
+  --secondary: var(--site-surface);
+  --secondary-foreground: var(--site-text);
+  --accent: var(--site-raised);
+  --accent-foreground: var(--site-text);
+  --border: var(--site-border);
+  --input: var(--site-border);
+  --ring: var(--site-field);
+  color-scheme: light;
 }
 
 @layer base {

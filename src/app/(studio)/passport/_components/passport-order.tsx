@@ -26,8 +26,8 @@ async function PassportPrice() {
     <p
       className={cn(
         amount === undefined
-          ? "text-brand-muted text-lg font-medium"
-          : "text-3xl font-semibold text-orange-500",
+          ? "text-site-subtle text-lg font-medium"
+          : "text-site-price text-3xl font-semibold",
       )}
     >
       {amount === undefined
@@ -50,13 +50,13 @@ export function PassportOrder() {
             <h2
               id="passport-order-title"
               className={cn(
-                "font-display text-brand-milk text-xl leading-[1.2] font-semibold uppercase",
+                "font-display text-site-text text-xl leading-[1.2] font-semibold uppercase",
                 "lg:text-3xl",
               )}
             >
               {order.title}
             </h2>
-            <p className="text-brand-neutral text-lg leading-relaxed">
+            <p className="text-site-muted text-lg leading-relaxed">
               {order.description}
             </p>
             <Link
@@ -79,7 +79,7 @@ export function PassportOrder() {
             className={cn("col-span-12", "lg:col-span-6 lg:col-start-8")}
           >
             <div className="flex flex-col gap-y-4">
-              <h3 className="text-brand-milk font-display text-xl font-medium">
+              <h3 className="text-site-text font-display text-xl font-medium">
                 {order.lead}
               </h3>
 
@@ -97,12 +97,13 @@ export function PassportOrder() {
 
               <div
                 className={cn(
-                  "my-4 flex w-full items-center gap-5 rounded-lg bg-neutral-900 p-1 py-3 pr-5",
+                  "bg-site-surface my-4 flex w-full items-center gap-5 rounded-lg p-1 py-3 pr-5",
+                  "site-light:bg-[#e8e6e1]",
                 )}
               >
-                <Book size={20} className="text-brand-milk ml-4 shrink-0" />
+                <Book size={20} className="text-site-text ml-4 shrink-0" />
                 <div className="flex flex-col gap-y-2 text-sm">
-                  <span className="text-brand-neutral font-medium">
+                  <span className="text-site-muted font-medium">
                     {order.description}
                   </span>
                 </div>
@@ -111,7 +112,7 @@ export function PassportOrder() {
                 {order.contents.map((item) => (
                   <li
                     key={item}
-                    className="text-brand-milk flex items-center gap-x-4 font-medium"
+                    className="text-site-text flex items-center gap-x-4 font-medium"
                   >
                     <ArrowRight size={20} />
                     {item}
@@ -119,16 +120,27 @@ export function PassportOrder() {
                 ))}
               </ul>
 
-              <div className="border-brand-terracota-accent bg-brand-terracota/30 mt-4 flex flex-col gap-y-4 rounded-2xl border p-5">
+              <div
+                className={cn(
+                  "border-brand-terracota-accent bg-brand-terracota/30 mt-4 flex flex-col gap-y-4 rounded-2xl border p-5",
+                  "site-light:bg-brand-terracota",
+                )}
+              >
                 <h3
                   className={cn(
-                    "text-brand-milk font-display text-lg font-medium",
+                    "text-site-text font-display text-lg font-medium",
                     "lg:text-xl",
+                    "site-light:text-brand-milk",
                   )}
                 >
                   {order.sample.title}
                 </h3>
-                <p className="text-brand-neutral text-base leading-relaxed">
+                <p
+                  className={cn(
+                    "text-site-muted text-base leading-relaxed",
+                    "site-light:text-brand-milk/80",
+                  )}
+                >
                   {order.sample.description}
                 </p>
 
@@ -138,6 +150,7 @@ export function PassportOrder() {
                     "flex h-12 items-center gap-2 px-5 text-sm",
                     "bg-brand-terracota-accent text-brand-milk",
                     "hover:bg-brand-terracota transition-colors duration-300",
+                    "site-light:bg-brand-milk site-light:text-site-text site-light:hover:bg-brand-milk/80",
                   )}
                   data-metrika-goal="sample_open"
                   data-metrika-item={order.priceCode}

@@ -21,13 +21,13 @@ export function PassportDna() {
             <h2
               id="passport-dna-title"
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                 "lg:text-4xl",
               )}
             >
               {dna.title}
             </h2>
-            <p className="text-brand-neutral text-lg leading-relaxed">
+            <p className="text-site-muted text-lg leading-relaxed">
               {dna.description}
             </p>
           </SiteReveal>

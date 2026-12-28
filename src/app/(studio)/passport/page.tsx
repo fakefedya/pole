@@ -52,7 +52,7 @@ export function PassportPage() {
               <h2
                 id="passport-faq-title"
                 className={cn(
-                  "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                  "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                   "lg:text-4xl",
                 )}
               >

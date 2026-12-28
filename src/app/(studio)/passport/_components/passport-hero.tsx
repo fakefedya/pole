@@ -21,14 +21,14 @@ export function PassportHero() {
             <h1
               id="passport-page-title"
               className={cn(
-                "font-display text-brand-milk text-2xl leading-[1.2] font-semibold uppercase",
+                "font-display text-site-text text-2xl leading-[1.2] font-semibold uppercase",
                 "lg:text-4xl",
                 "xl:text-6xl",
               )}
             >
               {hero.title}
             </h1>
-            <p className={cn("text-brand-neutral text-xl", "lg:text-2xl")}>
+            <p className={cn("text-site-muted text-xl", "lg:text-2xl")}>
               {hero.description}
             </p>
           </SiteReveal>

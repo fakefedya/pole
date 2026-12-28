@@ -37,32 +37,32 @@ export function ReadyCatalogIntro({
           >
             <h2
               className={cn(
-                "text-brand-milk font-display text-2xl font-semibold",
+                "text-site-text font-display text-2xl font-semibold",
                 "lg:text-3xl",
               )}
               id={titleId}
             >
               {catalog.title}
             </h2>
-            <p className="text-brand-neutral text-lg leading-relaxed">
+            <p className="text-site-muted text-lg leading-relaxed">
               {catalog.description}
             </p>
           </div>
           <div className={cn("col-span-12", "lg:col-span-6 lg:col-start-8")}>
             <div
               className={cn(
-                "flex flex-col gap-y-4 rounded-2xl bg-neutral-900 p-5",
+                "bg-site-surface flex flex-col gap-y-4 rounded-2xl p-5",
                 "lg:p-10",
               )}
             >
-              <p className="text-brand-milk text-xl font-medium">
+              <p className="text-site-text text-xl font-medium">
                 {catalog.includes}
               </p>
               <p
                 className={cn(
                   "text-2xl font-semibold",
                   "sm:text-3xl",
-                  amount === undefined ? "text-brand-muted" : "text-orange-500",
+                  amount === undefined ? "text-site-subtle" : "text-site-price",
                 )}
               >
                 {amount === undefined
@@ -70,32 +70,46 @@ export function ReadyCatalogIntro({
                   : formatPrice(amount, unit)}
               </p>
 
-              <div className="bg-brand-terracota/30 mt-4 flex items-center gap-5 rounded-lg p-1 py-4 pr-5">
+              <div
+                className={cn(
+                  "bg-brand-terracota/30 mt-4 flex items-center gap-5 rounded-lg p-1 py-4 pr-5",
+                  "site-light:bg-brand-terracota",
+                )}
+              >
                 <SquareText
                   size={24}
                   strokeWidth={1.4}
-                  className="text-brand-milk ml-4 shrink-0"
+                  className="text-site-text site-light:text-brand-milk ml-4 shrink-0"
                 />
-                <p className={cn("text-brand-milk text-sm", "lg:text-base")}>
+                <p
+                  className={cn(
+                    "text-site-text text-sm",
+                    "lg:text-base",
+                    "site-light:text-brand-milk",
+                  )}
+                >
                   {catalog.priceDescription}
                 </p>
               </div>
-              <div className="flex items-center gap-5 rounded-lg bg-neutral-800 p-1 py-4 pr-5">
+              <div
+                className={cn(
+                  "bg-site-raised flex items-center gap-5 rounded-lg p-1 py-4 pr-5",
+                  "site-light:bg-neutral-100",
+                )}
+              >
                 <SquareExclamationPoint
                   size={24}
                   strokeWidth={1.4}
-                  className="text-brand-neutral ml-4 shrink-0"
+                  className="text-site-muted ml-4 shrink-0"
                 />
                 <div className="flex flex-col gap-2">
-                  <p
-                    className={cn("text-brand-neutral text-sm", "lg:text-base")}
-                  >
+                  <p className={cn("text-site-muted text-sm", "lg:text-base")}>
                     {catalog.note}
                   </p>
                   {adaptationCode && (
                     <p
                       className={cn(
-                        "text-brand-milk text-sm font-medium",
+                        "text-site-text text-sm font-medium",
                         "lg:text-base",
                       )}
                     >
@@ -119,7 +133,7 @@ export function ReadyCatalogIntro({
                 "lg:col-span-6 lg:last:block",
               )}
             >
-              <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-neutral-900">
+              <div className="bg-site-surface flex h-full flex-col overflow-hidden rounded-2xl">
                 <div className="relative aspect-3/2 items-center overflow-hidden rounded-t-2xl">
                   <div className="absolute inset-0 flex size-full items-center justify-center overflow-hidden">
                     <Image
@@ -133,13 +147,13 @@ export function ReadyCatalogIntro({
                 <div className={cn("flex flex-col gap-y-4 p-5", "lg:p-10")}>
                   <h3
                     className={cn(
-                      "text-brand-milk font-display text-2xl font-semibold",
+                      "text-site-text font-display text-2xl font-semibold",
                       "lg:text-3xl",
                     )}
                   >
                     {product.title}
                   </h3>
-                  <p className="text-brand-neutral text-lg leading-relaxed">
+                  <p className="text-site-muted text-lg leading-relaxed">
                     {product.description}
                   </p>
                 </div>

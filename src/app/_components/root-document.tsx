@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "../globals.css";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/lib/seo/site-url";
+import { SiteThemeProvider } from "@/components/layout/site-theme-provider";
 
 const boundedSans = localFont({
   src: "../fonts/bounded-variable.ttf",
@@ -24,10 +25,18 @@ export const rootMetadata: Metadata = {
   applicationName: "STUDIO POLE",
 };
 
-export function RootDocument({ children }: { children: React.ReactNode }) {
+export function RootDocument({
+  children,
+  siteTheme = false,
+}: {
+  children: React.ReactNode;
+  siteTheme?: boolean;
+}) {
   return (
     <html
       lang="ru"
+      data-site-theme={siteTheme ? "" : undefined}
+      suppressHydrationWarning={siteTheme}
       className={cn(
         "scrollbar-track-brand-black scrollbar-thumb-brand-neutral/50",
         "antialiased",
@@ -37,7 +46,7 @@ export function RootDocument({ children }: { children: React.ReactNode }) {
       )}
     >
       <body className="flex min-h-full flex-col">
-        {children}
+        {siteTheme ? <SiteThemeProvider>{children}</SiteThemeProvider> : children}
       </body>
     </html>
   );

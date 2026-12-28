@@ -25,6 +25,7 @@ import {
   type SiteNavigationItem,
 } from "@/config/site-navigation";
 import { cn } from "@/lib/utils";
+import { SiteThemeToggle } from "./site-theme-toggle";
 
 type MobileNavigationProps = {
   siteNavigation: readonly SiteNavigationItem[];
@@ -57,7 +58,12 @@ export function MobileNavigation({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <div className="w-fit rounded-full bg-neutral-900/70 p-1.5 backdrop-blur-lg">
+      <div
+        className={cn(
+          "bg-site-surface/70 site-light:bg-site-panel/95 w-fit rounded-full p-1.5 backdrop-blur-lg",
+          "site-light:bg-[#e8e6e1]/80",
+        )}
+      >
         <div className="align-center flex h-fit w-full items-center gap-x-16 px-4 py-2">
           <Link href={"/"}>
             <svg
@@ -68,7 +74,7 @@ export function MobileNavigation({
               viewBox="0 0 456 114"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
-              className="text-brand-milk h-5 w-auto"
+              className="text-site-text h-5 w-auto"
             >
               <path d="M95.41 19.2C91.9659 13.7231 87 9.36886 81.12 6.67001C74.9467 3.69667 67.5866 2.21333 59.04 2.21999H3.10999C2.28516 2.21999 1.49413 2.5477 0.910889 3.13094C0.327651 3.71418 0 4.50522 0 5.33004V108.44C0 109.265 0.327651 110.056 0.910889 110.639C1.49413 111.222 2.28516 111.55 3.10999 111.55H19.78C20.6048 111.55 21.3958 111.222 21.9791 110.639C22.5623 110.056 22.89 109.265 22.89 108.44V73.36H59.04C67.5866 73.36 74.9467 71.8767 81.12 68.91C86.985 66.2213 91.9476 61.8942 95.41 56.45C98.704 50.7957 100.44 44.3689 100.44 37.825C100.44 31.2812 98.704 24.8544 95.41 19.2ZM72.16 49.89C68.76 52.7967 64.0467 54.2534 58.02 54.26H22.93V21.32H58.06C64.06 21.32 68.7733 22.8 72.2 25.76C75.6267 28.72 77.3267 32.72 77.3 37.76C77.2733 42.96 75.56 47.0034 72.16 49.89Z" />
               <path d="M173.32 113.74C160.687 113.74 149.61 111.357 140.09 106.59C130.936 102.163 123.227 95.227 117.86 86.59C112.573 78.0634 109.93 68.16 109.93 56.88C109.93 45.6 112.58 35.69 117.88 27.15C123.247 18.5131 130.956 11.5775 140.11 7.15002C149.63 2.38336 160.707 0 173.34 0C185.973 0 197.053 2.38336 206.58 7.15002C215.73 11.5835 223.438 18.5177 228.81 27.15C234.11 35.6967 236.76 45.6067 236.76 56.88C236.76 68.1533 234.11 78.0667 228.81 86.62C223.438 95.2523 215.73 102.187 206.58 106.62C197.047 111.36 185.96 113.733 173.32 113.74ZM173.32 93.18C181.58 93.18 188.7 91.7233 194.68 88.81C200.449 86.0851 205.29 81.7243 208.6 76.27C211.933 70.83 213.6 64.3667 213.6 56.88C213.6 49.3933 211.933 42.9333 208.6 37.5C205.287 32.048 200.447 27.6879 194.68 24.96C188.68 22.04 181.56 20.5834 173.32 20.59C165.16 20.59 158.067 22.0467 152.04 24.96C146.24 27.67 141.37 32.0324 138.04 37.5C134.707 42.94 133.04 49.4 133.04 56.88C133.04 64.36 134.707 70.8233 138.04 76.27C141.367 81.7399 146.238 86.1031 152.04 88.81C158.073 91.7233 165.167 93.18 173.32 93.18Z" />
@@ -77,7 +83,7 @@ export function MobileNavigation({
             </svg>
           </Link>
           <SheetTrigger aria-label="Открыть меню сайта">
-            <Menu aria-hidden="true" size={24} className="text-brand-milk" />
+            <Menu aria-hidden="true" size={24} className="text-site-text" />
           </SheetTrigger>
         </div>
       </div>
@@ -87,19 +93,20 @@ export function MobileNavigation({
         showCloseButton={false}
         className={cn(
           "max-h-[min(88dvh,760px)] rounded-t-4xl",
-          "border-none bg-neutral-900/70 backdrop-blur-lg",
+          "bg-site-surface/70 site-light:bg-site-panel/95 border-none backdrop-blur-lg",
           "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           "data-[side=bottom]:data-starting-style:translate-y-full",
           "data-[side=bottom]:data-ending-style:translate-y-full",
           "motion-reduce:transition-none",
+          "site-light:bg-[#e8e6e1]/95",
         )}
       >
         <SheetHeader className="flex-row items-center justify-between p-5">
-          <SheetTitle className="font-display text-brand-milk text-xl uppercase">
+          <SheetTitle className="font-display text-site-text text-xl uppercase">
             Меню
           </SheetTitle>
           <SheetClose
-            className="bg-brand-milk/10 text-brand-milk focus-visible:ring-brand-terracota-accent grid size-11 cursor-pointer place-items-center rounded-full outline-none focus-visible:ring-2"
+            className="bg-site-text/10 text-site-text focus-visible:ring-brand-terracota-accent grid size-11 cursor-pointer place-items-center rounded-full outline-none focus-visible:ring-2"
             aria-label="Закрыть меню"
           >
             <X aria-hidden="true" size={24} />
@@ -117,10 +124,7 @@ export function MobileNavigation({
                 const active = isCurrentPath(item.href, pathname);
 
                 return (
-                  <div
-                    key={item.href}
-                    className="border-brand-milk/15 border-b"
-                  >
+                  <div key={item.href} className="border-site-border border-b">
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
@@ -128,9 +132,7 @@ export function MobileNavigation({
                       className={cn(
                         "flex min-h-14 items-center py-4 text-lg font-semibold",
                         "outline-none focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2",
-                        active
-                          ? "text-brand-terracota-accent"
-                          : "text-brand-milk",
+                        active ? "text-site-accent" : "text-site-text",
                       )}
                     >
                       {item.label}
@@ -150,14 +152,12 @@ export function MobileNavigation({
                 <AccordionItem
                   key={item.label}
                   value={item.label}
-                  className="border-brand-milk/15"
+                  className="border-site-border"
                 >
                   <AccordionTrigger
                     className={cn(
                       "focus-visible:outline-brand-terracota-accent items-center px-0 text-lg font-semibold",
-                      active
-                        ? "text-brand-terracota-accent"
-                        : "text-brand-milk",
+                      active ? "text-site-accent" : "text-site-text",
                     )}
                   >
                     {item.label}
@@ -176,15 +176,15 @@ export function MobileNavigation({
                               "flex flex-col gap-2 rounded-lg p-5 outline-none",
                               "focus-visible:ring-brand-terracota-accent focus-visible:ring-2",
                               childActive
-                                ? "bg-brand-terracota-accent/20 text-brand-milk"
-                                : "bg-brand-milk/5 text-brand-milk hover:bg-brand-milk/10",
+                                ? "bg-brand-terracota-accent/20 text-site-text"
+                                : "bg-site-text/5 text-site-text hover:bg-site-text/10",
                             )}
                           >
                             <span className="text-base font-medium">
                               {child.label}
                             </span>
                             {child.description && (
-                              <span className="text-brand-milk/60 text-sm leading-relaxed">
+                              <span className="text-site-text/60 site-light:text-site-muted text-sm leading-relaxed">
                                 {child.description}
                               </span>
                             )}
@@ -197,6 +197,10 @@ export function MobileNavigation({
               );
             })}
           </Accordion>
+          <div className="text-site-text flex min-h-14 items-center justify-between gap-4 pt-3 text-lg font-semibold">
+            <span>Режим</span>
+            <SiteThemeToggle />
+          </div>
         </nav>
       </SheetContent>
     </Sheet>
