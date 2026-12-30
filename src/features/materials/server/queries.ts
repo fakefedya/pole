@@ -10,7 +10,7 @@ import { getMaterialPreviewCover, materialPreviewsCoverFirst } from "../lib/mate
 const publicSelect = {
   slug: true, title: true, description: true, type: true,
   coverColor: true, priceMinor: true, previousPriceMinor: true,
-  isAvailable: true, publicDocumentKey: true,
+  isAvailable: true, publicDocumentKey: true, privateObjectKey: true, documentFileName: true,
 } as const;
 const imagesSelect = {
   orderBy: [{ sortOrder: "asc" as const }, { id: "asc" as const }],
@@ -24,11 +24,12 @@ const listCached = async () => {
   "use cache";
   cacheTag(MATERIALS_CACHE_TAG);
   cacheLife("hours");
-  return prisma.material.findMany({
+  const rows = await prisma.material.findMany({
     where: { isPublished: true },
     orderBy: [{ sortOrder: "asc" }, { slug: "asc" }],
     select: publicSelect,
   });
+  return rows.map(({ privateObjectKey, documentFileName, ...material }) => ({ ...material, hasPrivateFile: Boolean(privateObjectKey && documentFileName) }));
 };
 
 export const listPublishedMaterials = async () => {
@@ -46,8 +47,8 @@ export const getPublishedMaterial = async (slug: string) => {
     select: { ...publicSelect, contents: true, coverImageId: true, images: imagesSelect },
   });
   if (!material) return null;
-  const { coverImageId, images, ...data } = material;
-  return { ...data, images: materialPreviewsCoverFirst(images, coverImageId).map(toPreview) };
+  const { coverImageId, images, privateObjectKey, documentFileName, ...data } = material;
+  return { ...data, hasPrivateFile: Boolean(privateObjectKey && documentFileName), images: materialPreviewsCoverFirst(images, coverImageId).map(toPreview) };
 };
 
 export type PublicMaterial = Awaited<ReturnType<typeof listPublishedMaterials>>[number];

@@ -1,0 +1,54 @@
+enum MaterialOrderStatus {
+  CREATING
+  PENDING
+  WAITING_FOR_CAPTURE
+  UNKNOWN
+  PAID
+  CANCELED
+  REVIEW
+  REFUNDED
+}
+
+model MaterialOrder {
+  id                 String              @id @db.Uuid
+  accessToken        String              @unique @db.Uuid
+  materialSlug       String              @db.VarChar(120)
+  materialTitle      String              @db.VarChar(180)
+  amountMinor        Int
+  fileKey            String              @db.VarChar(240)
+  fileName           String              @db.VarChar(200)
+  email              String              @db.VarChar(254)
+  offerVersion       String              @db.VarChar(40)
+  acceptedAt         DateTime
+  shopId             String              @db.VarChar(64)
+  isTest             Boolean
+  requestBody        String
+  paymentId          String?             @unique @db.VarChar(64)
+  confirmationUrl    String?
+  status             MaterialOrderStatus @default(CREATING)
+  refundedMinor      Int                 @default(0)
+  receiptStatus      String?             @db.VarChar(20)
+  paidAt             DateTime?
+  lastError          String?             @db.VarChar(100)
+  nextCheckAt        DateTime            @default(now())
+  checkAttempts      Int                 @default(0)
+  mailStatus         OrderMailStatus     @default(PENDING)
+  mailAttempts       Int                 @default(0)
+  mailNextAttemptAt  DateTime            @default(now())
+  mailLockedUntil    DateTime?
+  mailSentAt         DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@index([createdAt, id])
+  @@index([status, nextCheckAt])
+  @@index([status, mailStatus, mailNextAttemptAt])
+  @@index([fileKey])
+}
+
+enum OrderMailStatus {
+  PENDING
+  SENDING
+  SENT
+  FAILED
+}

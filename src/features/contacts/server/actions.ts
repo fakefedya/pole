@@ -1,6 +1,5 @@
 "use server";
 
-import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
@@ -8,7 +7,7 @@ import { z } from "zod";
 
 import { env } from "@/env";
 import { prisma } from "@/lib/db/prisma";
-import type { Prisma } from "@/generated/prisma/client";
+import { fingerprint, countSubmission } from "@/lib/security/submission-throttle";
 import { PERMISSION } from "@/lib/auth/authorization";
 import { assertMutationPermission } from "@/features/auth/server/access";
 import { contactLeadSchema, contactLeadStatusSchema, normalizeRussianPhone, type ContactLeadData } from "@/features/contacts/schemas/contact-lead";
@@ -18,26 +17,6 @@ import { createLeadShortCode, isLeadShortCodeConflict } from "@/features/contact
 export type CreateContactLeadResult =
   | { ok: true; shortCode?: string }
   | { ok: false; code: "INVALID" | "RATE_LIMIT" | "FAILED"; fieldErrors?: Record<string, string> };
-
-const fingerprint = (value: string) =>
-  createHmac("sha256", env.AUTH_SECRET).update(value).digest("hex");
-
-/** DB-backed atomic window. Email + phone each permit 3 requests / hour. */
-async function countSubmission(tx: Prisma.TransactionClient, key: string, windowSeconds = 3600) {
-  const rows = await tx.$queryRaw<Array<{ count: number }>>`
-    INSERT INTO "ContactLeadThrottle" ("key", "windowStart", "count")
-    VALUES (${key}, CURRENT_TIMESTAMP, 1)
-    ON CONFLICT ("key") DO UPDATE
-    SET "count" = CASE
-          WHEN "ContactLeadThrottle"."windowStart" <= CURRENT_TIMESTAMP - (${windowSeconds}::integer * INTERVAL '1 second')
-          THEN 1 ELSE "ContactLeadThrottle"."count" + 1 END,
-        "windowStart" = CASE
-          WHEN "ContactLeadThrottle"."windowStart" <= CURRENT_TIMESTAMP - (${windowSeconds}::integer * INTERVAL '1 second')
-          THEN CURRENT_TIMESTAMP ELSE "ContactLeadThrottle"."windowStart" END
-    RETURNING "count";
-  `;
-  return rows[0]?.count ?? 999;
-}
 
 /** Retry the complete transaction: PostgreSQL rolls back throttle increments on conflict. */
 async function persistLead(data: ContactLeadData, email: string, phone: string, clientIp?: string) {

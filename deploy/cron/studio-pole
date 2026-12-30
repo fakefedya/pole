@@ -4,3 +4,4 @@ MAILTO=""
 
 */5 * * * * root /usr/bin/flock -n -E 0 /run/lock/studio-pole-jobs.lock /usr/bin/docker exec studio-pole-prod-app bun scripts/retry-contact-mail.ts 2>&1 | /usr/bin/logger -t studio-pole-mail
 7 * * * * root /usr/bin/flock -n -E 0 /run/lock/studio-pole-jobs.lock /usr/bin/docker exec studio-pole-prod-app bun scripts/cleanup-media.ts 2>&1 | /usr/bin/logger -t studio-pole-media
+2-59/5 * * * * root /usr/bin/flock -n -E 0 /run/lock/studio-pole-orders.lock /usr/bin/docker exec studio-pole-prod-app bun scripts/reconcile-orders.ts 2>&1 | /usr/bin/logger -t studio-pole-orders

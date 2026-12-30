@@ -63,6 +63,31 @@ export const env = createEnv({
       message: "Expected HTTPS origin or loopback HTTP origin",
     }),
 
+    YOOKASSA_ENABLED: z
+      .enum(["true", "false"])
+      .default("false")
+      .transform((value) => value === "true"),
+    YOOKASSA_TEST_MODE: z
+      .enum(["true", "false"])
+      .default("true")
+      .transform((value) => value === "true"),
+    YOOKASSA_SHOP_ID: z
+      .string()
+      .regex(/^\d{1,64}$/)
+      .optional(),
+    YOOKASSA_SECRET_KEY: z.string().trim().min(10).optional(),
+    YOOKASSA_VAT_CODE: z.coerce.number().int().min(1).max(12).optional(),
+    YOOKASSA_PAYMENT_SUBJECT: z
+      .enum([
+        "commodity",
+        "service",
+        "intellectual_activity",
+        "property_right",
+        "another",
+        "intellectual_activity",
+      ])
+      .optional(),
+
     // SMTP
     SMTP_HOST: z.string().trim().min(1),
     SMTP_PORT: z.coerce.number().int().min(1).max(65535),
@@ -95,3 +120,23 @@ export const env = createEnv({
 
   emptyStringAsUndefined: true,
 });
+
+if (typeof window === "undefined") {
+  if (Boolean(env.YOOKASSA_SHOP_ID) !== Boolean(env.YOOKASSA_SECRET_KEY)) {
+    throw new Error(
+      "Укажите одновременно YOOKASSA_SHOP_ID и YOOKASSA_SECRET_KEY",
+    );
+  }
+  if (
+    env.YOOKASSA_ENABLED &&
+    (!env.YOOKASSA_SHOP_ID ||
+      !env.YOOKASSA_SECRET_KEY ||
+      !env.YOOKASSA_VAT_CODE ||
+      !env.YOOKASSA_PAYMENT_SUBJECT ||
+      env.S3_PUBLIC_BUCKET === env.S3_PRIVATE_BUCKET)
+  ) {
+    throw new Error(
+      "Для онлайн-оплаты настройте ЮKassa, параметры чека и отдельный приватный бакет",
+    );
+  }
+}

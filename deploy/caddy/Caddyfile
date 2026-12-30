@@ -18,9 +18,13 @@ studiopole.ru {
 		>Cache-Control "private, no-store"
 	}
 	@materialUpload path /api/dashboard/materials/upload
-	@otherRequests not path /api/dashboard/materials/upload
+	@paymentWebhook path /api/payments/yookassa/webhook
+	@otherRequests not path /api/dashboard/materials/upload /api/payments/yookassa/webhook
 	request_body @materialUpload {
 		max_size 64MiB
+	}
+	request_body @paymentWebhook {
+		max_size 32KiB
 	}
 	request_body @otherRequests {
 		max_size 14MB

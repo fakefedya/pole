@@ -56,7 +56,7 @@ test("Разметка совпадает с видимой ценой и дос
   const material = {
     slug: "repair-planer", title: "Планер ремонта", description: "Описание материала",
     type: "PDF", coverColor: "bg-brand-materials-1", priceMinor: 129000, previousPriceMinor: 158000,
-    isAvailable: true, publicDocumentKey: null,
+    isAvailable: true, publicDocumentKey: null, hasPrivateFile: true,
     images: [{ id: "image", url: "https://s3.studiopole.ru/pole-public/products/materials/repair-planer/previews/uuid.webp", alt: "Пример", width: 1200, height: 900 }],
   };
   const seo = materialStructuredData(material);

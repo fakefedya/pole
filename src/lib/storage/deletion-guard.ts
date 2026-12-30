@@ -13,7 +13,11 @@ export const isStorageObjectReferenced = async (
     return Boolean(promoting || project || document || preview);
   }
   if (bucket === privateBucket) {
-    return Boolean(await prisma.material.findFirst({ where: { privateObjectKey: key }, select: { slug: true } }));
+    const [material, order] = await Promise.all([
+      prisma.material.findFirst({ where: { privateObjectKey: key }, select: { slug: true } }),
+      prisma.materialOrder.findFirst({ where: { fileKey: key }, select: { id: true } }),
+    ]);
+    return Boolean(material || order);
   }
   return true;
 };
